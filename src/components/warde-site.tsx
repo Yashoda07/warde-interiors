@@ -940,6 +940,12 @@ const wardeReasons = [
     summary:
       "Each project is developed around the individual client rather than a fixed formula. This bespoke approach ensures your finished interior is a one-of-a-kind reflection of your personality and lifestyle.",
   },
+  
+  {
+    title: "Seamless Execution",
+    summary:
+      "From initial concepts to the final installation, we manage every stage of the process with precision and care. Our dedicated oversight ensures timelines are respected, budgets are transparent, and your vision comes to life stress-free.",
+  },
 ];
 
 function WhyWardeSection() {
