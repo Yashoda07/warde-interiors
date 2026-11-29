@@ -5523,7 +5523,7 @@ main .eyebrow {
 .footer-phone {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px; /* Icon chhota hone par gap thoda kam kiya hai */
 }
 
 .footer-phone a {
@@ -5533,8 +5533,8 @@ main .eyebrow {
 }
 
 .footer-phone svg {
-  width: 17px;
-  height: 17px;
+  width: 14px;  /* 17px se kam karke 14px kiya hai */
+  height: 14px; /* 17px se kam karke 14px kiya hai */
   stroke-width: 1.6;
 }
 
