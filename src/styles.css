@@ -5444,3 +5444,9 @@ main .eyebrow {
 .testimonial-peek {
   background: #FBF3E9 !important;
 }
+
+/* Match Process and Why Warde to Services background */
+.process-section,
+.why-section {
+  background-color: #FAF8F4 !important;
+}
