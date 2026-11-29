@@ -4639,14 +4639,14 @@ body:not(:has(.home-hero)) .site-header__inner {
     -webkit-mask-image: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0.35) 0%,
-      black 14%,
+      black 28%,
       black 78%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0.35) 0%,
-      black 14%,
+      black 28%,
       black 78%,
       transparent 100%
     );
