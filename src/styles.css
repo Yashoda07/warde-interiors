@@ -3757,7 +3757,8 @@ body:not(:has(.home-hero)) .site-header__inner {
 
 .hero-primary-cta:hover {
   background: #745337 !important;
-  transform: translateY(-2px);
+  color: #FBFAF7 !important;
+  border: 1px solid #B99A62 !important;
 }
 
 /* Discuss your space */
@@ -4562,8 +4563,8 @@ body:not(:has(.home-hero)) .site-header__inner {
 
   border: 1px solid #B99A62 !important;
   border-radius: 999px !important;
-  background: #F8F1E6 !important;
-  color: #543A25 !important;
+  background: #59391F !important;
+  color: #FBFAF7 !important;
 
   font-family: var(--font-serif);
   font-size: 15px !important;
@@ -4679,15 +4680,15 @@ body:not(:has(.home-hero)) .site-header__inner {
 
   /* Milk-white fading overlay — not a solid white layer */
   .home-hero__shade {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(250, 247, 242, 0.94) 0%,
-        rgba(250, 247, 242, 0.86) 25%,
-        rgba(250, 247, 242, 0.70) 48%,
-        rgba(250, 247, 242, 0.48) 72%,
-        rgba(250, 247, 242, 0.25) 100%
-      );
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(250, 247, 242, 0.96) 0%,
+      rgba(250, 247, 242, 0.91) 38%,
+      rgba(250, 247, 242, 0.76) 58%,
+      rgba(250, 247, 242, 0.38) 76%,
+      transparent 100%
+    );
   }
 
   /* Centered mobile composition */
