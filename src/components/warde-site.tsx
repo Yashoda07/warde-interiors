@@ -257,7 +257,7 @@ export function SiteFooter() {
           <ArrowUpRight aria-hidden="true" />
         </button></div>
     </div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} Warde Interiors</span><Link to="/privacy">Privacy policy</Link><span>Designed with intention in Thane</span></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} Warde Interiors</span><Link to="/privacy">Privacy policy</Link></div>
   </footer>;
 }
 
