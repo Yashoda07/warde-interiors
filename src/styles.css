@@ -5634,3 +5634,24 @@ main .eyebrow {
     padding: 14px 0 18px;
   }
 }
+
+
+/* =========================================
+   WHY WARDE — FINAL RELEASE BEHAVIOUR
+========================================= */
+
+.why-section {
+  align-items: stretch;
+}
+
+.why-photo {
+  align-self: start;
+}
+
+.why-content {
+  min-height: 100%;
+}
+
+.why-reasons {
+  padding-bottom: 35vh;
+}
