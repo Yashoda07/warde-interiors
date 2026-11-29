@@ -6,7 +6,7 @@
 
   /* Warde Interiors — Brand Colours */
   --background: #FBFAF7;
-  --foreground: #38352F;
+  --foreground: #302B25;
 
   --card: #FFFDF9;
   --card-foreground: #38352F;
@@ -18,7 +18,7 @@
   --secondary-foreground: #38352F;
 
   --muted: #F4F0E9;
-  --muted-foreground: #777067;
+  --muted-foreground: #5B5248;
 
   --accent: #D6C3A0;
   --accent-foreground: #38352F;
@@ -4809,4 +4809,114 @@ body:not(:has(.home-hero)) .site-header__inner {
     content: url("https://i.postimg.cc/L8Pr3SNx/mobile-hero-bg.png");
     object-position: center center;
   }
+}
+
+/* =========================================
+   WARDE — GLOBAL TEXT READABILITY
+   Dark warm charcoal + taupe
+========================================= */
+
+/* Default website text */
+body {
+  color: #302B25;
+}
+
+/* Main content paragraphs */
+main p:not(.eyebrow) {
+  color: #5B5248;
+}
+
+/* List content */
+main li {
+  color: #51483F;
+}
+
+/* Captions and secondary information */
+main figcaption,
+main small,
+main .placeholder-note,
+main .image-note {
+  color: #5B5248;
+}
+
+/* Project information */
+.project-caption p,
+.project-caption span {
+  color: #51483F;
+}
+
+/* Services descriptions */
+.service-image-item > p:not(.eyebrow),
+.service-detail p:not(.eyebrow) {
+  color: #51483F;
+}
+
+/* Process descriptions */
+.process-card p,
+.process-detail p:not(.eyebrow),
+.curved-process-step p {
+  color: #51483F;
+}
+
+/* Testimonials */
+.testimonial-demo > p,
+.testimonial-placeholder,
+.testimonials-empty > span {
+  color: #51483F;
+}
+
+/* Contact information */
+.contact-grid p:not(.eyebrow),
+.contact-links a {
+  color: #51483F;
+}
+
+/* About section */
+.intro-copy > p:not(.eyebrow),
+.about-copy > p:not(.eyebrow) {
+  color: #51483F;
+}
+
+/* Philosophy and Why Warde content */
+.philosophy-copy > p:not(.eyebrow),
+.why-reason p:not(.eyebrow) {
+  color: #51483F;
+}
+
+/* Page introductions */
+.page-intro__lead {
+  color: #51483F;
+}
+
+/* Secondary text in profile */
+.founder-profile li {
+  color: #51483F;
+}
+
+/* =========================================
+   HEADINGS — CONSISTENT DARK TYPOGRAPHY
+========================================= */
+
+main h1,
+main h2,
+main h3,
+main h4 {
+  color: #302B25;
+}
+
+/* Keep the editorial italic taupe accent */
+main h1 em,
+main h2 em,
+main h3 em {
+  color: #806244;
+}
+
+/* Eyebrow text should remain readable */
+main .eyebrow {
+  color: #6B5035;
+}
+
+/* Gold accents remain decorative */
+.section-gold-divider {
+  opacity: 0.8;
 }
