@@ -855,7 +855,26 @@ export function AboutPage() {
 }
 
 function ServiceImageGrid({ compact = false }: { compact?: boolean }) {
-  const services = [{ number: "01", name: "End-to-End Interior Design", copy: "Complete interior-design services from initial consultation and concept development through design coordination and execution.", image: heroImage }, { number: "02", name: "Colour Consultancy", copy: "A completely virtual service helping clients select appropriate colour palettes for their spaces.", image: diningImage }, { number: "03", name: "3D Design Consultancy", copy: "3D visualisation and design consultancy for clients who want to understand and visualise their space before execution.", image: bedroomImage }];
+  const services = [
+    {
+      number: "01",
+      name: "Interior Designing",
+      copy: "Complete interior-design services from initial consultation and concept development through design coordination and execution.",
+      image: "https://i.postimg.cc/SxWnDb62/warde-portrait2.png",
+    },
+    {
+      number: "02",
+      name: "Colour Consultancy",
+      copy: "A completely virtual service helping clients select appropriate colour palettes for their spaces.",
+      image: "https://i.postimg.cc/gjwjX5q6/color-consultancy-image.png",
+    },
+    {
+      number: "03",
+      name: "3D Design Consultancy",
+      copy: "3D visualisation and design consultancy for clients who want to understand and visualise their space before execution.",
+      image: "https://i.postimg.cc/4dYHVmXG/3D-design-consultancy.png",
+    },
+  ];  
   return <section className={`service-image-grid section-wrap${compact ? " service-image-grid--compact" : ""}`}>{services.map((service) => <article className="service-image-item" key={service.number}><figure><img src={service.image} alt={`Illustrative interior image for ${service.name}; not a completed Warde Interiors project`} loading="lazy" /></figure><span className="service-gold-rule" /><p className="eyebrow">{service.number}</p><h2>{service.name}</h2><p>{service.copy}</p>{!compact && <button
   type="button"
   className="text-link"
