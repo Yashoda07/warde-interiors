@@ -4625,16 +4625,31 @@ body:not(:has(.home-hero)) .site-header__inner {
   /* Keep the photograph visible.
      Fade the milk-white overlay gradually. */
   .home-hero__shade {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(250, 247, 242, 0.96) 0%,
-        rgba(250, 247, 242, 0.88) 22%,
-        rgba(250, 247, 242, 0.70) 42%,
-        rgba(250, 247, 242, 0.40) 62%,
-        rgba(250, 247, 242, 0.14) 82%,
-        transparent 100%
-      );
+    background: linear-gradient(
+      90deg,
+      rgba(250, 247, 242, 0.96) 0%,
+      rgba(250, 247, 242, 0.88) 22%,
+      rgba(250, 247, 242, 0.70) 42%,
+      rgba(250, 247, 242, 0.40) 62%,
+      rgba(250, 247, 242, 0.14) 82%,
+      transparent 100%
+    );
+  
+    /* Fades the top and bottom edges into complete transparency */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 22%,
+      black 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 22%,
+      black 78%,
+      transparent 100%
+    );
   }
 
   .home-hero__content {
