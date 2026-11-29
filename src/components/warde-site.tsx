@@ -622,7 +622,6 @@ export function HomePage() {
 
     <div data-scroll-reveal><TestimonialsMarquee /></div>
 
-    <div data-scroll-reveal><EnquiryCta /></div>
   </>;
 }
 
