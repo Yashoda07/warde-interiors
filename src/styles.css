@@ -5450,3 +5450,43 @@ main .eyebrow {
 .why-section {
   background-color: #FAF8F4 !important;
 }
+
+
+/* =========================================
+   WARDE INTERIORS — SECTION BACKGROUND UPDATE
+========================================= */
+
+/* Services background colour for Process */
+.process-section {
+  background: #FBFAF7 !important;
+}
+
+/* Services background colour for Testimonials */
+.testimonial-peek {
+  background: #FBFAF7 !important;
+}
+
+/* Design Philosophy background colour for Footer */
+.site-footer {
+  background: #FBF3E9 !important;
+  color: #302B25 !important;
+}
+
+/* Footer text colours */
+.footer-brand p,
+.footer-links a,
+.footer-links span:not(.eyebrow),
+.footer-bottom,
+.footer-bottom a {
+  color: #4A382B !important;
+}
+
+/* Footer headings and accents */
+.footer-links .eyebrow {
+  color: #987044 !important;
+}
+
+/* Footer divider */
+.footer-bottom {
+  border-top-color: rgba(104, 67, 45, 0.22) !important;
+}
