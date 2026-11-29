@@ -229,29 +229,55 @@ export function SiteHeader() {
   );
 }
 
+
 export function SiteFooter() {
-  return <footer className="site-footer" id="contact">
-    <div className="footer-top">
-      <div className="footer-brand">
-        <img src={wardeLogo.url} alt="Warde Interiors" width={120} height={80} loading="lazy" />
-        <p>Thoughtful spaces, designed around you.</p>
+  return (
+    <footer className="site-footer" id="contact">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <img
+            src={wardeLogo.url}
+            alt="Warde Interiors"
+            width={120}
+            height={80}
+            loading="lazy"
+          />
+          <p>Thoughtful spaces, designed around you.</p>
+        </div>
+
+        <div className="footer-links">
+          <span className="eyebrow">EXPLORE</span>
+          <a href="/#projects">Projects</a>
+          <Link to="/about">About</Link>
+          <a href="/#services">Services</a>
+          <a href="/#our-process">Our process</a>
+        </div>
+
+        <div className="footer-links">
+          <span className="eyebrow">GET IN TOUCH</span>
+          <a href="mailto:Wardesamiksha58@gmail.com">
+            Wardesamiksha58@gmail.com
+          </a>
+          <a href="tel:+919324190732">+91 93241 90732</a>
+          <a
+            href="https://www.instagram.com/warde_interiors/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Instagram aria-hidden="true" /> Instagram
+          </a>
+          <span>Thane, Maharashtra, India</span>
+        </div>
       </div>
-      <div className="footer-links">
-        <span className="eyebrow">EXPLORE</span>
-      
-        <a href="/#projects">Projects</a>
-      
-        <Link to="/about">About</Link>
-      
-        <a href="/#services">Services</a>
-      
-        <a href="/#our-process">Our process</a>
-      </div>      
-      <div className="footer-links"><span className="eyebrow">GET IN TOUCH</span><a href="mailto:Wardesamiksha58@gmail.com">Wardesamiksha58@gmail.com</a><a href="tel:+919324190732">+91 93241 90732</a><a href="https://www.instagram.com/warde_interiors/" target="_blank" rel="noreferrer"><Instagram aria-hidden="true" /> Instagram</a><span>Thane, Maharashtra, India</span>
-    </div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} Warde Interiors</span><Link to="/privacy">Privacy policy</Link></div>
-  </footer>;
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Warde Interiors</span>
+        <Link to="/privacy">Privacy policy</Link>
+      </div>
+    </footer>
+  );
 }
+
 
 export function PageIntro({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
   return <section className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="page-intro__lead">{lead}</p></section>;
