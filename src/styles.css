@@ -3871,3 +3871,140 @@ body:not(:has(.home-hero)) .site-header__inner {
     min-height: 48px;
   }
 }
+
+/* =========================================
+   ABOUT PAGE — EDITORIAL LAYOUT
+========================================= */
+
+.about-founder {
+  width: min(1050px, calc(100% - 60px));
+  grid-template-columns: 0.82fr 1fr;
+  gap: clamp(45px, 6vw, 80px);
+  align-items: start;
+  padding-block: 40px 85px;
+}
+
+.about-photo {
+  width: 100%;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 480px;
+  margin: 0;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 6px;
+}
+
+.about-photo figcaption {
+  margin-top: 12px;
+  color: #51483D;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.about-copy {
+  padding-top: 8px;
+}
+
+.about-copy .eyebrow {
+  color: #72553C;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+}
+
+.about-copy h2 {
+  margin: 8px 0 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #29251F;
+}
+
+.about-copy > p:not(.eyebrow) {
+  margin-block: 13px;
+  color: #5F574D;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.education-line {
+  border-color: #D8C9B4;
+  margin-top: 25px;
+  padding-block: 16px;
+}
+
+/* Professional Profile */
+.founder-profile {
+  width: min(1050px, calc(100% - 60px));
+  grid-template-columns: 0.85fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  padding-block: 45px 100px;
+}
+
+.founder-profile h2 {
+  font-size: clamp(38px, 4vw, 52px);
+  color: #29251F;
+}
+
+.founder-profile li {
+  color: #5F574D;
+  line-height: 1.7;
+  padding: 16px 0;
+  border-color: #D8C9B4;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .about-founder {
+    grid-template-columns: 0.8fr 1fr;
+    gap: 35px;
+  }
+
+  .about-photo img {
+    height: 430px;
+  }
+
+  .about-copy h2 {
+    font-size: 38px;
+  }
+
+  .founder-profile {
+    gap: 35px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .about-founder,
+  .founder-profile {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-founder {
+    padding-block: 25px 65px;
+  }
+
+  .about-photo img {
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .about-copy h2 {
+    font-size: 39px;
+  }
+
+  .founder-profile {
+    padding-block: 20px 70px;
+  }
+
+  .founder-profile h2 {
+    font-size: 40px;
+  }
+}
