@@ -4177,17 +4177,18 @@ body:not(:has(.home-hero)) .site-header__inner {
   }
 }
 
+
 /* =========================================
    WHY WARDE — STICKY SECTION HEADING
 ========================================= */
 
 .why-section-heading {
   position: sticky;
-  top: 24px;
-  z-index: 30;
+  top: 150px;
+  z-index: 40;
 
-  padding: 12px 0 20px;
-  margin-bottom: 10px;
+  padding: 12px 0 22px;
+  margin-bottom: 12px;
 
   background: var(--background);
 }
@@ -4205,51 +4206,26 @@ body:not(:has(.home-hero)) .site-header__inner {
   line-height: 1.05;
 }
 
-/* Reason headings begin below the sticky section heading */
-.why-reason {
-  top: calc(165px + (var(--reason-index) * 72px));
-}
-
-/* Desktop */
-@media (min-width: 901px) {
-  .why-section-heading {
-    top: 25px;
-  }
-
-  .why-reason {
-    top: calc(165px + (var(--reason-index) * 78px));
-  }
-}
-
 /* Tablet */
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-width: 681px) {
   .why-section-heading {
-    top: 18px;
-    padding-block: 12px 18px;
-  }
-
-  .why-reason {
-    top: calc(150px + (var(--reason-index) * 65px));
+    top: 110px;
   }
 }
 
 /* Mobile */
 @media (max-width: 680px) {
   .why-section-heading {
-    top: 12px;
-    padding-block: 10px 15px;
+    top: 90px;
+    padding: 10px 0 15px;
     margin-bottom: 8px;
   }
 
   .why-section-heading h2 {
     font-size: clamp(36px, 9vw, 48px);
-    margin-bottom: 0;
-  }
-
-  .why-reason {
-    top: calc(130px + (var(--reason-index) * 62px));
   }
 }
+
 
 /* =========================================
    CONTACT + FOOTER — MATCH SECTION PALETTE
@@ -5544,4 +5520,117 @@ main .eyebrow {
 
 .footer-phone span {
   color: inherit;
+}
+
+
+/* =========================================
+   WHY WARDE — FINAL FIVE-REASON STACK
+   ========================================= */
+
+/* Main section */
+.why-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  gap: clamp(45px, 6vw, 100px);
+
+  padding-top: 150px;
+  padding-bottom: 0;
+}
+
+/* Founder image stays visible while reasons stack */
+.why-photo {
+  position: sticky;
+  top: 150px;
+  align-self: start;
+
+  height: 76vh;
+  min-height: 500px;
+  max-height: 850px;
+
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Right-side content */
+.why-content {
+  position: relative;
+  min-width: 0;
+  padding-top: 0;
+}
+
+/* Space for the complete sticky sequence */
+.why-reasons {
+  position: relative;
+  border-top: 2px solid #b99a62;
+
+  /* Keeps the final composition visible until the section ends */
+  padding-bottom: 110vh;
+}
+
+/* Five progressively stacked reasons */
+.why-reason {
+  position: sticky;
+
+  /* First title begins below the sticky section heading */
+  top: calc(285px + (var(--reason-index) * 72px));
+
+  z-index: calc(10 + var(--reason-index));
+
+  padding: 18px 0 24px;
+
+  border-bottom: 2px solid #b99a62;
+  background: var(--background);
+}
+
+/* Description */
+.why-description {
+  opacity: var(--description-opacity, 1);
+  transition: none;
+}
+
+/* Tablet */
+@media (max-width: 900px) and (min-width: 681px) {
+  .why-section {
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: 30px;
+    padding-top: 110px;
+  }
+
+  .why-photo {
+    top: 110px;
+    height: 70vh;
+    min-height: 420px;
+  }
+
+  .why-reason {
+    top: calc(245px + (var(--reason-index) * 65px));
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .why-section {
+    display: block;
+    padding-top: 90px;
+    padding-bottom: 0;
+  }
+
+  .why-photo {
+    display: none;
+  }
+
+  .why-content {
+    width: 100%;
+  }
+
+  .why-reasons {
+    padding-bottom: 85vh;
+  }
+
+  .why-reason {
+    top: calc(185px + (var(--reason-index) * 62px));
+    padding: 14px 0 18px;
+  }
 }
