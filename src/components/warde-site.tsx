@@ -259,15 +259,16 @@ export function SiteFooter() {
             Wardesamiksha58@gmail.com
           </a>
           <div className="footer-phone">
-        <a
-            href="https://wa.me/919324190732"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Chat with us on WhatsApp"
-            className="footer-whatsapp"
-          >
+             <a href="tel:+919324190732">+91 93241 90732</a>
+            <a
+              href="https://wa.me/919324190732"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat with us on WhatsApp"
+              className="footer-whatsapp"
+            >
             <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
-          </a>
+            </a>
           </div>
           <a
             href="https://www.instagram.com/warde_interiors/"
