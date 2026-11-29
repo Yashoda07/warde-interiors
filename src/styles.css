@@ -4175,3 +4175,77 @@ body:not(:has(.home-hero)) .site-header__inner {
     font-size: 29px;
   }
 }
+
+/* =========================================
+   WHY WARDE — STICKY SECTION HEADING
+========================================= */
+
+.why-section-heading {
+  position: sticky;
+  top: 24px;
+  z-index: 30;
+
+  padding: 12px 0 20px;
+  margin-bottom: 10px;
+
+  background: var(--background);
+}
+
+.why-section-heading .eyebrow {
+  margin-bottom: 12px;
+  color: #806244;
+  letter-spacing: 0.13em;
+}
+
+.why-section-heading h2 {
+  margin: 0;
+  max-width: 650px;
+  font-size: clamp(40px, 4.2vw, 62px);
+  line-height: 1.05;
+}
+
+/* Reason headings begin below the sticky section heading */
+.why-reason {
+  top: calc(165px + (var(--reason-index) * 72px));
+}
+
+/* Desktop */
+@media (min-width: 901px) {
+  .why-section-heading {
+    top: 25px;
+  }
+
+  .why-reason {
+    top: calc(165px + (var(--reason-index) * 78px));
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .why-section-heading {
+    top: 18px;
+    padding-block: 12px 18px;
+  }
+
+  .why-reason {
+    top: calc(150px + (var(--reason-index) * 65px));
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .why-section-heading {
+    top: 12px;
+    padding-block: 10px 15px;
+    margin-bottom: 8px;
+  }
+
+  .why-section-heading h2 {
+    font-size: clamp(36px, 9vw, 48px);
+    margin-bottom: 0;
+  }
+
+  .why-reason {
+    top: calc(130px + (var(--reason-index) * 62px));
+  }
+}
