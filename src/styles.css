@@ -4249,3 +4249,181 @@ body:not(:has(.home-hero)) .site-header__inner {
     top: calc(130px + (var(--reason-index) * 62px));
   }
 }
+
+/* =========================================
+   CONTACT + FOOTER — MATCH SECTION PALETTE
+========================================= */
+
+/* Contact uses the Process section background */
+.enquiry-cta {
+  background: #F1EAE0 !important;
+  color: #38352F;
+}
+
+.enquiry-cta h2 {
+  color: #38352F;
+}
+
+.enquiry-cta p:not(.eyebrow) {
+  color: #66594A;
+}
+
+.enquiry-cta .eyebrow {
+  color: #806244;
+}
+
+/* Footer uses the Design Philosophy background */
+.site-footer {
+  background: #FBF3E9 !important;
+  color: #38352F;
+}
+
+.site-footer p {
+  color: #66594A;
+}
+
+.site-footer .footer-links .eyebrow {
+  color: #947449;
+}
+
+.site-footer .footer-links a,
+.site-footer .footer-links span:not(.eyebrow) {
+  color: #51483D;
+}
+
+.site-footer .footer-links a:hover {
+  color: #9B7949;
+}
+
+/* Footer bottom border */
+.site-footer {
+  border-top: 1px solid #E4DDD2;
+}
+
+/* =========================================
+   WARDE — SUBTLE PREMIUM MOTION
+========================================= */
+
+/* Scroll reveal */
+[data-scroll-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-scroll-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Buttons */
+.hero-primary-cta,
+.hero-secondary-cta,
+.header-cta,
+.cta-outline {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hero-primary-cta:hover,
+.hero-secondary-cta:hover,
+.header-cta:hover,
+.cta-outline:hover {
+  transform: translateY(-2px);
+}
+
+/* Navbar */
+.site-header__inner {
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Portfolio cards */
+.project-item {
+  transition: transform 0.45s ease;
+}
+
+.project-item:hover {
+  transform: translateY(-4px);
+}
+
+/* Project image hover */
+.project-image-link img {
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.project-image-link:hover img {
+  transform: scale(1.025);
+}
+
+/* Service cards */
+.service-image-item {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.service-image-item:hover {
+  border-color: #D6C3A0;
+}
+
+/* Process cards */
+.process-card {
+  transition: transform 0.35s ease;
+}
+
+.process-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Links */
+.nav-link,
+.text-link,
+.footer-links a {
+  transition: color 0.25s ease;
+}
+
+/* Gold divider */
+.section-gold-divider {
+  transition: opacity 0.5s ease;
+}
+
+/* Founder portrait */
+.about-photo img,
+.why-photo img,
+.philosophy-image img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.about-photo:hover img,
+.why-photo:hover img,
+.philosophy-image:hover img {
+  transform: scale(1.015);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
