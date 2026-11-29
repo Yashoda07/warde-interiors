@@ -484,7 +484,7 @@ export function HomePage() {
       {/* LEFT: INTERIOR IMAGE */}
       <figure className="philosophy-image">
         <img
-          src={philosophyPhoto.url}
+          src="https://i.postimg.cc/gJQzNZw9/design-philosophy.png"
           alt="A thoughtfully designed residential interior with warm natural tones"
           width={433}
           height={800}
