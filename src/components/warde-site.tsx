@@ -112,14 +112,7 @@ export function SiteHeader() {
         
           <a href="/#projects" className="nav-link">Projects</a>
         
-          <Link
-            to="/about"
-            className="nav-link"
-            activeProps={{ className: "nav-link nav-link--active" }}
-          >
-            About
-          </Link>
-        
+          <<a href="/#about" className="nav-link"> About </a>
           <a href="/#services" className="nav-link">Services</a>
           <a href="/#our-process" className="nav-link">Process</a>
           <a href="/#contact" className="nav-link">Contact</a>
