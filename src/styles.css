@@ -4920,3 +4920,68 @@ main .eyebrow {
 .section-gold-divider {
   opacity: 0.8;
 }
+
+/* =========================================
+   HERO — STRONGER TEXT CONTRAST
+========================================= */
+
+/* WARDE INTERIORS eyebrow */
+.home-hero__content > p.hero-eyebrow {
+  color: #38291B !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em;
+  text-shadow: none !important;
+}
+
+/* Eyebrow gold line */
+.hero-eyebrow span {
+  background: #A9854F !important;
+}
+
+/* Hero description */
+.home-hero__content > p.hero-description {
+  color: #3F3429 !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  line-height: 1.65;
+  text-shadow: none !important;
+}
+
+/* Explore Projects button */
+.hero-primary-cta {
+  color: #FBFAF7 !important;
+  background: #59391F !important;
+  border: 1px solid #B99A62 !important;
+}
+
+/* Discuss Your Space button */
+.hero-secondary-cta {
+  color: #3B2D20 !important;
+  border: 1px solid #B99A62 !important;
+  font-weight: 500 !important;
+}
+
+/* Hero text clarity on tablet */
+@media (max-width: 900px) {
+  .home-hero__content > p.hero-eyebrow {
+    font-size: 11px !important;
+  }
+
+  .home-hero__content > p.hero-description {
+    font-size: 18px !important;
+  }
+}
+
+/* Hero text clarity on mobile */
+@media (max-width: 680px) {
+  .home-hero__content > p.hero-eyebrow {
+    font-size: 9px !important;
+    font-weight: 700 !important;
+  }
+
+  .home-hero__content > p.hero-description {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+  }
+}
