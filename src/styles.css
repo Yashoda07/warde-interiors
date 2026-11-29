@@ -1420,7 +1420,7 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   left: 0;
   z-index: 1000;
   width: 100%;
-  padding: 18px 0;
+  padding: 26px 0;
   background: transparent;
   border: 0;
   pointer-events: none;
@@ -1524,7 +1524,7 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 
 @media (max-width: 680px) {
   .site-header {
-    padding: 12px 0;
+    padding: 16px 0;
   }
 
   .site-header__inner {
@@ -3255,7 +3255,7 @@ body:not(:has(.home-hero)) .site-header__inner {
 /* Tablet: switch to hamburger before the navbar gets crowded */
 @media (max-width: 760px) {
   .site-header {
-    padding: 10px 0;
+    padding: 16px 0;
   }
 
   .site-header__inner {
