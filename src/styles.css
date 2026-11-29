@@ -5439,3 +5439,8 @@ main .eyebrow {
   background: #765137 !important;
   color: #FFFFFF !important;
 }
+
+/* Match Testimonials to Design Philosophy */
+.testimonial-peek {
+  background: #FBF3E9 !important;
+}
