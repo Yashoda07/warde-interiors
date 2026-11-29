@@ -4684,9 +4684,9 @@ body:not(:has(.home-hero)) .site-header__inner {
     radial-gradient(
       ellipse at center,
       rgba(250, 247, 242, 0.96) 0%,
-      rgba(250, 247, 242, 0.91) 38%,
-      rgba(250, 247, 242, 0.76) 58%,
-      rgba(250, 247, 242, 0.38) 76%,
+      rgba(250, 247, 242, 0.90) 38%,
+      rgba(250, 247, 242, 0.72) 58%,
+      rgba(250, 247, 242, 0.34) 76%,
       transparent 100%
     );
   }
