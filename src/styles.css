@@ -5655,3 +5655,44 @@ main .eyebrow {
 .why-reasons {
   padding-bottom: 35vh;
 }
+
+
+/* =========================================
+   THE ATELIER — WIDER LUXURY PROJECT GRID
+========================================= */
+
+@media (min-width: 901px) {
+
+  /* Match the wider Design Philosophy layout */
+  .selected-section {
+    width: min(1440px, calc(100% - 64px));
+    max-width: 1440px;
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  /* Larger images with more breathing room */
+  .selected-section .project-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 48px;
+    width: 100%;
+  }
+
+  .selected-section .project-item {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .selected-section .project-image-link {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .selected-section .project-image-link img {
+    width: 100%;
+    height: 390px !important;
+    object-fit: cover;
+  }
+}
