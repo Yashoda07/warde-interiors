@@ -859,13 +859,13 @@ function ServiceImageGrid({ compact = false }: { compact?: boolean }) {
       number: "01",
       name: "Interior Designing",
       copy: "Complete interior-design services from initial consultation and concept development through design coordination and execution.",
-      image: "https://i.postimg.cc/SxWnDb62/warde-portrait2.png",
+      image: "https://i.postimg.cc/L8Pr3SNx/mobile-hero-bg.png",
     },
     {
       number: "02",
       name: "Colour Consultancy",
       copy: "A completely virtual service helping clients select appropriate colour palettes for their spaces.",
-      image: "https://i.postimg.cc/gjwjX5q6/color-consultancy-image.png",
+      image: "https://i.postimg.cc/vB6XxJf2/services-2.png",
     },
     {
       number: "03",
