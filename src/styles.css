@@ -5374,3 +5374,68 @@ main .eyebrow {
     left: 108px;
   }
 }
+
+
+/* =========================================
+   TESTIMONIAL + FOOTER — LIGHT TAUPE THEME
+========================================= */
+
+:root {
+  --footer-taupe: #E9E0D4;
+}
+
+/* Testimonials background */
+.testimonial-peek {
+  background: var(--footer-taupe) !important;
+  color: #4A382B;
+}
+
+/* Footer background */
+.site-footer {
+  background: var(--footer-taupe) !important;
+  color: #4A382B;
+}
+
+/* Footer brand tagline */
+.footer-brand p {
+  color: #6A5544 !important;
+}
+
+/* Footer section headings */
+.footer-links .eyebrow {
+  color: #987044 !important;
+}
+
+/* Footer links and contact information */
+.footer-links a,
+.footer-links span:not(.eyebrow) {
+  color: #4A382B !important;
+}
+
+/* Hover effect */
+.footer-links a:hover,
+.footer-bottom a:hover {
+  color: #A8793F !important;
+}
+
+/* Footer bottom divider */
+.footer-bottom {
+  border-top: 1px solid rgba(104, 67, 45, 0.22) !important;
+  color: #806B58 !important;
+}
+
+.footer-bottom a {
+  color: #6A5544 !important;
+}
+
+/* Keep the project enquiry button contrasting */
+.footer-project-cta {
+  background: #59391F !important;
+  color: #FFF8EF !important;
+  border-color: #B98A48 !important;
+}
+
+.footer-project-cta:hover {
+  background: #765137 !important;
+  color: #FFFFFF !important;
+}
