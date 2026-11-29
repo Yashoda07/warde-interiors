@@ -112,7 +112,7 @@ export function SiteHeader() {
         
           <a href="/#projects" className="nav-link">Projects</a>
         
-          <<a href="/#about" className="nav-link"> About </a>
+          <a href="/#about" className="nav-link">About</a>
           <a href="/#services" className="nav-link">Services</a>
           <a href="/#our-process" className="nav-link">Process</a>
           <a href="/#contact" className="nav-link">Contact</a>
