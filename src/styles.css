@@ -4799,3 +4799,14 @@ body:not(:has(.home-hero)) .site-header__inner {
     transition: none;
   }
 }
+
+/* =========================================
+   MOBILE ONLY — HERO BACKGROUND IMAGE
+========================================= */
+
+@media (max-width: 680px) {
+  .home-hero > img {
+    content: url("https://i.postimg.cc/L8Pr3SNx/mobile-hero-bg.png");
+    object-position: center center;
+  }
+}
