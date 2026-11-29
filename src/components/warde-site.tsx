@@ -949,58 +949,80 @@ const wardeReasons = [
 ];
 
 function WhyWardeSection() {
+  
   useEffect(() => {
     const section = document.querySelector(".why-section");
     if (!section) return;
-
+  
     const reasons = Array.from(
       section.querySelectorAll<HTMLElement>(".why-reason")
     );
-
-    const originalPositions = reasons.map(
-      (reason) => reason.getBoundingClientRect().top + window.scrollY
-    );
-
+  
+    let originalPositions: number[] = [];
+  
+    // Recalculate original positions
+    const calculatePositions = () => {
+      originalPositions = reasons.map(
+        (reason) =>
+          reason.getBoundingClientRect().top + window.scrollY
+      );
+    };
+  
+    // Fade descriptions while scrolling
     const updateDescriptions = () => {
       const scrollY = window.scrollY;
-
+  
       reasons.forEach((reason, index) => {
-        const heading = reason.querySelector(".why-reason-heading");
-        const description = reason.querySelector(".why-description");
-
-        if (!heading || !description) return;
-
+        const description =
+          reason.querySelector<HTMLElement>(".why-description");
+  
+        if (!description) return;
+  
         const absoluteTop = originalPositions[index];
-        const stickyTop = parseFloat(getComputedStyle(reason).top) || 0;
-
+  
+        const stickyTop =
+          parseFloat(getComputedStyle(reason).top) || 0;
+  
         const fadeStart = absoluteTop - stickyTop;
         const fadeDistance = 180;
-
+  
         const progress = Math.max(
           0,
           Math.min(1, (scrollY - fadeStart) / fadeDistance)
         );
-
+  
+        const opacity = 1 - progress;
+  
         description.style.setProperty(
           "--description-opacity",
-          String(1 - progress)
+          String(opacity)
         );
       });
     };
-
+  
+    // Initial calculation
+    calculatePositions();
     updateDescriptions();
-
+  
+    // Scroll listener
     window.addEventListener("scroll", updateDescriptions, {
       passive: true,
     });
-
-    window.addEventListener("resize", updateDescriptions);
-
+  
+    // Resize listener
+    const handleResize = () => {
+      calculatePositions();
+      updateDescriptions();
+    };
+  
+    window.addEventListener("resize", handleResize);
+  
     return () => {
       window.removeEventListener("scroll", updateDescriptions);
-      window.removeEventListener("resize", updateDescriptions);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
+
 
   return (
     <section className="why-section section-wrap">
