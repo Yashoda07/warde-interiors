@@ -4987,111 +4987,215 @@ main .eyebrow {
 }
 
 
+
 /* =====================================================
-   WARDE INTERIORS — TABLET & MOBILE PROCESS TIMELINE
-   Desktop layout remains unchanged.
+   WARDE INTERIORS — RESPONSIVE PROCESS SECTION
+   Desktop + Tablet: Horizontal
+   Mobile: Vertical
 ===================================================== */
 
-@media (max-width: 900px) {
 
-  /* Main section */
+/* =========================================
+   TABLET: HORIZONTAL TIMELINE
+   681px – 1024px
+========================================= */
+
+@media (min-width: 681px) and (max-width: 1024px) {
+
   .process-section {
-    padding: 48px 6% 42px !important;
-    margin: 22px 12px !important;
-    border-radius: 24px !important;
+    padding: 38px 3% 48px !important;
+    margin: 24px 12px !important;
   }
 
-  /* Section heading */
   .process-heading {
     justify-content: center;
     gap: 18px;
-    margin-bottom: 48px;
+    margin-bottom: 42px;
   }
 
   .process-heading span {
-    width: min(100px, 16%);
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      #B98A48
-    );
+    width: min(150px, 18%);
   }
 
   .process-heading p {
-    font-size: 15px;
-    letter-spacing: 5px;
+    font-size: 13px;
+    letter-spacing: 4px;
     white-space: nowrap;
   }
 
-  /* Vertical timeline */
+  /* Keep all FIVE steps in one horizontal row */
   .process-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    position: relative;
   }
 
-  /* Vertical gold connecting line */
+  /* Horizontal connecting line */
   .process-grid::before {
-    display: block;
+    display: block !important;
     position: absolute;
-    top: 75px;
-    bottom: 75px;
-    left: 74px;
+    top: 35px;
+    left: 9%;
+    right: 9%;
+    width: auto;
+    height: 1px;
+    bottom: auto;
+    background: #C49A60;
+  }
+
+  .process-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    padding-bottom: 0;
+  }
+
+  .process-card:last-child {
+    grid-column: auto !important;
+  }
+
+  /* Number and icon circles */
+  .process-icon-wrap {
+    margin-bottom: 12px;
+    padding-top: 20px;
+  }
+
+  .process-number {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .process-icon {
+    width: 76px;
+    height: 76px;
+    margin-top: 20px;
+  }
+
+  .process-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Titles */
+  .process-card h3 {
+    font-size: clamp(16px, 2.1vw, 21px);
+    line-height: 1.2;
+    margin-bottom: 9px;
+  }
+
+  /* Descriptions */
+  .process-card p {
+    max-width: 155px;
+    font-size: clamp(10px, 1.25vw, 12px);
+    line-height: 1.7;
+  }
+}
+
+
+/* =========================================
+   MOBILE: VERTICAL TIMELINE
+   680px and below
+========================================= */
+
+@media (max-width: 680px) {
+
+  .process-section {
+    margin: 22px 10px !important;
+    padding: 38px 18px 40px !important;
+    border-radius: 22px !important;
+  }
+
+  /* Heading */
+  .process-heading {
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 38px;
+  }
+
+  .process-heading span {
+    width: 13%;
+  }
+
+  .process-heading p {
+    font-size: 12px;
+    letter-spacing: 3.5px;
+    white-space: nowrap;
+  }
+
+  /* One column: five vertical rows */
+  .process-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    position: relative;
+  }
+
+  /* Vertical connecting line behind circles */
+  .process-grid::before {
+    display: block !important;
+    position: absolute;
+    top: 55px;
+    bottom: 55px;
+    left: 55px;
     right: auto;
     width: 1px;
     height: auto;
-    background: #B98A48;
+    background: #C49A60;
     z-index: 0;
   }
 
-  /* Individual process row */
+  /* Each process step */
   .process-card {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr);
     grid-template-rows: auto auto;
-    column-gap: 28px;
+    column-gap: 16px;
     align-items: center;
     position: relative;
     text-align: left;
-    padding-bottom: 25px;
+    padding-bottom: 22px;
   }
 
-  /* Remove special positioning of fifth step */
   .process-card:last-child {
-    grid-column: auto;
+    grid-column: auto !important;
   }
 
-  /* Large numbered circular element */
+  /* One large circle containing number and icon */
   .process-icon-wrap {
     grid-column: 1;
     grid-row: 1 / 3;
 
-    position: relative;
-    width: 150px;
-    height: 150px;
-    padding: 0;
-    margin: 0;
+    width: 112px;
+    height: 112px;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
+    position: relative;
+    padding: 0;
+    margin: 0;
 
     border: 1.5px solid #C49A60;
     border-radius: 50%;
 
     background: #F8F0E5;
+
     box-shadow:
-      0 8px 20px rgba(104, 67, 45, 0.12),
-      inset 0 0 0 5px rgba(255, 255, 255, 0.55);
+      0 7px 18px rgba(104, 67, 45, 0.10),
+      inset 0 0 0 4px rgba(255,255,255,0.55);
 
     z-index: 1;
   }
 
-  /* Number INSIDE the main circle */
+  /* Number inside circle */
   .process-number {
     position: absolute;
-    top: 12px;
+    top: 7px;
     left: 50%;
 
     width: auto;
@@ -5099,54 +5203,59 @@ main .eyebrow {
 
     transform: translateX(-50%);
 
+    display: block;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-style: italic;
+    font-weight: 500;
+    color: #68432D;
+  }
+
+  /* Icon inside circle */
+  .process-icon {
+    position: absolute;
+    top: 41px;
+
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+    margin: 0;
+
     border: none;
     border-radius: 0;
     background: transparent;
 
     color: #68432D;
-    font-family: var(--font-serif);
-    font-size: 25px;
-    font-style: italic;
-    font-weight: 500;
-  }
-
-  /* Icon inside the numbered circle */
-  .process-icon {
-    position: absolute;
-    top: 58px;
-
-    width: 65px;
-    height: 65px;
-    margin: 0;
-
-    border: none;
-    background: transparent;
-    color: #68432D;
-
     box-shadow: none;
   }
 
   .process-icon svg {
-    width: 43px;
-    height: 43px;
+    width: 37px;
+    height: 37px;
     stroke-width: 1.5;
   }
 
-  /* Process titles */
+  /* Titles on right */
   .process-card h3 {
     grid-column: 2;
     grid-row: 1;
 
     margin: 0 0 5px;
 
-    color: #57351F;
     font-family: var(--font-serif);
-    font-size: 31px;
+    font-size: clamp(22px, 6vw, 28px);
     font-weight: 500;
     line-height: 1.2;
+    color: #57351F;
   }
 
-  /* Process descriptions */
+  /* Descriptions on right */
   .process-card p {
     grid-column: 2;
     grid-row: 2;
@@ -5154,18 +5263,17 @@ main .eyebrow {
     max-width: 100%;
     margin: 0;
 
-    color: #684A35;
-    font-size: 17px;
-    font-weight: 400;
+    font-size: 14px;
     line-height: 1.65;
+    color: #684A35;
   }
 
-  /* Gold divider after each process description */
+  /* Gold divider beneath each step */
   .process-card::after {
     content: "";
     position: absolute;
 
-    left: 178px;
+    left: 128px;
     right: 0;
     bottom: 0;
 
@@ -5174,7 +5282,7 @@ main .eyebrow {
     background: linear-gradient(
       90deg,
       #C49A60,
-      rgba(196, 154, 96, 0.15)
+      rgba(196,154,96,0.15)
     );
   }
 
@@ -5182,118 +5290,34 @@ main .eyebrow {
     display: none;
   }
 
-  /* Decorative bottom divider */
+  /* Bottom decorative gold divider */
   .process-section::after {
     content: "✦";
     display: block;
-
-    margin: 30px auto 0;
     text-align: center;
 
+    margin: 28px auto 0;
+
     color: #A87535;
-    font-size: 27px;
+    font-size: 26px;
     line-height: 1;
 
     background: linear-gradient(
       to right,
-      transparent 0%,
-      #C49A60 25%,
-      transparent 25%,
-      transparent 75%,
-      #C49A60 75%,
-      transparent 100%
+      transparent,
+      #C49A60 30%,
+      transparent 30%,
+      transparent 70%,
+      #C49A60 70%,
+      transparent
     ) center / 100% 1px no-repeat;
   }
 }
 
 
-/* =====================================================
-   MOBILE REFINEMENTS
-===================================================== */
-
-@media (max-width: 680px) {
-
-  .process-section {
-    padding: 38px 18px 35px !important;
-    margin: 18px 8px !important;
-    border-radius: 22px !important;
-  }
-
-  .process-heading {
-    gap: 12px;
-    margin-bottom: 36px;
-  }
-
-  .process-heading span {
-    width: 13%;
-  }
-
-  .process-heading p {
-    font-size: 13px;
-    letter-spacing: 3.5px;
-  }
-
-  .process-grid {
-    gap: 24px;
-  }
-
-  /* Smaller timeline circles for mobile */
-  .process-grid::before {
-    left: 57px;
-    top: 57px;
-    bottom: 57px;
-  }
-
-  .process-card {
-    grid-template-columns: 116px minmax(0, 1fr);
-    column-gap: 14px;
-    padding-bottom: 21px;
-  }
-
-  .process-icon-wrap {
-    width: 116px;
-    height: 116px;
-  }
-
-  .process-number {
-    top: 8px;
-    font-size: 21px;
-  }
-
-  .process-icon {
-    top: 43px;
-    width: 55px;
-    height: 55px;
-  }
-
-  .process-icon svg {
-    width: 35px;
-    height: 35px;
-  }
-
-  .process-card h3 {
-    font-size: clamp(22px, 6vw, 27px);
-    margin-bottom: 5px;
-  }
-
-  .process-card p {
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  .process-card::after {
-    left: 130px;
-  }
-
-  .process-section::after {
-    margin-top: 25px;
-  }
-}
-
-
-/* =====================================================
-   EXTRA SMALL PHONES
-===================================================== */
+/* =========================================
+   SMALL MOBILE: 390px and below
+========================================= */
 
 @media (max-width: 390px) {
 
@@ -5301,39 +5325,52 @@ main .eyebrow {
     padding-inline: 13px !important;
   }
 
+  .process-grid {
+    gap: 23px !important;
+  }
+
   .process-card {
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     column-gap: 12px;
   }
 
   .process-icon-wrap {
-    width: 100px;
-    height: 100px;
+    width: 96px;
+    height: 96px;
   }
 
   .process-grid::before {
-    left: 49px;
-    top: 50px;
-    bottom: 50px;
-  }
-
-  .process-icon {
-    top: 37px;
+    left: 47px;
+    top: 48px;
+    bottom: 48px;
   }
 
   .process-number {
+    top: 6px;
     font-size: 19px;
   }
 
+  .process-icon {
+    top: 35px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .process-icon svg {
+    width: 33px;
+    height: 33px;
+  }
+
   .process-card h3 {
-    font-size: 22px;
+    font-size: 21px;
   }
 
   .process-card p {
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .process-card::after {
-    left: 112px;
+    left: 108px;
   }
 }
