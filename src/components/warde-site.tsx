@@ -770,8 +770,95 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   );
 }
 
+
 export function AboutPage() {
-  return <main><PageIntro eyebrow="THE PERSON BEHIND THE STUDIO" title="An approach shaped around the way you live." lead="Warde Interiors is led by Samiksha Sudesh Warde, Founder & Interior Designer, based in Thane, Maharashtra." /><section className="about-founder section-wrap"><figure className="about-photo"><img src={founderAboutPortrait.url} alt="Samiksha Warde, founder of Warde Interiors" width={450} height={800} /><figcaption>Samiksha Warde · Founder & Interior Designer</figcaption></figure><div className="about-copy"><p className="eyebrow">SAMIKSHA SUDESH WARDE</p><h2>Design with everyday life at its centre.</h2><p>Samiksha Warde is the founder of Warde Interiors, driven by a passion for transforming spaces into thoughtfully designed, functional and aesthetically refined environments.</p><p>With a formal background in Interior Design, she combines creativity, practical space planning and a keen eye for detail to create interiors that reflect each client’s individuality, preferences and lifestyle.</p><p>Her design philosophy centres on balancing aesthetics with functionality, bringing together timeless elements, carefully selected materials and thoughtfully curated details.</p><p>At Warde Interiors, every project begins with understanding the client’s vision and translating it into spaces that feel personal, harmonious and timeless.</p><div className="education-line"><span className="eyebrow">PROFESSIONAL PROFILE</span><span>Interior design · since 2021<br />Thane, Maharashtra</span></div></div></section><section className="founder-profile section-wrap"><div><p className="eyebrow">PROFESSIONAL PROFILE</p><h2>Considered from plan to finish.</h2></div><ul>{["Founder of Warde Interiors, specialising in bespoke residential interiors.", "Expertise in space planning, design conceptualisation and development.", "Proficient in 2D technical drawings, furniture layouts and 3D visualisation.", "Experience in material selection, colour schemes and finish coordination.", "Involved in client consultation, design coordination and project execution."].map((item) => <li key={item}>{item}</li>)}</ul></section><section className="about-belief"><p className="eyebrow">A BELIEF THAT GUIDES EACH PROJECT</p><h2>“Function first.<br /> Design that naturally follows.”</h2><p>Functional and balanced spaces, timeless detailing and materials, and interiors shaped around each client’s lifestyle and requirements.</p></section><EnquiryCta compact /></main>;
+  return (
+    <main>
+      <PageIntro
+        eyebrow="THE PERSON BEHIND THE STUDIO"
+        title="An approach shaped around the way you live."
+        lead="Warde Interiors is led by Samiksha Sudesh Warde, Founder & Interior Designer, based in Thane, Maharashtra."
+      />
+
+      <section className="about-founder section-wrap">
+        <figure className="about-photo">
+          <img
+            src={founderAboutPortrait.url}
+            alt="Samiksha Warde, founder of Warde Interiors"
+            width={450}
+            height={800}
+          />
+          <figcaption>
+            Samiksha Warde · Founder & Interior Designer
+          </figcaption>
+        </figure>
+
+        <div className="about-copy">
+          <p className="eyebrow">SAMIKSHA SUDESH WARDE</p>
+
+          <h2>Design with everyday life at its centre.</h2>
+
+          <p>
+            Samiksha Warde is the founder of Warde Interiors,
+            driven by a passion for transforming spaces into
+            thoughtfully designed, functional and aesthetically
+            refined environments.
+          </p>
+
+          <p>
+            With a formal background in Interior Design, she
+            combines creativity, practical space planning and
+            a keen eye for detail to create interiors that
+            reflect each client’s individuality, preferences
+            and lifestyle.
+          </p>
+
+          <p>
+            Her design philosophy centres on balancing
+            aesthetics with functionality, bringing together
+            timeless elements, carefully selected materials
+            and thoughtfully curated details.
+          </p>
+
+          <p>
+            At Warde Interiors, every project begins with
+            understanding the client’s vision and translating
+            it into spaces that feel personal, harmonious
+            and timeless.
+          </p>
+
+          <div className="education-line">
+            <span className="eyebrow">PROFESSIONAL PROFILE</span>
+            <span>
+              Interior design · since 2021
+              <br />
+              Thane, Maharashtra
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* PROFESSIONAL PROFILE — KEEP THIS SECTION */}
+      <section className="founder-profile section-wrap">
+        <div>
+          <p className="eyebrow">PROFESSIONAL PROFILE</p>
+          <h2>Considered from plan to finish.</h2>
+        </div>
+
+        <ul>
+          {[
+            "Founder of Warde Interiors, specialising in bespoke residential interiors.",
+            "Expertise in space planning, design conceptualisation and development.",
+            "Proficient in 2D technical drawings, furniture layouts and 3D visualisation.",
+            "Experience in material selection, colour schemes and finish coordination.",
+            "Involved in client consultation, design coordination and project execution."
+          ].map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
 }
 
 function ServiceImageGrid({ compact = false }: { compact?: boolean }) {
