@@ -3666,3 +3666,208 @@ body:not(:has(.home-hero)) .site-header__inner {
     gap: 8px;
   }
 }
+
+/* =========================================
+   WARDE — HOMEPAGE HERO REFINEMENT
+   Editorial, light, warm and premium
+========================================= */
+
+.home-hero {
+  background: #F7F3EC;
+  color: #38352F;
+}
+
+/* Soft milk-white fade on the left */
+.home-hero__shade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(250, 247, 242, 0.97) 0%,
+      rgba(250, 247, 242, 0.91) 23%,
+      rgba(250, 247, 242, 0.74) 42%,
+      rgba(250, 247, 242, 0.32) 59%,
+      rgba(250, 247, 242, 0.03) 78%,
+      transparent 100%
+    );
+}
+
+/* Hero positioning */
+.home-hero__content {
+  width: min(1100px, 82%);
+  margin-left: max(10.5vw, calc((100vw - 1520px) / 2));
+  transform: translateY(20px);
+}
+
+/* Small eyebrow */
+.home-hero__content > p.hero-eyebrow {
+  color: #574331;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-shadow: none;
+  margin-bottom: 25px;
+}
+
+.hero-eyebrow span {
+  flex-basis: 70px;
+  background: #B99A62;
+}
+
+/* Main headline */
+.home-hero h1 {
+  max-width: 850px;
+  color: #29251F;
+  font-size: clamp(58px, 5.3vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-shadow: none;
+}
+
+.home-hero h1 em {
+  color: #72553C;
+}
+
+/* Description */
+.home-hero__content > p.hero-description {
+  max-width: 470px;
+  margin: 25px 0 32px;
+  color: #51483D;
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.65;
+  text-shadow: none;
+}
+
+/* Buttons */
+.hero-actions {
+  gap: 14px;
+}
+
+.hero-primary-cta {
+  min-width: 188px;
+  min-height: 49px;
+  padding-inline: 25px !important;
+  border: 1px solid #B99A62 !important;
+  background: #59391F !important;
+  color: #FBFAF7 !important;
+  font-family: var(--font-serif);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  box-shadow: none;
+}
+
+.hero-primary-cta:hover {
+  background: #745337 !important;
+  transform: translateY(-2px);
+}
+
+/* Discuss your space */
+.hero-secondary-cta {
+  min-width: 198px;
+  min-height: 49px;
+  padding-inline: 24px;
+  border: 1px solid #B99A62;
+  background: rgba(250, 247, 242, 0.48);
+  color: #45382A;
+  font-family: var(--font-serif);
+  font-size: 14px;
+}
+
+.hero-secondary-cta:hover {
+  background: rgba(214, 195, 160, 0.25);
+  border-color: #A9854F;
+  color: #45382A;
+}
+
+/* Respect the reference image on desktop */
+@media (min-width: 901px) {
+  .home-hero > img {
+    object-position: center 54%;
+  }
+}
+
+/* HERO — TABLET */
+@media (max-width: 900px) {
+  .home-hero__shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(250, 247, 242, 0.96),
+        rgba(250, 247, 242, 0.83) 48%,
+        rgba(250, 247, 242, 0.28)
+      );
+  }
+
+  .home-hero__content {
+    width: 88%;
+    margin-left: 6%;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(54px, 7vw, 75px);
+  }
+}
+
+/* HERO — MOBILE */
+@media (max-width: 680px) {
+  .home-hero {
+    min-height: 760px;
+    min-height: 90svh;
+  }
+
+  .home-hero > img {
+    object-position: 65% center;
+  }
+
+  .home-hero__shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(250, 247, 242, 0.96),
+        rgba(250, 247, 242, 0.88)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(250, 247, 242, 0.2),
+        transparent
+      );
+  }
+
+  .home-hero__content {
+    width: calc(100% - 40px);
+    margin: 0 20px;
+    transform: translateY(15px);
+  }
+
+  .home-hero__content > p.hero-eyebrow {
+    white-space: normal;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    gap: 10px;
+  }
+
+  .hero-eyebrow span {
+    flex: 0 0 35px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(47px, 11.5vw, 65px);
+    line-height: 1;
+  }
+
+  .home-hero__content > p.hero-description {
+    font-size: 17px;
+    max-width: 340px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-primary-cta,
+  .hero-secondary-cta {
+    min-width: 205px;
+    min-height: 48px;
+  }
+}
