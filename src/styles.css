@@ -4008,3 +4008,39 @@ body:not(:has(.home-hero)) .site-header__inner {
     font-size: 40px;
   }
 }
+
+
+/* =========================================
+   PORTFOLIO — IMAGE FRAMING FIX
+========================================= */
+
+/* Restore image to the actual image frame */
+.project-image-link img {
+  top: 0 !important;
+  height: 100% !important;
+  object-fit: cover;
+  transform: none;
+  animation: none !important;
+}
+
+/* Project 1 and Project 3:
+   preserve more of the original photograph */
+.project-item:nth-child(1) .project-image-link img,
+.project-item:nth-child(3) .project-image-link img {
+  object-fit: contain;
+  background: #F1EAE0;
+  object-position: center;
+}
+
+/* Keep a subtle hover interaction */
+.project-image-link:hover img {
+  transform: scale(1.015);
+  transition: transform 0.45s ease;
+}
+
+/* Disable the old scroll parallax for project images */
+@supports (animation-timeline: view()) {
+  .project-image-link img {
+    animation: none !important;
+  }
+}
