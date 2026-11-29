@@ -283,7 +283,6 @@ export function SiteFooter() {
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Warde Interiors</span>
-        <Link to="/privacy">Privacy policy</Link>
       </div>
     </footer>
   );
