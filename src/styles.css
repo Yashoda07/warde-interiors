@@ -5519,3 +5519,23 @@ main .eyebrow {
   margin: 0;
   max-width: 300px;
 }
+
+/* WhatsApp icon beside footer phone number */
+.footer-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #25D366 !important;
+  font-size: 21px;
+  transition: transform 0.3s ease;
+}
+
+.footer-whatsapp:hover {
+  transform: scale(1.15);
+}
