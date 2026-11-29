@@ -4044,3 +4044,17 @@ body:not(:has(.home-hero)) .site-header__inner {
     animation: none !important;
   }
 }
+
+/* =========================================
+   PHILOSOPHY + PROCESS — BACKGROUND SWAP
+========================================= */
+
+/* Design Philosophy gets the former Process colour */
+.philosophy-section {
+  background: #FBF3E9 !important;
+}
+
+/* Process gets the former Philosophy colour */
+.process-section {
+  background: #F1EAE0 !important;
+}
