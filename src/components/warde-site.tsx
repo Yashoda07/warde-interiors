@@ -248,14 +248,6 @@ export function SiteFooter() {
         <a href="/#our-process">Our process</a>
       </div>      
       <div className="footer-links"><span className="eyebrow">GET IN TOUCH</span><a href="mailto:Wardesamiksha58@gmail.com">Wardesamiksha58@gmail.com</a><a href="tel:+919324190732">+91 93241 90732</a><a href="https://www.instagram.com/warde_interiors/" target="_blank" rel="noreferrer"><Instagram aria-hidden="true" /> Instagram</a><span>Thane, Maharashtra, India</span>
-        <button
-          type="button"
-          className="footer-project-cta"
-          onClick={openProjectEnquiry}
-        >
-          Start your project
-          <ArrowUpRight aria-hidden="true" />
-        </button></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} Warde Interiors</span><Link to="/privacy">Privacy policy</Link></div>
   </footer>;
