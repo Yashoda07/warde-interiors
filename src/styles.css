@@ -5489,4 +5489,9 @@ main .eyebrow {
 /* Footer divider */
 .footer-bottom {
   border-top-color: rgba(104, 67, 45, 0.22) !important;
+  display: flex;
+  justify-content: center; /* Centers items horizontally */
+  align-items: center;     /* Aligns items vertically */
+  gap: 1rem;               /* Adds space between the copyright and the link */
+  width: 100%;             /* Ensures the container spans the full width */
 }
