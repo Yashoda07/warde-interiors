@@ -5520,22 +5520,28 @@ main .eyebrow {
   max-width: 300px;
 }
 
-/* WhatsApp icon beside footer phone number */
 .footer-phone {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
 }
 
-.footer-whatsapp {
+.footer-phone a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: #25D366 !important;
-  font-size: 21px;
-  transition: transform 0.3s ease;
+  color: inherit;
 }
 
-.footer-whatsapp:hover {
-  transform: scale(1.15);
+.footer-phone svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+.footer-phone a:hover {
+  color: #A8793F;
+}
+
+.footer-phone span {
+  color: inherit;
 }
