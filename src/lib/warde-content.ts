@@ -9,7 +9,7 @@ export const projectEnquiryEmbedUrl =
 export const projectPlaceholders = [
   {
     slug: "the-melange-house",
-    image: "https://i.postimg.cc/90wpSn7y/hero-img2.png",
+    image: "https://i.postimg.cc/x1FWKRDD/1.png",
     title: "The Mélange House",
     location: "Piramal Araynya Towers, Reay Road",
     configuration: "A 2BHK Residence",
