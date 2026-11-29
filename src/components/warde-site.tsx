@@ -972,9 +972,11 @@ function WhyWardeSection() {
       </figure>
 
       <div className="why-content">
-        <p className="eyebrow">THE WARDE APPROACH</p>
 
-        <h2>Why Warde Interiors?</h2>
+        <div className="why-section-heading">
+          <p className="eyebrow">THE WARDE APPROACH</p>
+          <h2>Why Warde Interiors?</h2>
+        </div>
 
         <div className="why-reasons">
           {wardeReasons.map(({ title, summary }, index) => (
