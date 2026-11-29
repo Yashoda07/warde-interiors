@@ -4628,25 +4628,25 @@ body:not(:has(.home-hero)) .site-header__inner {
     background: linear-gradient(
       90deg,
       rgba(250, 247, 242, 0.96) 0%,
-      rgba(250, 247, 242, 0.90) 22%,
-      rgba(250, 247, 242, 0.74) 42%,
-      rgba(250, 247, 242, 0.46) 62%,
-      rgba(250, 247, 242, 0.18) 82%,
+      rgba(250, 247, 242, 0.88) 22%,
+      rgba(250, 247, 242, 0.70) 42%,
+      rgba(250, 247, 242, 0.40) 62%,
+      rgba(250, 247, 242, 0.14) 82%,
       transparent 100%
     );
   
-    /* Fades the top and bottom edges into complete transparency */
+    /* Retains slight opacity at the top while keeping the bottom completely transparent */
     -webkit-mask-image: linear-gradient(
       to bottom,
-      transparent 0%,
-      black 22%,
+      rgba(0, 0, 0, 0.35) 0%,
+      black 14%,
       black 78%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
-      transparent 0%,
-      black 22%,
+      rgba(0, 0, 0, 0.35) 0%,
+      black 14%,
       black 78%,
       transparent 100%
     );
