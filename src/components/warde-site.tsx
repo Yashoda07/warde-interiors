@@ -433,8 +433,34 @@ export function HomePage() {
     </div>
   </div>
 </section>
+    
+  <section
+    id="projects"
+    className="selected-section section-wrap"
+    data-scroll-reveal
+  >
+    <div className="section-heading-row">
+      <div>
+        <p className="eyebrow">A FEW SPACES, IN TIME</p>
+        <h2>The Atelier</h2>
+        <p>
+          A collection of homes shaped by individual lifestyles
+          and thoughtful design.
+        </p>
+      </div>
+  
+      <p className="project-browse-hint">
+        Select a project to explore its details
+        <ArrowUpRight aria-hidden="true" />
+      </p>
+    </div>
+  
+    <ProjectList limit={5} />
+    </section>
 
-<section id="about" className="intro-section">
+    <div className="section-gold-divider" aria-hidden="true" />
+    
+  <section id="about" className="intro-section">
   <div className="intro-copy">
 
     <p className="eyebrow">
@@ -480,34 +506,6 @@ export function HomePage() {
       alt="Warde Interiors founder" />
   </figure>
   </section>
-
-  <div className="section-gold-divider" aria-hidden="true" />
-    
-  <section
-    id="projects"
-    className="selected-section section-wrap"
-    data-scroll-reveal
-  >
-    <div className="section-heading-row">
-      <div>
-        <p className="eyebrow">A FEW SPACES, IN TIME</p>
-        <h2>The Atelier</h2>
-        <p>
-          A collection of homes shaped by individual lifestyles
-          and thoughtful design.
-        </p>
-      </div>
-  
-      <p className="project-browse-hint">
-        Select a project to explore its details
-        <ArrowUpRight aria-hidden="true" />
-      </p>
-    </div>
-  
-    <ProjectList limit={5} />
-    </section>
-
-
     
   <section
     id="design-philosophy"
