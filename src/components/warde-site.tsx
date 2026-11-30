@@ -457,60 +457,62 @@ export function HomePage() {
   
     <ProjectList limit={5} />
     </section>
-    
-  <section id="about" className="intro-section">
-  <div className="intro-copy">
 
-    <p className="eyebrow">
-      A MORE PERSONAL WAY TO DESIGN
-    </p>
-
-    <h2>
-      Design that begins
-      <br />
-      with <em>understanding.</em>
-    </h2>
-
-    <p>
-      Samiksha Warde, founder of Warde Interiors, 
-      is passionate about creating spaces that bring together thoughtful design, 
-      functionality and timeless aesthetics. 
-      With a background in Interior Design, she approaches every project with creativity, 
-      attention to detail and a deep understanding of how spaces shape everyday living. 
-      Her design philosophy revolves around creating personalised interiors that reflect each client’s lifestyle, 
-      vision and individuality, where every element has a purpose and every space tells a story.
-    </p>
-
-    <a href="/about" className="text-link">
-      Know more
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M5 12h14" />
-        <path d="m13 6 6 6-6 6" />
-      </svg>
-    </a>
-
-  </div>
-
-  <figure className="intro-image">
-    <img
-      src="https://i.postimg.cc/SxWnDb62/warde-portrait2.png"
-      alt="Warde Interiors founder" />
-  </figure>
-  </section>
-    
-  <section
-    id="design-philosophy"
-    className="philosophy-section"
-    data-scroll-reveal
-  >
-    <div className="philosophy-main">
+   <div className="section-gold-divider" aria-hidden="true" />
+      
+    <section id="about" className="intro-section">
+    <div className="intro-copy">
+  
+      <p className="eyebrow">
+        A MORE PERSONAL WAY TO DESIGN
+      </p>
+  
+      <h2>
+        Design that begins
+        <br />
+        with <em>understanding.</em>
+      </h2>
+  
+      <p>
+        Samiksha Warde, founder of Warde Interiors, 
+        is passionate about creating spaces that bring together thoughtful design, 
+        functionality and timeless aesthetics. 
+        With a background in Interior Design, she approaches every project with creativity, 
+        attention to detail and a deep understanding of how spaces shape everyday living. 
+        Her design philosophy revolves around creating personalised interiors that reflect each client’s lifestyle, 
+        vision and individuality, where every element has a purpose and every space tells a story.
+      </p>
+  
+      <a href="/about" className="text-link">
+        Know more
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
+      </a>
+  
+    </div>
+  
+    <figure className="intro-image">
+      <img
+        src="https://i.postimg.cc/SxWnDb62/warde-portrait2.png"
+        alt="Warde Interiors founder" />
+    </figure>
+    </section>
+      
+    <section
+      id="design-philosophy"
+      className="philosophy-section"
+      data-scroll-reveal
+    >
+      <div className="philosophy-main">
   
       {/* LEFT: INTERIOR IMAGE */}
       <figure className="philosophy-image">
