@@ -453,7 +453,7 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   font-size: 13px;
   line-height: 1.8;
 }
-.services-peek { padding-block: 120px; }
+.services-peek { padding-block: 120px; padding-bottom: 45px; }
 .service-lines { border-top: 1px solid var(--border); }
 .service-line { min-height: 88px; display: grid; grid-template-columns: 70px 1fr 32px; align-items: center; border-bottom: 1px solid var(--border); transition: padding .2s ease; }
 .service-line:hover { padding-inline: 8px; }
@@ -5718,4 +5718,20 @@ main .eyebrow {
     padding-top: 100px;    /* Increased from 55px */
     padding-bottom: 35px; /* Decreased space before About section */
   }
+}
+
+
+/* =========================================
+   SERVICES → WHY WARDE → TESTIMONIALS SPACING
+========================================= */
+
+/* Reduce gap before Why Warde */
+.why-section {
+  padding-top: 70px !important;
+  padding-bottom: 120px !important;
+}
+
+/* Increase gap before Testimonials */
+.testimonial-peek {
+  padding-top: 150px !important;
 }
