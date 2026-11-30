@@ -502,8 +502,9 @@ export function HomePage() {
   
     <figure className="intro-image">
       <img
-        src="https://i.postimg.cc/SxWnDb62/warde-portrait2.png"
-        alt="Warde Interiors founder" />
+        src="https://i.postimg.cc/rpX68k40/warde-portrait1.png"
+        alt="Samiksha Warde, founder of Warde Interiors"
+      />
     </figure>
     </section>
       
