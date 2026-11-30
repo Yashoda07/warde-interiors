@@ -5768,3 +5768,44 @@ main .eyebrow {
 .selected-section .project-item:nth-child(3) .project-image-link:hover img {
   transform: none !important;
 }
+
+
+/* ==========================================
+   FINAL FIX — PROJECT 1 & 3 FULL IMAGE DISPLAY
+   ========================================== */
+
+/* Keep the image frame dimensions consistent */
+.selected-section .project-item--1 .project-image-link,
+.selected-section .project-item--3 .project-image-link {
+  overflow: hidden;
+  background-color: #F1EAE0;
+}
+
+/* Display the COMPLETE image without cropping */
+.selected-section .project-item--1 .project-image-link img,
+.selected-section .project-item--3 .project-image-link img {
+  width: 100% !important;
+  height: 390px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Disable hover zoom on these two images */
+.selected-section .project-item--1 .project-image-link:hover img,
+.selected-section .project-item--3 .project-image-link:hover img {
+  transform: none !important;
+}
+
+/* Mobile image frame */
+@media (max-width: 680px) {
+  .selected-section .project-item--1 .project-image-link img,
+  .selected-section .project-item--3 .project-image-link img {
+    height: 360px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+    aspect-ratio: auto !important;
+  }
+}
