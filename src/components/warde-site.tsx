@@ -457,8 +457,6 @@ export function HomePage() {
   
     <ProjectList limit={5} />
     </section>
-
-    <div className="section-gold-divider" aria-hidden="true" />
     
   <section id="about" className="intro-section">
   <div className="intro-copy">
