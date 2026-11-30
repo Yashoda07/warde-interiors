@@ -5696,3 +5696,23 @@ main .eyebrow {
     object-fit: cover;
   }
 }
+
+
+/* Space between Hero and Projects */
+.selected-section {
+  padding-top: 90px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .selected-section {
+    padding-top: 75px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .selected-section {
+    padding-top: 55px;
+  }
+}
