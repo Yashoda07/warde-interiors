@@ -5748,21 +5748,3 @@ main .eyebrow {
   object-fit: cover;
   border-radius: 18px;
 }
-
-/* Rounded corners for testimonial cards */
-.testimonial-card {
-  border-radius: 16px !important;
-  overflow: hidden !important;
-}
-
-.testimonial-card,
-.testimonial-card > div {
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.testimonial-card {
-  display: block; /* or flex */
-  border-radius: 16px;
-  overflow: hidden;
-}
