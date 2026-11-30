@@ -5728,10 +5728,10 @@ main .eyebrow {
 /* Reduce gap before Why Warde */
 .why-section {
   padding-top: 70px !important;
-  padding-bottom: 120px !important;
+  padding-bottom: 110px !important;
 }
 
 /* Increase gap before Testimonials */
 .testimonial-peek {
-  padding-top: 150px !important;
+  padding-top: 125px !important;
 }
