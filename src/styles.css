@@ -6012,3 +6012,42 @@ main:has(.about-founder) .founder-profile {
     padding: 50px 0 75px;
   }
 }
+
+
+/* =========================================
+   ABOUT PAGE — PREMIUM EDITORIAL HEADLINE
+========================================= */
+
+main:has(.about-founder) .page-intro h1 {
+  max-width: 900px;
+  margin: 0 auto 28px;
+
+  font-family: var(--font-serif) !important;
+  font-size: clamp(58px, 6vw, 76px) !important;
+  font-weight: 400 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.035em !important;
+
+  color: #302E29 !important;
+  text-align: center;
+
+  text-wrap: balance;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  main:has(.about-founder) .page-intro h1 {
+    font-size: clamp(48px, 7vw, 64px) !important;
+    line-height: 1.15 !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  main:has(.about-founder) .page-intro h1 {
+    font-size: clamp(39px, 10vw, 48px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
+    max-width: 520px;
+  }
+}
