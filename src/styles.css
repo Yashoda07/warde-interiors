@@ -5748,3 +5748,23 @@ main .eyebrow {
   object-fit: cover;
   border-radius: 18px;
 }
+
+
+/* =========================================
+   THE ATELIER — PREVENT PROJECT IMAGE CROPPING
+========================================= */
+
+/* Show complete images for Project 1 and 3 */
+.selected-section .project-item:nth-child(1) .project-image-link img,
+.selected-section .project-item:nth-child(3) .project-image-link img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  background: #F1EAE0;
+}
+
+/* Prevent hover zoom from cropping these images */
+.selected-section .project-item:nth-child(1) .project-image-link:hover img,
+.selected-section .project-item:nth-child(3) .project-image-link:hover img {
+  transform: none !important;
+}
