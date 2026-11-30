@@ -5700,14 +5700,14 @@ main .eyebrow {
 
 /* Space between Hero and Projects (top) & Projects and About (bottom) */
 .selected-section {
-  padding-top: 130px;   /* Increased from 90px */
-  padding-bottom: 40px; /* Decreased space before About section */
+  padding-top: 160px;   /* Increased from 90px */
+  padding-bottom: 60px; /* Decreased space before About section */
 }
 
 /* Tablet */
 @media (max-width: 900px) {
   .selected-section {
-    padding-top: 100px;   /* Increased from 75px */
+    padding-top: 120px;   /* Increased from 75px */
     padding-bottom: 30px; /* Decreased space before About section */
   }
 }
@@ -5715,7 +5715,7 @@ main .eyebrow {
 /* Mobile */
 @media (max-width: 680px) {
   .selected-section {
-    padding-top: 80px;    /* Increased from 55px */
-    padding-bottom: 20px; /* Decreased space before About section */
+    padding-top: 100px;    /* Increased from 55px */
+    padding-bottom: 35px; /* Decreased space before About section */
   }
 }
