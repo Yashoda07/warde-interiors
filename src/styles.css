@@ -5735,3 +5735,16 @@ main .eyebrow {
 .testimonial-peek {
   padding-top: 125px !important;
 }
+
+/* Rounded corners for Why Warde founder image */
+.why-photo {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.why-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
