@@ -5748,28 +5748,3 @@ main .eyebrow {
   object-fit: cover;
   border-radius: 18px;
 }
-
-
-/* =========================================
-   WARDE — FINAL SECTION BACKGROUND COLORS
-========================================= */
-
-/* About — same as Footer */
-.intro-section {
-  background: #E9E0D4 !important;
-}
-
-/* Why Warde — same as Footer */
-.why-section {
-  background: #E9E0D4 !important;
-}
-
-/* Design Philosophy — swap to Process's current colour */
-.philosophy-section {
-  background: #FBFAF7 !important;
-}
-
-/* Process — swap to Philosophy's current colour */
-.process-section {
-  background: #FBF3E9 !important;
-}
