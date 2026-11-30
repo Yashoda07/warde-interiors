@@ -5698,21 +5698,24 @@ main .eyebrow {
 }
 
 
-/* Space between Hero and Projects */
+/* Space between Hero and Projects (top) & Projects and About (bottom) */
 .selected-section {
-  padding-top: 90px;
+  padding-top: 130px;   /* Increased from 90px */
+  padding-bottom: 40px; /* Decreased space before About section */
 }
 
 /* Tablet */
 @media (max-width: 900px) {
   .selected-section {
-    padding-top: 75px;
+    padding-top: 100px;   /* Increased from 75px */
+    padding-bottom: 30px; /* Decreased space before About section */
   }
 }
 
 /* Mobile */
 @media (max-width: 680px) {
   .selected-section {
-    padding-top: 55px;
+    padding-top: 80px;    /* Increased from 55px */
+    padding-bottom: 20px; /* Decreased space before About section */
   }
 }
