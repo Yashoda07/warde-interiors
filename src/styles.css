@@ -5809,3 +5809,206 @@ main .eyebrow {
     aspect-ratio: auto !important;
   }
 }
+
+
+/* =====================================================
+   WARDE — ABOUT PAGE | LUXURY EDITORIAL REDESIGN
+===================================================== */
+
+/* About page introduction */
+main:has(.about-founder) .page-intro {
+  width: min(1000px, calc(100% - 60px));
+  margin-inline: auto;
+  padding: 115px 0 75px;
+  text-align: center;
+}
+
+main:has(.about-founder) .page-intro .eyebrow {
+  margin-bottom: 24px;
+  color: #806A50;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+}
+
+main:has(.about-founder) .page-intro h1 {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(52px, 6.2vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: #292722;
+}
+
+main:has(.about-founder) .page-intro__lead {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #5D554B;
+}
+
+
+/* Main founder section */
+main:has(.about-founder) .about-founder {
+  width: min(1080px, calc(100% - 80px));
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: clamp(55px, 7vw, 100px);
+  align-items: center;
+  margin-inline: auto;
+  padding: 15px 0 115px;
+}
+
+
+/* Portrait */
+main:has(.about-founder) .about-photo {
+  width: 100%;
+  margin: 0;
+}
+
+main:has(.about-founder) .about-photo img {
+  display: block;
+  width: 100%;
+  height: 580px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 8px;
+  margin: 0;
+}
+
+main:has(.about-founder) .about-photo figcaption {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #827466;
+}
+
+
+/* Founder text */
+main:has(.about-founder) .about-copy {
+  padding: 0;
+  max-width: 540px;
+}
+
+main:has(.about-founder) .about-copy .eyebrow {
+  margin-bottom: 18px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #806A50;
+}
+
+main:has(.about-founder) .about-copy h2 {
+  max-width: 520px;
+  margin: 0 0 28px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 3.5vw, 52px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: #292722;
+}
+
+main:has(.about-founder) .about-copy > p:not(.eyebrow) {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: #5D554B;
+}
+
+
+/* Additional space before the next About section */
+main:has(.about-founder) .founder-profile {
+  width: min(1080px, calc(100% - 80px));
+  margin-inline: auto;
+  padding: 70px 0 110px;
+}
+
+
+/* Tablet */
+@media (max-width: 900px) {
+  main:has(.about-founder) .page-intro {
+    padding: 100px 0 60px;
+  }
+
+  main:has(.about-founder) .about-founder {
+    width: calc(100% - 60px);
+    gap: 40px;
+  }
+
+  main:has(.about-founder) .about-photo img {
+    height: 490px;
+  }
+
+  main:has(.about-founder) .about-copy h2 {
+    font-size: 39px;
+  }
+}
+
+
+/* Mobile */
+@media (max-width: 680px) {
+  main:has(.about-founder) .page-intro {
+    width: calc(100% - 40px);
+    padding: 100px 0 50px;
+  }
+
+  main:has(.about-founder) .page-intro .eyebrow {
+    font-size: 10px;
+    margin-bottom: 18px;
+  }
+
+  main:has(.about-founder) .page-intro h1 {
+    font-size: clamp(42px, 11vw, 58px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+  }
+
+  main:has(.about-founder) .page-intro__lead {
+    max-width: 440px;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  main:has(.about-founder) .about-founder {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 15px 0 75px;
+  }
+
+  main:has(.about-founder) .about-photo img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 6px;
+  }
+
+  main:has(.about-founder) .about-copy {
+    max-width: 100%;
+  }
+
+  main:has(.about-founder) .about-copy .eyebrow {
+    margin-bottom: 15px;
+  }
+
+  main:has(.about-founder) .about-copy h2 {
+    font-size: 40px;
+    margin-bottom: 24px;
+  }
+
+  main:has(.about-founder) .about-copy > p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+  }
+
+  main:has(.about-founder) .founder-profile {
+    width: calc(100% - 40px);
+    padding: 50px 0 75px;
+  }
+}
