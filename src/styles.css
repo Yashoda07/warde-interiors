@@ -5751,6 +5751,7 @@ main .eyebrow {
 
 /* Rounded corners for testimonial cards */
 .testimonial-card {
-  border-radius: 16px;
-  overflow: hidden;
+  border-radius: 16px !important;
+  overflow: hidden !important;
 }
+
