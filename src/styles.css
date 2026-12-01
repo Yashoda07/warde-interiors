@@ -6072,15 +6072,6 @@ main:has(.about-founder) .page-intro h1 {
   text-align: center;
 }
 
-.about-page-premium .page-intro .eyebrow {
-  color: #806A50;
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  margin-top: 18px;
-  opacity: 1;
-}
-
 .about-page-premium .page-intro h1 {
   max-width: 780px;
   margin: 0 auto 22px;
