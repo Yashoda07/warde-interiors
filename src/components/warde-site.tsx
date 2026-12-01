@@ -801,8 +801,8 @@ export function AboutPage() {
   return (
     <main className="about-page-premium">
       <PageIntro
-        eyebrow="THE PERSON BEHIND THE STUDIO"
         title="An approach shaped around the way you live."
+        eyebrow="THE PERSON BEHIND THE STUDIO"
       />
 
       <section className="about-founder section-wrap">
