@@ -6433,3 +6433,9 @@ main:has(.about-founder) .page-intro h1 {
     padding-bottom: 18px;
   }
 }
+
+/* Target the direct container inside PageIntro */
+.about-page-premium header { /* replace 'header' with whatever wrapper tag PageIntro uses */
+  display: flex;
+  flex-direction: column-reverse;
+}
