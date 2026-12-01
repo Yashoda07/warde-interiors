@@ -821,24 +821,7 @@ export function AboutPage() {
 
       
       <section className="founder-profile section-wrap">
-        <div className="founder-profile__intro">
-          <p className="eyebrow">OUR APPROACH</p>
-      
-          <h2>
-            Considered from
-            <br />
-            plan to <em>finish.</em>
-          </h2>
-      
-          <p className="founder-profile__lead">
-            A design journey built on detail,
-            <br />
-            thought and timeless intent.
-          </p>
-      
-          <span className="founder-profile__accent" />
-        </div>
-      
+
         <div className="founder-profile__accordion">
           <Accordion
             type="single"
@@ -891,6 +874,23 @@ export function AboutPage() {
             </AccordionItem>
           </Accordion>
         </div>
+        <div className="founder-profile__intro">
+          <p className="eyebrow">OUR APPROACH</p>
+      
+          <h2>
+            Considered from
+            <br />
+            plan to <em>finish.</em>
+          </h2>
+      
+          <p className="founder-profile__lead">
+            A design journey built on detail,
+            <br />
+            thought and timeless intent.
+          </p>
+      
+          <span className="founder-profile__accent" />
+        </div>
       </section>
       
       {/* DESIGN PHILOSOPHY — MOVED FROM HOMEPAGE */}
@@ -918,7 +918,7 @@ export function AboutPage() {
               <p className="eyebrow">OUR DESIGN PHILOSOPHY</p>
               <span />
             </div>
-
+          
             <h2>
               Function first.
               <br />
@@ -926,14 +926,14 @@ export function AboutPage() {
               <br />
               <em>follows.</em>
             </h2>
-
-            <p>
-              Creating functional and aesthetically balanced spaces.
-              Emphasis on timeless design, thoughtful detailing and
-              material selection. Developing personalised interiors
-              that align with each client's lifestyle and requirements.
-            </p>
-
+          
+            <ul className="philosophy-list">
+              <li>Creating functional and aesthetically balanced spaces.</li>
+              <li>Emphasis on timeless design.</li>
+              <li>Thoughtful detailing and material selection.</li>
+              <li>Developing personalised interiors that align with each client's lifestyle and requirements.</li>
+            </ul>
+          
           </div>
         </div>
       </section>
