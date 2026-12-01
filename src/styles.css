@@ -6572,3 +6572,248 @@ main:has(.about-founder) .page-intro h1 {
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+
+/* =====================================================
+   ABOUT PAGE — FOUNDER PROFILE / OUR APPROACH
+===================================================== */
+
+main:has(.about-founder) .founder-profile {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 85px clamp(28px, 5vw, 75px);
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(45px, 7vw, 100px);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 10%,
+      rgba(220, 180, 139, 0.18),
+      transparent 48%
+    ),
+    #F7EDE3;
+}
+
+/* Subtle decorative corner */
+
+main:has(.about-founder) .founder-profile::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  left: -145px;
+  bottom: -175px;
+  border-radius: 50%;
+  background: rgba(213, 174, 134, 0.18);
+  pointer-events: none;
+}
+
+/* LEFT INTRO */
+
+.founder-profile__intro {
+  position: relative;
+  padding-right: 30px;
+  border-right: 1px solid rgba(177, 139, 99, 0.35);
+}
+
+.founder-profile__intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #7A6046;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin: 0 0 26px;
+}
+
+.founder-profile__intro .eyebrow::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #C8A47C;
+}
+
+.founder-profile__intro h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 4.5vw, 66px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #393128;
+  margin: 0;
+}
+
+.founder-profile__intro h2 em {
+  color: #B1814E;
+  font-weight: 400;
+}
+
+.founder-profile__lead {
+  margin: 28px 0 0;
+  color: #77685A;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.founder-profile__accent {
+  display: block;
+  width: 1px;
+  height: 45px;
+  margin-top: 25px;
+  background: #C79B6C;
+}
+
+/* RIGHT ACCORDION */
+
+.founder-profile__accordion {
+  width: 100%;
+  min-width: 0;
+}
+
+.founder-profile__accordion [data-orientation="vertical"] {
+  width: 100%;
+}
+
+.founder-profile__accordion [data-state] {
+  border: none;
+}
+
+.founder-profile__accordion [data-orientation="vertical"] > div {
+  margin-bottom: 7px;
+}
+
+.founder-profile__accordion [data-orientation="vertical"] > div:last-child {
+  margin-bottom: 0;
+}
+
+/* Accordion row */
+
+.founder-profile__accordion button {
+  min-height: 48px;
+  padding: 13px 18px;
+  border-radius: 50px;
+  background: rgba(255, 250, 245, 0.72);
+  border: 1px solid rgba(210, 183, 155, 0.22);
+  color: #494038;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hover */
+
+.founder-profile__accordion button:hover {
+  background: rgba(255, 252, 248, 0.95);
+  border-color: rgba(187, 145, 99, 0.4);
+}
+
+/* Active accordion */
+
+.founder-profile__accordion button[data-state="open"] {
+  background: #FFF9F3;
+  border-color: rgba(194, 150, 103, 0.38);
+  box-shadow: 0 5px 18px rgba(112, 81, 49, 0.04);
+}
+
+/* Plus / minus icon */
+
+.founder-profile__accordion button svg {
+  width: 16px;
+  height: 16px;
+  color: #A77C4D;
+  flex-shrink: 0;
+}
+
+/* Expanded content */
+
+.founder-profile__accordion [data-state="open"] + div {
+  background: rgba(255, 249, 243, 0.35);
+  border: 1px solid rgba(210, 183, 155, 0.18);
+  border-top: none;
+  border-radius: 0 0 22px 22px;
+  margin-top: -12px;
+  padding: 20px 24px 17px;
+}
+
+.founder-profile__accordion [data-state="open"] + div p {
+  color: #77685A;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  main:has(.about-founder) .founder-profile {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 38px;
+    padding: 65px 35px;
+  }
+
+  .founder-profile__intro h2 {
+    font-size: clamp(38px, 5vw, 52px);
+  }
+
+  .founder-profile__accordion button {
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  main:has(.about-founder) .founder-profile {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 55px 22px 65px;
+  }
+
+  .founder-profile__intro {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .founder-profile__intro .eyebrow {
+    margin-bottom: 20px;
+    font-size: 9px;
+  }
+
+  .founder-profile__intro h2 {
+    font-size: clamp(43px, 11vw, 55px);
+    line-height: 1.08;
+  }
+
+  .founder-profile__lead {
+    font-size: 12px;
+    margin-top: 20px;
+  }
+
+  .founder-profile__accent {
+    height: 30px;
+    margin-top: 20px;
+  }
+
+  .founder-profile__accordion button {
+    min-height: 48px;
+    font-size: 14px;
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .founder-profile__accordion [data-state="open"] + div {
+    padding: 18px 18px 15px;
+  }
+}
