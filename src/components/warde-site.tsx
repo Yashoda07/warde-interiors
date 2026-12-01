@@ -617,6 +617,7 @@ export function HomePage() {
   </>;
 }
 
+
 export function ProjectDetailPage({ slug }: { slug: string }) {
   const project = projectPlaceholders.find(
     (item) => item.slug === slug
@@ -626,11 +627,15 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     (item) => item.slug === slug
   );
 
+  const previous =
+    projectIndex > 0
+      ? projectPlaceholders[projectIndex - 1]
+      : null;
+
   const next =
-    projectIndex >= 0
-      ? projectPlaceholders[
-          (projectIndex + 1) % projectPlaceholders.length
-        ]
+    projectIndex >= 0 &&
+    projectIndex < projectPlaceholders.length - 1
+      ? projectPlaceholders[projectIndex + 1]
       : null;
 
   if (!project) {
@@ -641,6 +646,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           title="Project not found"
           lead="The requested project could not be found."
         />
+
         <div className="section-wrap projects-page">
           <a href="/#projects" className="text-link">
             Return to projects <ArrowRight />
@@ -650,110 +656,191 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     );
   }
 
+  const galleryImages = [
+    "https://i.postimg.cc/8PtvGFRY/warde-interiors.png",
+    "https://i.postimg.cc/L5mqKRnK/Warm-Sage-and-Maroon-Bedroom.png",
+    "https://i.postimg.cc/85m5b3t8/hero-img.png",
+  ];
+
+  const secondImage =
+    "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
+
+  const descriptionParagraphs =
+    project.description.split("\n\n").filter(Boolean);
+
+  const firstDescription =
+    project.slug === "the-melange-house"
+      ? `The Mélange House is an expression of thoughtfully layered aesthetics, where diverse colour palettes, rich textures and refined detailing come together to create a home with its own distinctive character.
+
+Moving through a palette of muted sage, soft pastel pink, warm beige, creamy ivory, cappuccino and deeper cherry and maroon accents, each space unfolds with a personality of its own. The interplay of these tones is complemented by elegant wall mouldings, bespoke furniture, subtle material contrasts and carefully layered ambient lighting.`
+      : descriptionParagraphs
+          .slice(
+            0,
+            Math.ceil(descriptionParagraphs.length / 2)
+          )
+          .join("\n\n");
+
+  const secondDescription =
+    project.slug === "the-melange-house"
+      ? `Every element has been thoughtfully considered to strike a balance between visual richness and everyday functionality. Rather than following a single design language, the home celebrates the beauty of individual spaces while maintaining a sense of continuity throughout.
+
+The result is a residence that feels warm, composed and quietly luxurious, where thoughtful design meets timeless elegance.`
+      : descriptionParagraphs
+          .slice(
+            Math.ceil(descriptionParagraphs.length / 2)
+          )
+          .join("\n\n");
+
   return (
-    <main className="project-detail-page">
-      {/* DIGITAL JOURNAL */}
-      <section className="project-journal">
-        <div className="project-journal-heading">
-          <span className="eyebrow">
-            WARDE INTERIORS · PROJECT 0{projectIndex + 1}
-          </span>
+    <main className="project-detail-page project-editorial">
+
+      {/* PROJECT INTRODUCTION */}
+
+      <section className="project-editorial-hero section-wrap">
+
+        <figure className="project-editorial-hero-image">
+          <img
+            src={project.image}
+            alt={`${project.title} — project interior`}
+          />
+        </figure>
+
+        <div className="project-editorial-hero-copy">
+
+          <p className="eyebrow">
+            THE PROJECT · 0{projectIndex + 1}
+          </p>
 
           <h1>{project.title}</h1>
 
-          <span className="project-journal-label">
-            DIGITAL JOURNAL
-          </span>
+          <div className="project-editorial-fact">
+            <span>LOCATION</span>
+            <p>{project.location}</p>
+          </div>
+
+          <div className="project-editorial-fact">
+            <span>PROJECT TYPE</span>
+            <p>{project.configuration}</p>
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* PROJECT DESCRIPTION + THREE IMAGES */}
+
+      <section className="project-editorial-pair section-wrap">
+
+        <div className="project-editorial-copy">
+
+          <p className="eyebrow">DESIGN STORY</p>
+
+          {firstDescription
+            .split("\n\n")
+            .filter(Boolean)
+            .map((paragraph, index) => (
+              <p key={`first-${index}`}>
+                {paragraph}
+              </p>
+            ))}
+
         </div>
 
-        <div className="project-journal-grid">
-          <figure className="journal-image journal-image--hero">
-            <img
-              src={project.image}
-              alt={`${project.title} — Interior design`}
-            />
-          </figure>
+        <div className="project-editorial-gallery">
 
-          {project.gallery.map((galleryImage, index) => (
-            <figure
-              className={`journal-image journal-image--${index + 1}`}
-              key={`${project.slug}-journal-${index}`}
-            >
+          {galleryImages.map((image, index) => (
+            <figure key={image}>
               <img
-                src={galleryImage}
-                alt={`${project.title} — Journal image ${index + 1}`}
+                src={image}
+                alt={`${project.title} — design image ${index + 1}`}
                 loading="lazy"
               />
             </figure>
           ))}
+
         </div>
 
-        <div className="project-journal-footer">
-          <span>{project.location}</span>
-          <span>{project.configuration}</span>
-        </div>
       </section>
 
-      {/* PROJECT DESCRIPTION */}
-      <section className="project-story section-wrap">
-        <div className="project-story-heading">
-          <span className="eyebrow">THE PROJECT</span>
 
-          <h2>{project.title}</h2>
+      {/* SECOND IMAGE + DESCRIPTION */}
 
-          <div className="project-story-rule" />
+      <section className="project-editorial-pair project-editorial-pair--second section-wrap">
+
+        <figure className="project-editorial-single-image">
+          <img
+            src={secondImage}
+            alt={`${project.title} — interior detail`}
+            loading="lazy"
+          />
+        </figure>
+
+        <div className="project-editorial-copy project-editorial-copy--second">
+
+          {secondDescription
+            .split("\n\n")
+            .filter(Boolean)
+            .map((paragraph, index) => (
+              <p key={`second-${index}`}>
+                {paragraph}
+              </p>
+            ))}
+
         </div>
 
-        <div className="project-story-content">
-          <div className="project-story-facts">
-            <div>
-              <span>LOCATION</span>
-              <p>{project.location}</p>
-            </div>
-
-            <div>
-              <span>PROJECT TYPE</span>
-              <p>{project.configuration}</p>
-            </div>
-
-            <div>
-              <span>DESIGN STUDIO</span>
-              <p>Warde Interiors</p>
-            </div>
-          </div>
-
-          <div className="project-story-description">
-            {project.description
-              .split("\n\n")
-              .map((paragraph, index) => (
-                <p key={`${project.slug}-description-${index}`}>
-                  {paragraph}
-                </p>
-              ))}
-          </div>
-        </div>
       </section>
 
-      {/* NEXT PROJECT */}
-      {next && (
-        <div className="next-project section-wrap">
-          <span className="eyebrow">NEXT PROJECT</span>
 
+      {/* PREVIOUS / NEXT PROJECT NAVIGATION */}
+
+      <nav
+        className="project-editorial-nav section-wrap"
+        aria-label="Project navigation"
+      >
+
+        {previous ? (
+          <Link
+            to="/projects/$slug"
+            params={{ slug: previous.slug }}
+            className="project-editorial-nav-link project-editorial-nav-link--previous"
+          >
+            <span className="eyebrow">
+              PREVIOUS PROJECT
+            </span>
+
+            <span>
+              <ArrowRight className="project-editorial-arrow-back" />
+              {previous.title}
+            </span>
+          </Link>
+        ) : (
+          <div />
+        )}
+
+        {next ? (
           <Link
             to="/projects/$slug"
             params={{ slug: next.slug }}
+            className="project-editorial-nav-link project-editorial-nav-link--next"
           >
-            <span>{next.title}</span>
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      )}
+            <span className="eyebrow">
+              NEXT PROJECT
+            </span>
 
-      <EnquiryCta compact />
+            <span>
+              {next.title}
+              <ArrowRight />
+            </span>
+          </Link>
+        ) : (
+          <div />
+        )}
+
+      </nav>
+
     </main>
   );
 }
-
 
 
 export function AboutPage() {
