@@ -803,7 +803,6 @@ export function AboutPage() {
       <PageIntro
         eyebrow="THE PERSON BEHIND THE STUDIO"
         title="An approach shaped around the way you live."
-        lead="Warde Interiors is led by Samiksha Sudesh Warde, Founder & Interior Designer, based in Thane, Maharashtra."
       />
 
       <section className="about-founder section-wrap">
@@ -857,9 +856,7 @@ export function AboutPage() {
           <div className="education-line">
             <span className="eyebrow">PROFESSIONAL PROFILE</span>
             <span>
-              Interior design · since 2021
-              <br />
-              Thane, Maharashtra
+              Interior design · since 2021 · Thane, Maharashtra
             </span>
           </div>
         </div>
