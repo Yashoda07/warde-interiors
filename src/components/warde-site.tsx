@@ -383,7 +383,6 @@ export function HomePage() {
   return <>
     
 
-
 <section id="hero" className="home-hero">
   <img
     src="https://i.postimg.cc/3RXWDzvw/hero-bg-img.png"
@@ -797,9 +796,10 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
 }
 
 
+
 export function AboutPage() {
   return (
-    <main>
+    <main className="about-page-premium">
       <PageIntro
         eyebrow="THE PERSON BEHIND THE STUDIO"
         title="An approach shaped around the way you live."
@@ -808,6 +808,7 @@ export function AboutPage() {
 
       <section className="about-founder section-wrap">
         <figure className="about-photo">
+          <div className="about-photo__backdrop" aria-hidden="true" />
           <img
             src={founderAboutPortrait.url}
             alt="Samiksha Warde, founder of Warde Interiors"
@@ -864,7 +865,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* PROFESSIONAL PROFILE — KEEP THIS SECTION */}
       <section className="founder-profile section-wrap">
         <div>
           <p className="eyebrow">PROFESSIONAL PROFILE</p>
