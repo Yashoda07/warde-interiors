@@ -819,23 +819,78 @@ export function AboutPage() {
         </div>
       </section>
 
+      
       <section className="founder-profile section-wrap">
-        <div>
-          <p className="eyebrow">PROFESSIONAL PROFILE</p>
-          <h2>Considered from plan to finish.</h2>
+        <div className="founder-profile__intro">
+          <p className="eyebrow">OUR APPROACH</p>
+      
+          <h2>
+            Considered from
+            <br />
+            plan to <em>finish.</em>
+          </h2>
+      
+          <p className="founder-profile__lead">
+            A design journey built on detail,
+            <br />
+            thought and timeless intent.
+          </p>
+      
+          <span className="founder-profile__accent" />
         </div>
-
-        <ul>
-          {[
-            "Founder of Warde Interiors, specialising in bespoke residential interiors.",
-            "Expertise in space planning, design conceptualisation and development.",
-            "Proficient in 2D technical drawings, furniture layouts and 3D visualisation.",
-            "Experience in material selection, colour schemes and finish coordination.",
-            "Involved in client consultation, design coordination and project execution."
-          ].map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+      
+        <div className="founder-profile__accordion">
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue="approach-1"
+          >
+            <AccordionItem value="approach-1">
+              <AccordionTrigger>
+                Founder of Warde Interiors, specialising in bespoke residential interiors.
+              </AccordionTrigger>
+              <AccordionContent>
+                Founder of Warde Interiors, specialising in bespoke residential interiors.
+              </AccordionContent>
+            </AccordionItem>
+      
+            <AccordionItem value="approach-2">
+              <AccordionTrigger>
+                Expertise in space planning, design conceptualisation and development.
+              </AccordionTrigger>
+              <AccordionContent>
+                Expertise in space planning, design conceptualisation and development.
+              </AccordionContent>
+            </AccordionItem>
+      
+            <AccordionItem value="approach-3">
+              <AccordionTrigger>
+                Proficient in 2D technical drawings, furniture layouts and 3D visualisation.
+              </AccordionTrigger>
+              <AccordionContent>
+                Proficient in 2D technical drawings, furniture layouts and 3D visualisation.
+              </AccordionContent>
+            </AccordionItem>
+      
+            <AccordionItem value="approach-4">
+              <AccordionTrigger>
+                Experience in material selection, colour schemes and finish coordination.
+              </AccordionTrigger>
+              <AccordionContent>
+                Experience in material selection, colour schemes and finish coordination.
+              </AccordionContent>
+            </AccordionItem>
+      
+            <AccordionItem value="approach-5">
+              <AccordionTrigger>
+                Involved in client consultation, design coordination and project execution.
+              </AccordionTrigger>
+              <AccordionContent>
+                Involved in client consultation, design coordination and project execution.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
       </section>
       
       {/* DESIGN PHILOSOPHY — MOVED FROM HOMEPAGE */}
