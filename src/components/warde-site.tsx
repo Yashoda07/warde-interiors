@@ -513,52 +513,8 @@ export function HomePage() {
     </figure>
     </section>
       
-    <section
-      id="design-philosophy"
-      className="philosophy-section"
-      data-scroll-reveal
-    >
-      <div className="philosophy-main">
-  
-      {/* LEFT: INTERIOR IMAGE */}
-      <figure className="philosophy-image">
-        <img
-          src="https://i.postimg.cc/gJQzNZw9/design-philosophy.png"
-          alt="A thoughtfully designed residential interior with warm natural tones"
-          width={433}
-          height={800}
-          loading="lazy"
-        />
-      </figure>
-  
-      {/* RIGHT: DESIGN PHILOSOPHY */}
-      <div className="philosophy-copy">
-  
-        <div className="philosophy-eyebrow">
-          <p className="eyebrow">OUR DESIGN PHILOSOPHY</p>
-          <span />
-        </div>
-  
-        <h2>
-          Function first.
-          <br />
-          Design that naturally
-          <br />
-          <em>follows.</em>
-        </h2>
-  
-        <p>
-          Creating functional and aesthetically balanced spaces.
-          Emphasis on timeless design, thoughtful detailing and
-          material selection. Developing personalised interiors
-          that align with each client's lifestyle and requirements.
-        </p>
-  
-      </div>
-      </div>
-      
         {/* OUR PROCESS */}
-        <div id="our-process" className="process-section">
+        <section id="our-process" className="process-section" data-scroll-reveal>
       
           <div className="process-heading">
             <span />
@@ -637,10 +593,7 @@ export function HomePage() {
             </div>
       
           </div>
-        </div>
-      
       </section>
-
 
       <section
         id="services"
@@ -883,6 +836,52 @@ export function AboutPage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+      </section>
+      
+      {/* DESIGN PHILOSOPHY — MOVED FROM HOMEPAGE */}
+      <section
+        id="design-philosophy"
+        className="philosophy-section about-philosophy"
+        data-scroll-reveal
+      >
+        <div className="philosophy-main">
+
+          {/* LEFT: INTERIOR IMAGE */}
+          <figure className="philosophy-image">
+            <img
+              src="https://i.postimg.cc/gJQzNZw9/design-philosophy.png"
+              alt="A thoughtfully designed residential interior with warm natural tones"
+              width={433}
+              height={800}
+              loading="lazy"
+            />
+          </figure>
+
+          {/* RIGHT: DESIGN PHILOSOPHY */}
+          <div className="philosophy-copy">
+
+            <div className="philosophy-eyebrow">
+              <p className="eyebrow">OUR DESIGN PHILOSOPHY</p>
+              <span />
+            </div>
+
+            <h2>
+              Function first.
+              <br />
+              Design that naturally
+              <br />
+              <em>follows.</em>
+            </h2>
+
+            <p>
+              Creating functional and aesthetically balanced spaces.
+              Emphasis on timeless design, thoughtful detailing and
+              material selection. Developing personalised interiors
+              that align with each client's lifestyle and requirements.
+            </p>
+
+          </div>
+        </div>
       </section>
     </main>
   );
