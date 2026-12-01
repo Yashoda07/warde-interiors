@@ -842,7 +842,6 @@ export function AboutPage() {
       <section
         id="design-philosophy"
         className="philosophy-section about-philosophy"
-        data-scroll-reveal
       >
         <div className="philosophy-main">
 
