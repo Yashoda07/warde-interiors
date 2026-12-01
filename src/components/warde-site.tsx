@@ -297,7 +297,13 @@ export function SiteFooter() {
 
 
 export function PageIntro({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
-  return <section className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="page-intro__lead">{lead}</p></section>;
+  return (
+    <section className="page-intro">
+      <h1>{title}</h1>
+      <p className="eyebrow">{eyebrow}</p>
+      <p className="page-intro__lead">{lead}</p>
+    </section>
+  );
 }
 
 
