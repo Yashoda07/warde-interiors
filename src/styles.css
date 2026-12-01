@@ -6444,3 +6444,36 @@ main:has(.about-founder) .page-intro h1 {
   display: flex;
   flex-direction: column-reverse;
 }
+
+/* DESIGN PHILOSOPHY — ABOUT PAGE */
+
+.about-philosophy {
+  margin-top: 35px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-top: 1px solid #D6C3A0;
+}
+
+.about-philosophy .philosophy-main {
+  max-width: 1200px;
+}
+
+/* Mobile spacing */
+@media (max-width: 680px) {
+  .about-philosophy {
+    margin-top: 15px;
+    padding: 48px 20px 55px;
+  }
+
+  .about-philosophy .philosophy-main {
+    gap: 30px;
+  }
+
+  .about-philosophy .philosophy-image {
+    height: 340px;
+  }
+
+  .about-philosophy .philosophy-copy {
+    padding: 10px 0;
+  }
+}
