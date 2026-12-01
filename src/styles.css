@@ -6477,3 +6477,63 @@ main:has(.about-founder) .page-intro h1 {
     padding: 10px 0;
   }
 }
+
+/* DESIGN PHILOSOPHY ON ABOUT PAGE */
+.about-philosophy {
+  display: block !important;
+  width: 100%;
+  margin-top: 30px;
+  padding: 70px 5.5% !important;
+  background: var(--secondary);
+}
+
+.about-philosophy .philosophy-main {
+  display: grid !important;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(35px, 6vw, 90px);
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: auto;
+}
+
+.about-philosophy .philosophy-image {
+  display: block !important;
+  width: 100%;
+  height: 460px;
+}
+
+.about-philosophy .philosophy-image img {
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-philosophy .philosophy-copy {
+  display: block !important;
+  width: 100%;
+  max-width: 540px;
+  padding: 20px 0;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .about-philosophy {
+    padding: 45px 22px 55px !important;
+  }
+
+  .about-philosophy .philosophy-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-philosophy .philosophy-image {
+    height: 330px;
+  }
+
+  .about-philosophy .philosophy-copy {
+    max-width: 100%;
+    padding: 0;
+  }
+}
