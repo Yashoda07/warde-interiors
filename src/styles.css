@@ -6321,11 +6321,10 @@ main:has(.about-founder) .page-intro h1 {
   }
 
   .about-page-premium .page-intro .eyebrow {
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.16em;
   margin-top: 14px;
-  margin-bottom: 17px;
   color: #806A50;
   opacity: 1;
   }
