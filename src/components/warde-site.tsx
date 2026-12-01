@@ -815,13 +815,11 @@ export function AboutPage() {
             height={800}
           />
           <figcaption>
-            Samiksha Warde · Founder & Interior Designer
+            Samiksha Sudesh Warde · Founder & Interior Designer
           </figcaption>
         </figure>
 
         <div className="about-copy">
-          <p className="eyebrow">SAMIKSHA SUDESH WARDE</p>
-
           <h2>Design with everyday life at its centre.</h2>
 
           <p>
