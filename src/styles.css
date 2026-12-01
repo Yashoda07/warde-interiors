@@ -6537,3 +6537,38 @@ main:has(.about-founder) .page-intro h1 {
     padding: 0;
   }
 }
+
+/* FIX: DESIGN PHILOSOPHY NOT VISIBLE ON ABOUT PAGE */
+
+.about-philosophy {
+  display: block !important;
+  position: relative;
+  width: 100%;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  min-height: auto !important;
+  overflow: visible !important;
+}
+
+.about-philosophy .philosophy-main {
+  display: grid !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.about-philosophy .philosophy-image,
+.about-philosophy .philosophy-copy,
+.about-philosophy .philosophy-copy h2,
+.about-philosophy .philosophy-copy p {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.about-philosophy .philosophy-image img {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
