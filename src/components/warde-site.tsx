@@ -1009,9 +1009,11 @@ export function AboutPage() {
             <h2>
               Function first.
               <br />
-              Design that naturally
-              <br />
-              <em>follows.</em>
+              <em>
+                Design that naturally
+                <br />
+                follows.
+              </em>
             </h2>
           
             <ul className="philosophy-list">
