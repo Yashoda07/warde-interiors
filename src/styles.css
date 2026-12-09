@@ -6931,3 +6931,26 @@ main:has(.about-founder) .founder-profile::before {
   }
 
 }
+
+
+
+/* =========================================
+   THE ATELIER — INDIVIDUAL PROJECT IMAGE CROPPING
+   Keep all project images completely filled.
+========================================= */
+
+/* Project 01 — The Mélange House */
+.project-item--1 .project-image-link img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Project 03 — The Compact Canvas */
+.project-item--3 .project-image-link img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: center 40%;
+}
