@@ -6814,7 +6814,6 @@ main:has(.about-founder) .founder-profile::before {
   transform: rotate(180deg);
 }
 
-
 /* =========================================
    MOBILE PROJECT PAGE
 ========================================= */
@@ -6854,7 +6853,6 @@ main:has(.about-founder) .founder-profile::before {
     padding-block: 15px;
   }
 
-
   /* Description + image side by side */
 
   .project-editorial-pair {
@@ -6879,7 +6877,6 @@ main:has(.about-founder) .founder-profile::before {
     margin-bottom: 14px;
   }
 
-
   /* Three images stretch alongside the text */
 
   .project-editorial-gallery {
@@ -6894,7 +6891,6 @@ main:has(.about-founder) .founder-profile::before {
     min-height: 0;
   }
 
-
   /* Second image stretches to match text column */
 
   .project-editorial-single-image {
@@ -6906,7 +6902,6 @@ main:has(.about-founder) .founder-profile::before {
     padding: 0;
   }
 
-
   /* Navigation */
 
   .project-editorial-nav {
@@ -6917,5 +6912,14 @@ main:has(.about-founder) .founder-profile::before {
   .project-editorial-nav-link > span:last-child {
     font-size: 17px;
   }
+}
 
+/* =========================================
+   NAVBAR — MATCH FOOTER BACKGROUND
+========================================= */
+
+.site-header__inner,
+.site-header__inner--scrolled,
+body:not(:has(.home-hero)) .site-header__inner {
+  background: #FBF3E9 !important;
 }
