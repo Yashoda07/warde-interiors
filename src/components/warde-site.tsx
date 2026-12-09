@@ -1034,7 +1034,7 @@ function ServiceImageGrid({ compact = false }: { compact?: boolean }) {
       number: "01",
       name: "Interior Designing",
       copy: "Complete interior-design services from initial consultation and concept development through design coordination and execution.",
-      image: "https://i.postimg.cc/L8Pr3SNx/mobile-hero-bg.png",
+      image: "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
     },
     {
       number: "02",
