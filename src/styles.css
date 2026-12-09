@@ -848,7 +848,12 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 .service-image-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; padding-bottom: 95px; }
 .service-image-grid--compact { width: 100%; padding: 0; }
 .service-image-item figure { margin: 0; }
-.service-image-item figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.service-image-item figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 9px;
+}
 .service-image-item .service-gold-rule { display: block; width: 100%; height: 2px; margin: 12px 0 19px; background: var(--accent); }
 .service-image-item > .eyebrow { margin-bottom: 7px; }
 .service-image-item h2 { margin: 0 0 9px; font-family: var(--font-serif); font-size: 30px; font-weight: 500; line-height: 1.1; }
