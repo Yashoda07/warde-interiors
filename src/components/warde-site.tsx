@@ -1046,7 +1046,7 @@ function ServiceImageGrid({ compact = false }: { compact?: boolean }) {
       number: "03",
       name: "3D Design Consultancy",
       copy: "3D visualisation and design consultancy for clients who want to understand and visualise their space before execution.",
-      image: "https://i.postimg.cc/4dYHVmXG/3D-design-consultancy.png",
+      image: "https://i.postimg.cc/FHdKgMsW/3Dimg1.jpg",
     },
   ];  
   return <section className={`service-image-grid section-wrap${compact ? " service-image-grid--compact" : ""}`}>{services.map((service) => <article className="service-image-item" key={service.number}><figure><img src={service.image} alt={`Illustrative interior image for ${service.name}; not a completed Warde Interiors project`} loading="lazy" /></figure><span className="service-gold-rule" /><p className="eyebrow">{service.number}</p><h2>{service.name}</h2><p>{service.copy}</p>{!compact && <button
