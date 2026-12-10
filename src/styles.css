@@ -8242,7 +8242,6 @@ main:has(.about-founder) .founder-profile::before {
   animation-play-state: paused;
 }
 
-
 /* =====================================================
    PROJECT INFORMATION
 ===================================================== */
@@ -8338,7 +8337,6 @@ main:has(.about-founder) .founder-profile::before {
   margin-bottom: 0;
 }
 
-
 /* =====================================================
    TABLET — TWO COLUMNS
 ===================================================== */
@@ -8380,7 +8378,6 @@ main:has(.about-founder) .founder-profile::before {
   }
 
 }
-
 
 /* =====================================================
    MOBILE — STACKED LAYOUT
@@ -8470,7 +8467,6 @@ main:has(.about-founder) .founder-profile::before {
 
 }
 
-
 /* =====================================================
    REDUCED MOTION
 ===================================================== */
@@ -8478,5 +8474,16 @@ main:has(.about-founder) .founder-profile::before {
 @media (prefers-reduced-motion: reduce) {
   .project-vertical-marquee__track {
     animation: none !important;
+  }
+}
+
+/* Spacing below navbar on individual project pages */
+.project-detail-page .project-vertical-showcase {
+  padding-top: clamp(6rem, 9vw, 8rem);
+}
+
+@media (max-width: 768px) {
+  .project-detail-page .project-vertical-showcase {
+    padding-top: 6rem;
   }
 }
