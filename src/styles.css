@@ -7540,3 +7540,14 @@ main:has(.about-founder) .founder-profile::before {
     transform: scale(1.025);
   }
 }
+
+
+/* DESIGN PHILOSOPHY — CONSISTENT HEADING TYPOGRAPHY */
+
+.about-philosophy .philosophy-copy h2,
+.about-philosophy .philosophy-copy h2 em {
+  font-family: var(--font-serif) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.035em;
+}
