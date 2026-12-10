@@ -8052,3 +8052,23 @@ main:has(.about-founder) .founder-profile::before {
 }
 
 
+.project-image-marquee__track {
+  gap: 0;
+}
+
+.project-image-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+  width: max-content;
+}
+
+@media (max-width: 760px) {
+  .project-image-marquee__group {
+    gap: 10px;
+    padding-right: 10px;
+  }
+}
+
