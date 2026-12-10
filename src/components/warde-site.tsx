@@ -812,19 +812,26 @@ The result is a residence that feels warm, composed and quietly luxurious, where
     <h2>Details that define the space.</h2>
   </div>
 
-  <div className="project-image-marquee__viewport">
+  <div className="project-image-marquee__viewport"> 
     <div className="project-image-marquee__track">
-
-      {[...marqueeImages, ...marqueeImages].map((image, index) => (
-        <figure key={`${image}-${index}`}>
-          <img
-            src={image}
-            alt={`Warde Interiors project detail ${index % 10 + 1}`}
-            loading="lazy"
-          />
-        </figure>
+    
+      {[0, 1].map((group) => (
+        <div
+          className="project-image-marquee__group"
+          key={group}
+          aria-hidden={group === 1}
+        >
+          {marqueeImages.map((image, index) => (
+            <figure key={`${group}-${image}-${index}`}>
+              <img
+                src={image}
+                alt={group === 0 ? `Project detail ${index + 1}` : ""}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
       ))}
-
     </div>
   </div>
 </section>
