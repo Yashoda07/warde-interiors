@@ -656,11 +656,43 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     );
   }
 
-  const galleryImages = [
-    "https://i.postimg.cc/8PtvGFRY/warde-interiors.png",
-    "https://i.postimg.cc/L5mqKRnK/Warm-Sage-and-Maroon-Bedroom.png",
-    "https://i.postimg.cc/85m5b3t8/hero-img.png",
+  const projectOneImages = [
+    "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
+    "https://i.postimg.cc/vH7VZZYc/prachi-living-sofa-full-wall.png",
+    "https://i.postimg.cc/7YzffQmS/prachi-living-sofa-dining.png",
+    "https://i.postimg.cc/d1F9xy3k/prachi-living-mandir.png",
+    "https://i.postimg.cc/sgDdtMB8/prachi-living-full2.png",
+    "https://i.postimg.cc/3wqTj3w5/prachi-living-full1.png",
+    "https://i.postimg.cc/wMJbmp1J/prachi-living-tv-front.png",
+    "https://i.postimg.cc/qBZFD1cz/prachi-living-full-sofa.png",
+    "https://i.postimg.cc/6qQD2SdY/prachi-living-tv.png",
+    "https://i.postimg.cc/prXtQyt7/prachi-living-sofa.png",
+    "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png",
   ];
+  
+  /* Main three-image gallery */
+  const galleryImages =
+    project.slug === "the-melange-house"
+      ? projectOneImages.slice(0, 3)
+      : [
+          "https://i.postimg.cc/8PtvGFRY/warde-interiors.png",
+          "https://i.postimg.cc/L5mqKRnK/Warm-Sage-and-Maroon-Bedroom.png",
+          "https://i.postimg.cc/85m5b3t8/hero-img.png",
+        ];
+  
+  const secondImage =
+    "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
+  
+  /* Project-specific continuous marquee */
+  const marqueeImages =
+    project.slug === "the-melange-house"
+      ? projectOneImages
+      : [
+          ...projectPlaceholders.map((item) => item.image),
+          ...galleryImages,
+          secondImage,
+          "https://i.postimg.cc/vB6XxJf2/services-2.png",
+        ];
 
   const secondImage =
     "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
