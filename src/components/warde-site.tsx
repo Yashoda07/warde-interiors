@@ -656,6 +656,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     );
   }
 
+
   const projectOneImages = [
     "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
     "https://i.postimg.cc/vH7VZZYc/prachi-living-sofa-full-wall.png",
@@ -680,6 +681,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           "https://i.postimg.cc/85m5b3t8/hero-img.png",
         ];
   
+  /* Additional image */
   const secondImage =
     "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
   
@@ -694,19 +696,6 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           "https://i.postimg.cc/vB6XxJf2/services-2.png",
         ];
 
-  const secondImage =
-    "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
-
-    const marqueeImages = [
-      ...projectPlaceholders.map((item) => item.image),
-    
-      ...galleryImages,
-    
-      secondImage,
-    
-      "https://i.postimg.cc/vB6XxJf2/services-2.png",
-    ];
-
   const descriptionParagraphs =
     project.description.split("\n\n").filter(Boolean);
 
@@ -714,7 +703,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     project.slug === "the-melange-house"
       ? `The Mélange House is an expression of thoughtfully layered aesthetics, where diverse colour palettes, rich textures and refined detailing come together to create a home with its own distinctive character.
 
-Moving through a palette of muted sage, soft pastel pink, warm beige, creamy ivory, cappuccino and deeper cherry and maroon accents, each space unfolds with a personality of its own. The interplay of these tones is complemented by elegant wall mouldings, bespoke furniture, subtle material contrasts and carefully layered ambient lighting.`
+  Moving through a palette of muted sage, soft pastel pink, warm beige, creamy ivory, cappuccino and deeper cherry and maroon accents, each space unfolds with a personality of its own. The interplay of these tones is complemented by elegant wall mouldings, bespoke furniture, subtle material contrasts and carefully layered ambient lighting.`
       : descriptionParagraphs
           .slice(
             0,
@@ -726,7 +715,7 @@ Moving through a palette of muted sage, soft pastel pink, warm beige, creamy ivo
     project.slug === "the-melange-house"
       ? `Every element has been thoughtfully considered to strike a balance between visual richness and everyday functionality. Rather than following a single design language, the home celebrates the beauty of individual spaces while maintaining a sense of continuity throughout.
 
-The result is a residence that feels warm, composed and quietly luxurious, where thoughtful design meets timeless elegance.`
+  The result is a residence that feels warm, composed and quietly luxurious, where thoughtful design meets timeless elegance.`
       : descriptionParagraphs
           .slice(
             Math.ceil(descriptionParagraphs.length / 2)
