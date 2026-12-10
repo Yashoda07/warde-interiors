@@ -7814,3 +7814,170 @@ main:has(.about-founder) .founder-profile::before {
   }
 
 }
+
+
+/* =====================================================
+   PROJECT PAGE — CONTINUOUS IMAGE MARQUEE
+===================================================== */
+
+.project-image-marquee {
+  width: 100%;
+  padding: 35px 0 75px;
+  overflow: hidden;
+  background: #FBFAF7;
+}
+
+/* MARQUEE HEADING */
+
+.project-image-marquee__heading {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto 28px;
+}
+
+.project-image-marquee__heading .eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #A47A4C;
+  margin-bottom: 12px;
+}
+
+.project-image-marquee__heading h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(27px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #393128;
+  margin: 0;
+}
+
+/* VIEWPORT */
+
+.project-image-marquee__viewport {
+  width: 100%;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+}
+
+/* CONTINUOUS TRACK */
+
+.project-image-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+
+  animation: project-image-loop 65s linear infinite;
+  will-change: transform;
+}
+
+/* IMAGE ITEMS */
+
+.project-image-marquee__track figure {
+  flex: 0 0 270px;
+  width: 270px;
+  height: 190px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #F1EAE0;
+}
+
+.project-image-marquee__track img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-image-marquee__track figure:hover img {
+  transform: scale(1.05);
+}
+
+/* SEAMLESS LOOP */
+
+@keyframes project-image-loop {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* PAUSE WHEN HOVERED */
+
+.project-image-marquee__viewport:hover
+.project-image-marquee__track {
+  animation-play-state: paused;
+}
+
+
+/* TABLET MARQUEE */
+
+@media (min-width: 761px) and (max-width: 1024px) {
+
+  .project-image-marquee__track figure {
+    flex-basis: 230px;
+    width: 230px;
+    height: 165px;
+  }
+
+}
+
+
+/* MOBILE MARQUEE */
+
+@media (max-width: 760px) {
+
+  .project-image-marquee {
+    padding: 25px 0 50px;
+  }
+
+  .project-image-marquee__heading {
+    width: calc(100% - 40px);
+    margin-bottom: 20px;
+  }
+
+  .project-image-marquee__heading h2 {
+    font-size: 27px;
+  }
+
+  .project-image-marquee__track {
+    gap: 10px;
+    animation-duration: 50s;
+  }
+
+  .project-image-marquee__track figure {
+    flex-basis: 185px;
+    width: 185px;
+    height: 135px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image-marquee__track {
+    animation: none !important;
+  }
+}
