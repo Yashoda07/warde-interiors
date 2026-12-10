@@ -655,7 +655,10 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
       </main>
     );
   }
-
+  
+  /* =====================================================
+     PROJECT-SPECIFIC IMAGE COLLECTIONS
+  ===================================================== */
 
   const projectOneImages = [
     "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
@@ -670,192 +673,111 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     "https://i.postimg.cc/prXtQyt7/prachi-living-sofa.png",
     "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png",
   ];
-  
-  /* Main three-image gallery */
-  const galleryImages =
-    project.slug === "the-melange-house"
-      ? projectOneImages.slice(0, 3)
-      : [
-          "https://i.postimg.cc/8PtvGFRY/warde-interiors.png",
-          "https://i.postimg.cc/L5mqKRnK/Warm-Sage-and-Maroon-Bedroom.png",
-          "https://i.postimg.cc/85m5b3t8/hero-img.png",
-        ];
-  
-  /* Additional image */
-  const secondImage =
-    "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
-  
-  /* Project-specific continuous marquee */
-  const marqueeImages =
+
+  /* Use project-specific images */
+  const projectMarqueeImages =
     project.slug === "the-melange-house"
       ? projectOneImages
-      : [
-          ...projectPlaceholders.map((item) => item.image),
-          ...galleryImages,
-          secondImage,
-          "https://i.postimg.cc/vB6XxJf2/services-2.png",
-        ];
+      : [project.image, ...project.gallery];
 
-  const descriptionParagraphs =
-    project.description.split("\n\n").filter(Boolean);
-
-  const firstDescription =
-    project.slug === "the-melange-house"
-      ? `The Mélange House is an expression of thoughtfully layered aesthetics, where diverse colour palettes, rich textures and refined detailing come together to create a home with its own distinctive character.
-
-  Moving through a palette of muted sage, soft pastel pink, warm beige, creamy ivory, cappuccino and deeper cherry and maroon accents, each space unfolds with a personality of its own. The interplay of these tones is complemented by elegant wall mouldings, bespoke furniture, subtle material contrasts and carefully layered ambient lighting.`
-      : descriptionParagraphs
-          .slice(
-            0,
-            Math.ceil(descriptionParagraphs.length / 2)
-          )
-          .join("\n\n");
-
-  const secondDescription =
-    project.slug === "the-melange-house"
-      ? `Every element has been thoughtfully considered to strike a balance between visual richness and everyday functionality. Rather than following a single design language, the home celebrates the beauty of individual spaces while maintaining a sense of continuity throughout.
-
-  The result is a residence that feels warm, composed and quietly luxurious, where thoughtful design meets timeless elegance.`
-      : descriptionParagraphs
-          .slice(
-            Math.ceil(descriptionParagraphs.length / 2)
-          )
-          .join("\n\n");
+  /* Alternate marquee position automatically */
+  const marqueeOnLeft = projectIndex % 2 === 0;
 
   return (
-    <main className="project-detail-page project-editorial">
+    <main className="project-detail-page project-vertical-page">
 
-      {/* PROJECT INTRODUCTION */}
+      {/* VERTICAL PROJECT SHOWCASE */}
 
-      <section className="project-editorial-hero section-wrap">
+      <section
+        className={`project-vertical-showcase ${
+          marqueeOnLeft
+            ? "project-vertical-showcase--left"
+            : "project-vertical-showcase--right"
+        }`}
+      >
 
-        <figure className="project-editorial-hero-image">
-          <img
-            src={project.image}
-            alt={`${project.title} — project interior`}
-          />
-        </figure>
+        {/* VERTICAL IMAGE MARQUEE */}
 
-        <div className="project-editorial-hero-copy">
+        <div className="project-vertical-marquee">
+
+          <div className="project-vertical-marquee__viewport">
+
+            <div className="project-vertical-marquee__track">
+
+              {[0, 1].map((group) => (
+                <div
+                  className="project-vertical-marquee__group"
+                  key={group}
+                  aria-hidden={group === 1}
+                >
+
+                  {projectMarqueeImages.map((image, index) => (
+                    <figure
+                      className="project-vertical-marquee__image"
+                      key={`${group}-${index}`}
+                    >
+                      <img
+                        src={image}
+                        alt={
+                          group === 0
+                            ? `${project.title} interior ${index + 1}`
+                            : ""
+                        }
+                        loading="lazy"
+                      />
+                    </figure>
+                  ))}
+
+                </div>
+              ))}
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* PROJECT INFORMATION */}
+
+        <div className="project-vertical-content">
 
           <p className="eyebrow">
-            THE PROJECT · 0{projectIndex + 1}
+            THE PROJECT <span>·</span> 0{projectIndex + 1}
           </p>
 
           <h1>{project.title}</h1>
 
-          <div className="project-editorial-fact">
-            <span>LOCATION</span>
-            <p>{project.location}</p>
+          <div className="project-vertical-facts">
+
+            <div className="project-vertical-fact">
+              <span>LOCATION</span>
+              <p>{project.location}</p>
+            </div>
+
+            <div className="project-vertical-fact">
+              <span>PROJECT TYPE</span>
+              <p>{project.configuration}</p>
+            </div>
+
           </div>
 
-          <div className="project-editorial-fact">
-            <span>PROJECT TYPE</span>
-            <p>{project.configuration}</p>
+          <div className="project-vertical-description">
+
+            <p className="eyebrow">DESIGN STORY</p>
+
+            {project.description
+              .split("\n\n")
+              .filter(Boolean)
+              .map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+
           </div>
 
         </div>
-      </section>
-
-
-      {/* PROJECT DESCRIPTION + THREE IMAGES */}
-
-      <section className="project-editorial-pair section-wrap">
-
-        <div className="project-editorial-copy">
-
-          <p className="eyebrow">DESIGN STORY</p>
-
-          {firstDescription
-            .split("\n\n")
-            .filter(Boolean)
-            .map((paragraph, index) => (
-              <p key={`first-${index}`}>
-                {paragraph}
-              </p>
-            ))}
-
-        </div>
-
-        <div className="project-editorial-gallery">
-
-          {galleryImages.map((image, index) => (
-            <figure key={image}>
-              <img
-                src={image}
-                alt={`${project.title} — design image ${index + 1}`}
-                loading="lazy"
-              />
-            </figure>
-          ))}
-
-        </div>
 
       </section>
-
-
-      {/* SECOND IMAGE + DESCRIPTION */}
-
-      <section className="project-editorial-pair project-editorial-pair--second section-wrap">
-
-        <figure className="project-editorial-single-image">
-          <img
-            src={secondImage}
-            alt={`${project.title} — interior detail`}
-            loading="lazy"
-          />
-        </figure>
-
-        <div className="project-editorial-copy project-editorial-copy--second">
-
-          {secondDescription
-            .split("\n\n")
-            .filter(Boolean)
-            .map((paragraph, index) => (
-              <p key={`second-${index}`}>
-                {paragraph}
-              </p>
-            ))}
-
-        </div>
-
-      </section>
-
-      
-{/* CONTINUOUS PROJECT IMAGE MARQUEE */}
-
-<section
-  className="project-image-marquee"
-  aria-label="Project image gallery"
->
-  <div className="project-image-marquee__heading">
-    <p className="eyebrow">A CLOSER LOOK</p>
-    <h2>Details that define the space.</h2>
-  </div>
-
-  <div className="project-image-marquee__viewport"> 
-    <div className="project-image-marquee__track">
-    
-      {[0, 1].map((group) => (
-        <div
-          className="project-image-marquee__group"
-          key={group}
-          aria-hidden={group === 1}
-        >
-          {marqueeImages.map((image, index) => (
-            <figure key={`${group}-${image}-${index}`}>
-              <img
-                src={image}
-                alt={group === 0 ? `Project detail ${index + 1}` : ""}
-                loading="lazy"
-              />
-            </figure>
-          ))}
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
 
 
       {/* PREVIOUS / NEXT PROJECT NAVIGATION */}
@@ -871,9 +793,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
             params={{ slug: previous.slug }}
             className="project-editorial-nav-link project-editorial-nav-link--previous"
           >
-            <span className="eyebrow">
-              PREVIOUS PROJECT
-            </span>
+            <span className="eyebrow">PREVIOUS PROJECT</span>
 
             <span>
               <ArrowRight className="project-editorial-arrow-back" />
@@ -890,9 +810,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
             params={{ slug: next.slug }}
             className="project-editorial-nav-link project-editorial-nav-link--next"
           >
-            <span className="eyebrow">
-              NEXT PROJECT
-            </span>
+            <span className="eyebrow">NEXT PROJECT</span>
 
             <span>
               {next.title}
@@ -908,7 +826,6 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     </main>
   );
 }
-
 
 export function AboutPage() {
   return (
