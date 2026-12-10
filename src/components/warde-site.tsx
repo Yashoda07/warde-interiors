@@ -665,6 +665,16 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   const secondImage =
     "https://i.postimg.cc/QCPrgJLp/IMG-3614.jpg";
 
+    const marqueeImages = [
+      ...projectPlaceholders.map((item) => item.image),
+    
+      ...galleryImages,
+    
+      secondImage,
+    
+      "https://i.postimg.cc/vB6XxJf2/services-2.png",
+    ];
+
   const descriptionParagraphs =
     project.description.split("\n\n").filter(Boolean);
 
@@ -789,6 +799,35 @@ The result is a residence that feels warm, composed and quietly luxurious, where
         </div>
 
       </section>
+
+      
+{/* CONTINUOUS PROJECT IMAGE MARQUEE */}
+
+<section
+  className="project-image-marquee"
+  aria-label="Project image gallery"
+>
+  <div className="project-image-marquee__heading">
+    <p className="eyebrow">A CLOSER LOOK</p>
+    <h2>Details that define the space.</h2>
+  </div>
+
+  <div className="project-image-marquee__viewport">
+    <div className="project-image-marquee__track">
+
+      {[...marqueeImages, ...marqueeImages].map((image, index) => (
+        <figure key={`${image}-${index}`}>
+          <img
+            src={image}
+            alt={`Warde Interiors project detail ${index % 10 + 1}`}
+            loading="lazy"
+          />
+        </figure>
+      ))}
+
+    </div>
+  </div>
+</section>
 
 
       {/* PREVIOUS / NEXT PROJECT NAVIGATION */}
