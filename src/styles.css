@@ -7981,3 +7981,74 @@ main:has(.about-founder) .founder-profile::before {
     animation: none !important;
   }
 }
+
+
+/* =====================================================
+   PROJECT PAGE — BOTTOM NAVIGATION ALIGNMENT
+===================================================== */
+
+.project-editorial-nav {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto 55px !important;
+
+  padding: 25px 0 0 !important;
+  border-top: 1px solid #E5DDD2;
+  gap: 20px;
+}
+
+.project-editorial-nav-link {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.project-editorial-nav-link--previous {
+  align-items: flex-start;
+  text-align: left;
+  margin: 0;
+}
+
+.project-editorial-nav-link--next {
+  align-items: flex-end;
+  text-align: right;
+  margin: 0;
+}
+
+.project-editorial-nav-link > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.3;
+}
+
+.project-editorial-nav-link--next > span:last-child {
+  justify-content: flex-end;
+}
+
+.project-editorial-nav-link .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #A18D78;
+}
+
+/* Preserve the existing mobile navigation layout */
+@media (max-width: 760px) {
+  .project-editorial-nav {
+    width: calc(100% - 40px);
+    margin-bottom: 30px !important;
+  }
+
+  .project-editorial-nav-link > span:last-child {
+    font-size: 16px;
+  }
+}
+
+
