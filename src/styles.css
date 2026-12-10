@@ -8072,3 +8072,34 @@ main:has(.about-founder) .founder-profile::before {
   }
 }
 
+
+/* =====================================================
+   PROJECT IMAGE MARQUEE — INCREASE IMAGE SIZE
+===================================================== */
+
+/* DESKTOP */
+@media (min-width: 1025px) {
+  .project-image-marquee__track figure {
+    flex-basis: 310px !important;
+    width: 310px !important;
+    height: 220px !important;
+  }
+}
+
+/* TABLET */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .project-image-marquee__track figure {
+    flex-basis: 265px !important;
+    width: 265px !important;
+    height: 185px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .project-image-marquee__track figure {
+    flex-basis: 205px !important;
+    width: 205px !important;
+    height: 150px !important;
+  }
+}
