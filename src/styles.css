@@ -7158,3 +7158,327 @@ body:not(:has(.home-hero)) .site-header__inner {
     box-shadow: -14px -14px 0 -1px #F1E5D4;
   }
 }
+
+
+/* =====================================================
+   ABOUT PAGE — OUR APPROACH
+   FIVE ALTERNATING CONTINUOUS MARQUEE ROWS
+===================================================== */
+
+/* SECTION WIDTH — MATCH OTHER ABOUT SECTIONS */
+
+main:has(.about-founder) .founder-profile {
+  width: min(1200px, calc(100% - 48px)) !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 85px 0 !important;
+
+  display: grid !important;
+  grid-template-columns: 1.22fr 0.78fr;
+  grid-template-areas: "marquees intro";
+  align-items: center;
+  gap: clamp(40px, 6vw, 85px);
+
+  background: #FBFAF7 !important;
+  overflow: hidden;
+  position: relative;
+}
+
+/* REMOVE OLD DECORATIVE BACKGROUND */
+
+main:has(.about-founder) .founder-profile::before {
+  display: none !important;
+}
+
+/* LEFT — MARQUEE CONTAINER */
+
+.founder-profile__marquees {
+  grid-area: marquees;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+}
+
+/* INDIVIDUAL MARQUEE STRIP */
+
+.approach-marquee {
+  width: 100%;
+  height: 67px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+
+  background: #F5F0E9;
+  border: 1px solid #EAE0D4;
+  border-radius: 5px;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+/* MOVING TEXT TRACK */
+
+.approach-marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex: 0 0 auto;
+
+  animation: approach-marquee-left 32s linear infinite;
+  will-change: transform;
+}
+
+/* TEXT */
+
+.approach-marquee__track span {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+
+  padding-right: 65px;
+
+  color: #51463B;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+/* SMALL GOLD ACCENT BETWEEN REPEATED TEXT */
+
+.approach-marquee__track span::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 55px;
+  border-radius: 50%;
+  background: #B1814E;
+}
+
+/* CONTINUOUS LEFT MOVEMENT */
+
+@keyframes approach-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ALTERNATE DIRECTIONS */
+
+.approach-marquee:nth-child(even) .approach-marquee__track {
+  animation-direction: reverse;
+}
+
+/* DIFFERENT SPEEDS FOR A NATURAL FLOW */
+
+.approach-marquee:nth-child(2) .approach-marquee__track {
+  animation-duration: 36s;
+}
+
+.approach-marquee:nth-child(3) .approach-marquee__track {
+  animation-duration: 30s;
+}
+
+.approach-marquee:nth-child(4) .approach-marquee__track {
+  animation-duration: 39s;
+}
+
+.approach-marquee:nth-child(5) .approach-marquee__track {
+  animation-duration: 34s;
+}
+
+/* PAUSE ON HOVER */
+
+.founder-profile__marquees:hover .approach-marquee__track {
+  animation-play-state: paused;
+}
+
+/* RIGHT — EXISTING INTRODUCTION */
+
+.founder-profile__intro {
+  grid-area: intro;
+  position: relative;
+  z-index: 1;
+  padding-left: 30px;
+  padding-right: 0;
+
+  border-left: 1px solid rgba(177, 139, 99, 0.35);
+  border-right: none;
+}
+
+/* INTRO EYEBROW */
+
+.founder-profile__intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  color: #7A6046;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+
+  margin: 0 0 26px;
+}
+
+.founder-profile__intro .eyebrow::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #C8A47C;
+}
+
+/* INTRO HEADING */
+
+.founder-profile__intro h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 4.2vw, 62px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #393128;
+  margin: 0;
+}
+
+.founder-profile__intro h2 em {
+  color: #B1814E;
+  font-weight: 400;
+}
+
+/* INTRO DESCRIPTION */
+
+.founder-profile__lead {
+  margin: 25px 0 0;
+  color: #77685A;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.founder-profile__accent {
+  display: block;
+  width: 1px;
+  height: 40px;
+  margin-top: 24px;
+  background: #C79B6C;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  main:has(.about-founder) .founder-profile {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    padding: 65px 0 !important;
+  }
+
+  .approach-marquee {
+    height: 62px;
+  }
+
+  .approach-marquee__track span {
+    font-size: 12px;
+    padding-right: 45px;
+  }
+
+  .approach-marquee__track span::after {
+    margin-left: 35px;
+  }
+
+  .founder-profile__intro {
+    padding-left: 22px;
+  }
+
+  .founder-profile__intro h2 {
+    font-size: clamp(36px, 5vw, 48px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  main:has(.about-founder) .founder-profile {
+    width: calc(100% - 40px) !important;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "marquees";
+    gap: 30px;
+    padding: 55px 0 65px !important;
+  }
+
+  .founder-profile__intro {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .founder-profile__intro .eyebrow {
+    margin-bottom: 20px;
+    font-size: 9px;
+  }
+
+  .founder-profile__intro h2 {
+    font-size: clamp(43px, 11vw, 55px);
+    line-height: 1.08;
+  }
+
+  .founder-profile__lead {
+    font-size: 12px;
+    margin-top: 20px;
+  }
+
+  .founder-profile__accent {
+    height: 25px;
+    margin-top: 18px;
+  }
+
+  .founder-profile__marquees {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .approach-marquee {
+    height: 58px;
+    border-radius: 4px;
+  }
+
+  .approach-marquee__track span {
+    font-size: 12px;
+    padding-right: 38px;
+  }
+
+  .approach-marquee__track span::after {
+    width: 6px;
+    height: 6px;
+    margin-left: 30px;
+  }
+}
+
+/* ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .approach-marquee__track {
+    animation: none !important;
+  }
+}
