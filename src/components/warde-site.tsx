@@ -905,62 +905,50 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-
-      
+            
       <section className="founder-profile section-wrap">
-
-        <div className="founder-profile__accordion">
-          <Accordion
-            type="single"
-            collapsible
-            defaultValue="approach-1"
-          >
-            <AccordionItem value="approach-1">
-              <AccordionTrigger>
-                Founder of Warde Interiors, specialising in bespoke residential interiors.
-              </AccordionTrigger>
-              <AccordionContent>
-                Founder of Warde Interiors, specialising in bespoke residential interiors.
-              </AccordionContent>
-            </AccordionItem>
       
-            <AccordionItem value="approach-2">
-              <AccordionTrigger>
-                Expertise in space planning, design conceptualisation and development.
-              </AccordionTrigger>
-              <AccordionContent>
-                Expertise in space planning, design conceptualisation and development.
-              </AccordionContent>
-            </AccordionItem>
+        {/* LEFT — FIVE CONTINUOUS APPROACH MARQUEES */}
+        <div className="founder-profile__marquees" aria-label="Our approach">
       
-            <AccordionItem value="approach-3">
-              <AccordionTrigger>
-                Proficient in 2D technical drawings, furniture layouts and 3D visualisation.
-              </AccordionTrigger>
-              <AccordionContent>
-                Proficient in 2D technical drawings, furniture layouts and 3D visualisation.
-              </AccordionContent>
-            </AccordionItem>
+          <div className="approach-marquee">
+            <div className="approach-marquee__track">
+              <span>Founder of Warde Interiors, specialising in bespoke residential interiors.</span>
+              <span aria-hidden="true">Founder of Warde Interiors, specialising in bespoke residential interiors.</span>
+            </div>
+          </div>
       
-            <AccordionItem value="approach-4">
-              <AccordionTrigger>
-                Experience in material selection, colour schemes and finish coordination.
-              </AccordionTrigger>
-              <AccordionContent>
-                Experience in material selection, colour schemes and finish coordination.
-              </AccordionContent>
-            </AccordionItem>
+          <div className="approach-marquee">
+            <div className="approach-marquee__track">
+              <span>Expertise in space planning, design conceptualisation and development.</span>
+              <span aria-hidden="true">Expertise in space planning, design conceptualisation and development.</span>
+            </div>
+          </div>
       
-            <AccordionItem value="approach-5">
-              <AccordionTrigger>
-                Involved in client consultation, design coordination and project execution.
-              </AccordionTrigger>
-              <AccordionContent>
-                Involved in client consultation, design coordination and project execution.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+          <div className="approach-marquee">
+            <div className="approach-marquee__track">
+              <span>Proficient in 2D technical drawings, furniture layouts and 3D visualisation.</span>
+              <span aria-hidden="true">Proficient in 2D technical drawings, furniture layouts and 3D visualisation.</span>
+            </div>
+          </div>
+      
+          <div className="approach-marquee">
+            <div className="approach-marquee__track">
+              <span>Experience in material selection, colour schemes and finish coordination.</span>
+              <span aria-hidden="true">Experience in material selection, colour schemes and finish coordination.</span>
+            </div>
+          </div>
+      
+          <div className="approach-marquee">
+            <div className="approach-marquee__track">
+              <span>Involved in client consultation, design coordination and project execution.</span>
+              <span aria-hidden="true">Involved in client consultation, design coordination and project execution.</span>
+            </div>
+          </div>
+      
         </div>
+      
+        {/* RIGHT — OUR APPROACH INTRO */}
         <div className="founder-profile__intro">
           <p className="eyebrow">OUR APPROACH</p>
       
@@ -978,6 +966,7 @@ export function AboutPage() {
       
           <span className="founder-profile__accent" />
         </div>
+      
       </section>
       
       {/* DESIGN PHILOSOPHY — MOVED FROM HOMEPAGE */}
