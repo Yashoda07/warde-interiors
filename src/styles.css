@@ -7482,3 +7482,61 @@ main:has(.about-founder) .founder-profile::before {
     animation: none !important;
   }
 }
+
+
+/* =====================================================
+   DESIGN PHILOSOPHY — DESKTOP IMAGE REFINEMENT
+   Tablet and mobile styles remain unchanged
+===================================================== */
+
+@media (min-width: 901px) {
+
+  /* Balanced two-column composition */
+  .about-philosophy .philosophy-main {
+    grid-template-columns: 0.95fr 1.05fr !important;
+    grid-template-areas: "copy image" !important;
+    align-items: center;
+    gap: clamp(55px, 6vw, 85px);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Image frame */
+  .about-philosophy .philosophy-image {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    height: clamp(420px, 34vw, 490px) !important;
+    justify-self: end;
+    margin: 0;
+
+    overflow: hidden;
+    border: 1.5px solid #C8A47C;
+
+    /* Elegant asymmetric editorial shape */
+    border-radius:
+      0 46% 42% 0 /
+      0 42% 38% 0;
+
+    background: #F1E5D4;
+
+    /* Subtle decorative backdrop */
+    box-shadow: -20px -18px 0 -1px #F1E5D4;
+  }
+
+  /* Image fitting */
+  .about-philosophy .philosophy-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: inherit;
+    transition: transform 0.7s ease;
+  }
+
+  /* Subtle hover */
+  .about-philosophy .philosophy-image:hover img {
+    transform: scale(1.025);
+  }
+}
