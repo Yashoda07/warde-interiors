@@ -628,16 +628,20 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   );
 
   const previous =
-    projectIndex > 0
-      ? projectPlaceholders[projectIndex - 1]
+    projectIndex >= 0
+      ? projectPlaceholders[
+          (projectIndex - 1 + projectPlaceholders.length) %
+            projectPlaceholders.length
+        ]
       : null;
-
+  
   const next =
-    projectIndex >= 0 &&
-    projectIndex < projectPlaceholders.length - 1
-      ? projectPlaceholders[projectIndex + 1]
+    projectIndex >= 0
+      ? projectPlaceholders[
+          (projectIndex + 1) % projectPlaceholders.length
+        ]
       : null;
-
+  
   if (!project) {
     return (
       <main>
