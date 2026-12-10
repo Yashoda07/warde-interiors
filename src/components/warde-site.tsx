@@ -664,6 +664,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
      PROJECT-SPECIFIC IMAGE COLLECTIONS
   ===================================================== */
 
+  
   const projectOneImages = [
     "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
     "https://i.postimg.cc/vH7VZZYc/prachi-living-sofa-full-wall.png",
@@ -676,13 +677,72 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     "https://i.postimg.cc/6qQD2SdY/prachi-living-tv.png",
     "https://i.postimg.cc/prXtQyt7/prachi-living-sofa.png",
     "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png",
+    "https://i.postimg.cc/6Q66XH4k/prachi-beige-bedroom-front.png",
+    "https://i.postimg.cc/yYnrGvBP/prachi-green-bedroom-right.png",
+    "https://i.postimg.cc/6Q66XH4k/prachi-beige-bedroom-front.png",
+    "https://i.postimg.cc/Gtdq7s5Z/prachi-beige-bedroom-left.png",
   ];
-
-  /* Use project-specific images */
+  
+  const projectTwoImages = [
+    "https://i.postimg.cc/Hxq4R8Py/olive-ember-living-horizontal.png",
+    "https://i.postimg.cc/BvtTvBrq/olive-ember-living-front.png",
+    "https://i.postimg.cc/0N3pKJvD/olive-ember-living-side.png",
+    "https://i.postimg.cc/GtztYZD7/olive-ember-dining-wallclock.png",
+    "https://i.postimg.cc/288VmSRy/olive-ember-dining.png",
+    "https://i.postimg.cc/1tsyHvyz/olive-ember-pink-bedroom.png",
+    "https://i.postimg.cc/0j3gLn1y/olive-ember-blue-bedroom-side.png",
+    "https://i.postimg.cc/Xv3MSXm8/olive-ember-blue-bedroom.png",
+  ];
+  
+  const projectThreeImages = [
+    "https://i.postimg.cc/rp3q6qGs/manali-sofa-corner.png",
+    "https://i.postimg.cc/j5y0GPd6/manali-sofa-center.png",
+    "https://i.postimg.cc/4d6q8GWR/manali-tv-unit.png",
+    "https://i.postimg.cc/DfjTh218/2-20261005-200339-0001.png",
+    "https://i.postimg.cc/W35Qsnqj/3-20261005-200339-0002.png",
+    "https://i.postimg.cc/5yjDyC8W/4-20261005-200340-0003.png",
+    "https://i.postimg.cc/ZRLJpp9N/5-20261005-200340-0004.png",
+    "https://i.postimg.cc/LsH1qBGt/manali-blue-bedroom.png",
+    "https://i.postimg.cc/65fRBmmB/manali-blue-bedroom-side.png",
+    "https://i.postimg.cc/HW4jM74c/manali-kitchen.png",
+  ];
+  
+  const projectFourImages = [
+    "https://i.postimg.cc/BnJzvRZv/bedroom-corner.png",
+    "https://i.postimg.cc/pdwYmnQC/bedroom-full.png",
+    "https://i.postimg.cc/pdFKMLbN/livingroom-sofa.png",
+    "https://i.postimg.cc/CxZqbxxv/livingroom-tv-unit.png",
+    "https://i.postimg.cc/FFDdqLdX/livingroom-dining.png",
+    "https://i.postimg.cc/BQj6Vwfw/living-entrance.png",
+    "https://i.postimg.cc/RhNM2qyv/kitchen.png",
+    "https://i.postimg.cc/TPfTftBv/kids-bedroom-front.png",
+    "https://i.postimg.cc/DzNFL7m9/kids-bedroom-back.png",
+  ];
+  
+  const projectFiveImages = [
+    "https://i.postimg.cc/ZKncDZRZ/full-living-room.png",
+    "https://i.postimg.cc/SsZ9W2cN/livingroom-tc-unit.png",
+    "https://i.postimg.cc/y8Xkm3H7/kitchen-stove.png",
+    "https://i.postimg.cc/rmzCsXPg/kitchen-profle.png",
+    "https://i.postimg.cc/tgJVtdNs/kitchen-full.png",
+    "https://i.postimg.cc/5NfySqxb/bedroom-right.png",
+    "https://i.postimg.cc/SR2rTFLj/bedroom-left.png",
+    "https://i.postimg.cc/dtRWzvPZ/bedroom-back.png",
+    "https://i.postimg.cc/ryNxTps0/entrance.png",
+    "https://i.postimg.cc/x1JXXjfT/livingroom-hobbies.png",
+  ];
+  
+  /* Select marquee images according to project order */
+  const projectImageCollections = [
+    projectOneImages,
+    projectTwoImages,
+    projectThreeImages,
+    projectFourImages,
+    projectFiveImages,
+  ];
+  
   const projectMarqueeImages =
-    project.slug === "the-melange-house"
-      ? projectOneImages
-      : [project.image, ...project.gallery];
+    projectImageCollections[projectIndex] ?? [project.image, ...project.gallery];
 
   /* Alternate marquee position automatically */
   const marqueeOnLeft = projectIndex % 2 === 0;
