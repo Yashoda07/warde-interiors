@@ -216,7 +216,7 @@ export function SiteHeader() {
           className="project-form-close"
           aria-label="Close project enquiry form"
         >
-          <X />
+          <X size={20} strokeWidth={1.7} />
         </DialogClose>
       
         <DialogHeader>
