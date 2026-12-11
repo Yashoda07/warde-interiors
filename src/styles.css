@@ -33,7 +33,6 @@
   --font-sans: "Manrope", sans-serif;
 }
 
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -78,14 +77,11 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 .project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px 24px; }
 .project-item { min-width: 0; }
 
-
-
 .image-note { position: absolute; right: 10px; bottom: 10px; padding: 4px 8px; color: var(--foreground); background: var(--background); font-size: 9px; }
 .project-caption {   justify-content: space-between;   }
 
 .project-caption h3, .process-step h3, .value-item h3 { margin: 0; font-family: var(--font-serif); font-size: 25px; font-weight: 500; line-height: 1.15; }
 .project-caption p { margin: 5px 0 0; color: var(--muted-foreground);  }
-
 
 /* CLICKABLE PROJECT CARDS */
 
@@ -95,10 +91,6 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   text-decoration: none;
   cursor: pointer;
 }
-
-
-
-
 
 .project-card-link:hover .project-image-link img {
   transform: scale(1.035);
@@ -139,10 +131,6 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   color: #95652F;
   letter-spacing: .025em;
 }
-
-
-
-
 
 /* PROJECT INFORMATION */
 
@@ -305,12 +293,6 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 /* OUR PROCESS */
 
 .process-section {
-  
-  
-  
-  
-  
-  
   scroll-margin-top: 100px;
 }
 
@@ -318,14 +300,10 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   display: flex;
   align-items: center;
   justify-content: center;
-  
-  
 }
 
 .process-heading span {
-  
   height: 1px;
-  
 }
 
 .process-heading span:last-child {
@@ -333,27 +311,18 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 }
 
 .process-heading p {
-  margin: 0;
-  
-  
-  
-  
+  margin: 0; 
 }
 
 .process-grid {
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  
 }
 
 .process-grid::before {
-  position: absolute;
-  
-  
-  
+  position: absolute; 
   height: 1px;
-  
   content: "";
 }
 
@@ -370,8 +339,7 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 .process-icon-wrap {
   position: relative;
   display: flex;
-  justify-content: center;
-  
+  justify-content: center; 
   padding-top: 24px;
 }
 
@@ -381,15 +349,10 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   left: 50%;
   display: grid;
   place-items: center;
-  
-  
   transform: translateX(-50%);
   border: 1px solid #DFC29C;
   border-radius: 50%;
   background: #F8F0E5;
-  
-  
-  
 }
 
 .process-icon {
@@ -397,33 +360,22 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   z-index: 2;
   display: grid;
   place-items: center;
-  
-  
   margin-top: 23px;
   border: 1px solid #DFC29C;
   border-radius: 50%;
   background: #F8F0E5;
-  
 }
-
-
 
 .process-card h3 {
   margin: 0 0 9px;
-  
   font-family: var(--font-serif);
-  
-  
   line-height: 1.2;
 }
 
 .process-card p {
-  
   margin: 0;
-  
-  
-  
 }
+
 .services-peek { padding-block: 120px; padding-bottom: 45px; }
 .service-lines { border-top: 1px solid var(--border); }
 .service-line { min-height: 88px; display: grid; grid-template-columns: 70px 1fr 32px; align-items: center; border-bottom: 1px solid var(--border); transition: padding .2s ease; }
@@ -446,29 +398,16 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 /* WHY WARDE INTERIORS - PROGRESSIVE STACK */
 
 .why-section {
-  
-  
-  
-  
-
-  padding-block: 120px;
-  
+  padding-block: 120px;  
 }
 
 /* Founder image stays pinned */
-
-
-.why-photo img {
-  
-  
-  display: block;
-  
+.why-photo img { 
+  display: block; 
   object-position: center top;
 }
 
 /* Right content */
-
-
 .why-section h2 {
   max-width: 700px;
   margin: 0 0 48px;
@@ -476,25 +415,12 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 
 /* Extra scroll space allows the complete stack to form */
 .why-reasons {
-  
-  
-
   /* Extra scroll runway to hold the final composition */
-  
 }
 
 /* Each complete reason becomes a sticky layer */
 .why-reason {
-  
-  
-  
-
-  
-
   /* Golden divider */
-  
-
-  
 }
 
 /* Heading */
@@ -529,8 +455,6 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   color: var(--muted-foreground);
   font-size: 15px;
   line-height: 1.8;
-  
-  
 }
 .testimonial-peek { padding: 90px max(24px, calc((100vw - 1320px) / 2)); text-align: left;  }
 .testimonial-peek h2 { margin: 0 0 18px; font-family: var(--font-serif); font-size: clamp(38px, 5vw, 62px); font-weight: 400; line-height: 1.05; }
@@ -562,19 +486,12 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 .social-placeholder { position: relative; }
 .social-placeholder img { width: 100%; height: 330px; object-fit: cover; }
 .social-placeholder span { position: absolute; right: 12px; bottom: 12px; padding: 5px 8px; background: var(--background); font-size: 10px; }
-
-
-
 .enquiry-cta p:not(.eyebrow) { margin: 0;  }
 .cta-outline { flex-shrink: 0; border-color: var(--primary-foreground); color: var(--primary-foreground); }
-
-
 .footer-brand img {   object-fit: contain; }
 .footer-brand p {  font-family: var(--font-serif);  }
 .footer-links { display: flex; flex-direction: column; align-items: start;   }
-
 .footer-links a:hover, .footer-bottom a:hover { color: var(--accent); }
-
 .page-intro { width: min(960px, calc(100% - 48px)); margin: auto; padding: 94px 0 65px; text-align: center; }
 .page-intro h1 { font-size: clamp(46px, 6vw, 76px); }
 .page-intro__lead { max-width: 650px; margin: 20px auto 0;  }
@@ -829,7 +746,6 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   object-position: center 26%;
 }
 .about-copy h2 { margin-bottom: 24px;  }
-
 .education-line { display: flex; justify-content: space-between; gap: 24px;   border-block: 1px solid var(--border); font-size: 12px; }
 .education-line .eyebrow { margin: 0; }
 .placeholder-note { color: var(--muted-foreground); font-size: 11px; }
@@ -976,10 +892,6 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
   
   .project-item, .project-item--1, .project-item--2, .project-item--3, .project-item--4 { grid-column: auto; margin-top: 0; }
   .project-image-link img, .project-item--1 .project-image-link img, .project-item--3 .project-image-link img { height: 360px; }
-  
-  
-  
-  
   .process-peek { padding-block: 65px; }
   .process-steps { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
   .process-step:last-child { grid-column: 1 / -1; }
