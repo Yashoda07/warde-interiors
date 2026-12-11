@@ -787,7 +787,9 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                             ? `${project.title} interior ${index + 1}`
                             : ""
                         }
-                        loading="lazy"
+                        loading={group === 0 && index < 3 ? "eager" : "lazy"}
+                        decoding="async"
+                        fetchPriority={group === 0 && index === 0 ? "high" : "auto"}
                       />
                     </figure>
                   ))}
