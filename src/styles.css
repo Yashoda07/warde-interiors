@@ -8399,3 +8399,209 @@ main:has(.about-founder) .founder-profile::before {
     padding-top: 6rem;
   }
 }
+
+
+/* =====================================================
+   MOBILE PROJECT MARQUEE — HORIZONTAL ALTERNATING LOOP
+===================================================== */
+
+@media (max-width: 760px) {
+
+  /* Keep the existing project information and marquee
+     in one grid, allowing the marquee to sit between
+     project facts and the design story. */
+
+  .project-vertical-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    gap: 24px;
+  }
+
+  .project-vertical-content {
+    display: contents;
+  }
+
+  /* Project heading */
+  .project-vertical-content > .eyebrow {
+    order: 1;
+    grid-area: auto;
+    margin-bottom: 0;
+  }
+
+  /* Project name */
+  .project-vertical-content > h1 {
+    order: 2;
+    grid-area: auto;
+    margin-bottom: 0;
+  }
+
+  /* Location and project type */
+  .project-vertical-content > .project-vertical-facts {
+    order: 3;
+    grid-area: auto;
+    margin-bottom: 0;
+  }
+
+  /* Horizontal marquee */
+  .project-vertical-marquee {
+    order: 4;
+    grid-area: auto;
+    width: 100%;
+    min-width: 0;
+    margin: 4px 0 8px;
+  }
+
+  .project-vertical-marquee__viewport {
+    width: 100%;
+    height: 165px;
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+  }
+
+  /* Horizontal moving track */
+  .project-vertical-marquee__track {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    height: 100%;
+    gap: 0;
+    will-change: transform;
+  }
+
+  /* Both image groups sit in one horizontal row */
+  .project-vertical-marquee__group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    width: max-content;
+    height: 100%;
+    gap: 10px;
+    padding: 0 10px 0 0;
+  }
+
+  /* Image dimensions */
+  .project-vertical-marquee__image {
+    flex: 0 0 225px;
+    width: 225px;
+    height: 145px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 5px;
+  }
+
+  .project-vertical-marquee__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Project 1, 3 and 5:
+     Left to right */
+  .project-vertical-showcase--left
+  .project-vertical-marquee__track {
+    animation: project-horizontal-left 45s linear infinite;
+  }
+
+  /* Project 2 and 4:
+     Right to left */
+  .project-vertical-showcase--right
+  .project-vertical-marquee__track {
+    animation: project-horizontal-right 45s linear infinite;
+  }
+
+  /* Design story comes after the marquee */
+  .project-vertical-content > .project-vertical-description {
+    order: 5;
+    grid-area: auto;
+    margin-top: 4px;
+  }
+
+}
+
+/* Left-to-right movement */
+@keyframes project-horizontal-left {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Right-to-left movement */
+@keyframes project-horizontal-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* =====================================================
+   GOOGLE FORM — VISIBLE CLOSE BUTTON
+===================================================== */
+
+.project-form-dialog {
+  position: relative;
+}
+
+.project-form-close {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  z-index: 20;
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 1px solid #DED3C5;
+  border-radius: 50%;
+
+  background: #FBFAF7;
+  color: #665548;
+
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.project-form-close:hover {
+  background: #665548;
+  border-color: #665548;
+  color: #FBFAF7;
+}
+
+.project-form-close:focus-visible {
+  outline: 2px solid #B6A28A;
+  outline-offset: 3px;
+}
