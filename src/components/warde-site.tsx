@@ -211,7 +211,14 @@ export function SiteHeader() {
       open={projectFormOpen}
       onOpenChange={setProjectFormOpen}
     >
-      <DialogContent className="project-form-dialog">
+  <DialogContent className="project-form-dialog">
+        <DialogClose
+          className="project-form-close"
+          aria-label="Close project enquiry form"
+        >
+          <X />
+        </DialogClose>
+      
         <DialogHeader>
           <DialogTitle>
             Start Your Project
