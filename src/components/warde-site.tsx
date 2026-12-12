@@ -38,12 +38,17 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogClose,
+} from "@/components/ui/dialog";
 
 export function openProjectEnquiry() {
   window.dispatchEvent(new Event("open-project-enquiry"));
 }
-
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
