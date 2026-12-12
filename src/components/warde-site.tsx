@@ -228,7 +228,10 @@ export function SiteHeader() {
           src={projectEnquiryEmbedUrl}
           title="Warde Interiors Project Enquiry Form"
           className="project-form-iframe"
-          loading="lazy"
+          loading="eager"
+          width="100%"
+          height="100%"
+          allowFullScreen
         />
       </DialogContent>
     </Dialog>
