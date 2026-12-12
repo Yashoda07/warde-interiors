@@ -417,7 +417,7 @@ export function HomePage() {
     </p>
 
     <h1>
-      Thoughtful interiors,
+      Thoughtful Interiors,
       <br />
       <em>designed around you.</em>
     </h1>
