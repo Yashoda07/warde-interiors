@@ -9320,3 +9320,244 @@ main li {
   }
 
 }
+
+
+/* =====================================================
+   PROJECT PAGES — AUTOMATIC IMAGE ORIENTATION COLLAGE
+   Desktop and Tablet
+===================================================== */
+
+@media (min-width: 761px) {
+
+  .project-vertical-marquee__track {
+    animation-duration: 64s;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+
+  .project-vertical-marquee__group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+
+  /* Automatic mixed-orientation collage */
+
+  .project-collage-unit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(120px, 13vw, 155px);
+    grid-auto-flow: dense;
+    gap: 12px;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  /* All image frames */
+
+  .project-collage-unit .project-vertical-marquee__image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #F1EAE0;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 0.45s ease;
+  }
+
+  /* Horizontal photograph */
+
+  .project-collage-unit
+  .project-vertical-marquee__image[data-orientation="landscape"] {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+
+  /* Vertical photograph */
+
+  .project-collage-unit
+  .project-vertical-marquee__image[data-orientation="portrait"] {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  /* Square photograph */
+
+  .project-collage-unit
+  .project-vertical-marquee__image[data-orientation="square"] {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  /* Image filling */
+
+  .project-collage-unit
+  .project-vertical-marquee__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: transparent;
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+}
+
+/* Tablet refinements */
+
+@media (min-width: 761px) and (max-width: 1024px) {
+
+  .project-collage-unit {
+    grid-auto-rows: clamp(120px, 13vw, 145px);
+    gap: 10px;
+  }
+
+}
+
+
+/* =====================================================
+   PREMIUM HOVER INTERACTIONS
+===================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* -------------------------------------
+     PROJECT IMAGE COLLAGE
+  ------------------------------------- */
+
+  .project-collage-unit
+  .project-vertical-marquee__image {
+    cursor: pointer;
+  }
+
+  .project-collage-unit
+  .project-vertical-marquee__image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(48, 39, 29, 0.13);
+  }
+
+  .project-collage-unit
+  .project-vertical-marquee__image:hover img {
+    transform: scale(1.035);
+  }
+
+
+  /* -------------------------------------
+     PROJECT INFORMATION
+  ------------------------------------- */
+
+  .project-vertical-content h1 {
+    transition:
+      transform 0.5s ease,
+      color 0.5s ease;
+  }
+
+  .project-vertical-content:hover h1 {
+    transform: translateX(5px);
+    color: #806747;
+  }
+
+  .project-vertical-fact {
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .project-vertical-fact:hover {
+    transform: translateY(-3px);
+  }
+
+
+  /* -------------------------------------
+     DESIGN PHILOSOPHY HEADING
+  ------------------------------------- */
+
+  .about-philosophy .philosophy-copy h2 span {
+    display: block;
+    transition:
+      transform 0.45s ease,
+      color 0.45s ease;
+  }
+
+  .about-philosophy .philosophy-copy h2:hover span {
+    transform: translateX(5px);
+  }
+
+  .about-philosophy .philosophy-copy h2:hover span:nth-child(2),
+  .about-philosophy .philosophy-copy h2:hover span:nth-child(3) {
+    color: #806747;
+  }
+
+
+  /* -------------------------------------
+     DESIGN PHILOSOPHY POINTS
+  ------------------------------------- */
+
+  .about-philosophy .philosophy-list li {
+    transition:
+      color 0.3s ease,
+      padding-left 0.35s ease;
+  }
+
+  .about-philosophy .philosophy-list li:hover {
+    color: #806747;
+    padding-left: 32px !important;
+  }
+
+  .about-philosophy .philosophy-list li::before {
+    transition:
+      transform 0.35s ease,
+      background 0.35s ease;
+  }
+
+  .about-philosophy .philosophy-list li:hover::before {
+    transform: scale(1.45);
+    background: #806747;
+  }
+
+
+  /* -------------------------------------
+     DESIGN PHILOSOPHY IMAGE
+  ------------------------------------- */
+
+  .about-philosophy .philosophy-image {
+    transition:
+      transform 0.55s ease,
+      box-shadow 0.55s ease;
+  }
+
+  .about-philosophy .philosophy-image:hover {
+    transform: translateY(-5px);
+    box-shadow: -25px -22px 0 -1px #F1E5D4;
+  }
+
+  .about-philosophy .philosophy-image img {
+    transition: transform 0.75s ease;
+  }
+
+  .about-philosophy .philosophy-image:hover img {
+    transform: scale(1.04);
+  }
+
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-collage-unit *,
+  .project-vertical-content *,
+  .about-philosophy * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
