@@ -2,8 +2,11 @@ import journalImage01 from "@/assets/interior-placeholder-01.jpg";
 import journalImage02 from "@/assets/interior-placeholder-02.jpg";
 import journalImage03 from "@/assets/interior-placeholder-03.jpg";
 
+export const projectEnquiryUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfehsj3z0FRThk2rmUoaVvO1u83Mew66rCVGy9c86Um65h_BA/viewform";
+
 export const projectEnquiryEmbedUrl =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfehsj3z0FRThk2rmUoaVvO1u83Mew66rCVGy9c86Um65h_BA/viewform?embedded=true";
+  `${projectEnquiryUrl}?embedded=true`;
 
 
 export const projectPlaceholders = [
