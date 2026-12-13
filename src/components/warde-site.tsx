@@ -28,6 +28,7 @@ import founderAboutPortrait from "@/assets/warde-founder-about.png.asset.json";
 import project05 from "@/assets/project-05.png.asset.json";
 import philosophyPhoto from "@/assets/warde-philosophy.jpg.asset.json";
 import {
+  projectEnquiryUrl,
   projectEnquiryEmbedUrl,
   projectPlaceholders,
 } from "@/lib/warde-content";
@@ -206,24 +207,25 @@ export function SiteHeader() {
         </div>
       )}
     </header>
-  <Dialog
+    <Dialog
       open={projectFormOpen}
       onOpenChange={setProjectFormOpen}
     >
-  <DialogContent className="project-form-dialog">
+      <DialogContent className="project-form-dialog">
+    
         <DialogClose
           className="project-form-close"
           aria-label="Close project enquiry form"
         >
           <X size={20} strokeWidth={1.7} />
         </DialogClose>
-      
-        <DialogHeader>
+    
+        <DialogHeader className="project-form-header">
           <DialogTitle>
-            Start Your Project
+            Tell Us About Your Project
           </DialogTitle>
         </DialogHeader>
-
+    
         <iframe
           src={projectEnquiryEmbedUrl}
           title="Warde Interiors Project Enquiry Form"
@@ -233,6 +235,16 @@ export function SiteHeader() {
           height="100%"
           allowFullScreen
         />
+    
+        <a
+          className="project-form-fallback"
+          href={projectEnquiryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Having trouble viewing the form? Open it here.
+        </a>
+    
       </DialogContent>
     </Dialog>
   </>
@@ -337,6 +349,7 @@ export function ProjectList({ limit }: { limit?: number }) {
                 src={project.image}
                 alt={`${project.title} — Warde Interiors`}
                 loading="lazy"
+                decoding="async"
               />
               <span className="project-image-indicator">
                 Explore project <ArrowUpRight aria-hidden="true" />
@@ -515,10 +528,14 @@ export function HomePage() {
     </div>
   
     <figure className="intro-image">
-      <img
-        src="https://i.postimg.cc/rpX68k40/warde-portrait1.png"
-        alt="Samiksha Warde, founder of Warde Interiors"
-      />
+    <img
+      src="https://i.postimg.cc/rpX68k40/warde-portrait1.png"
+      alt="Samiksha Warde, founder of Warde Interiors"
+      width={450}
+      height={800}
+      loading="lazy"
+      decoding="async"
+    />
     </figure>
     </section>
       
@@ -753,6 +770,22 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   const projectMarqueeImages =
     projectImageCollections[projectIndex] ?? [project.image, ...project.gallery];
 
+    // Divide project images into repeating groups of four.
+    // Every group creates one editorial collage.
+    const projectMarqueeGroups = Array.from(
+      {
+        length: Math.ceil(projectMarqueeImages.length / 4),
+      },
+      (_, groupIndex) =>
+        Array.from(
+          { length: 4 },
+          (_, imageIndex) =>
+            projectMarqueeImages[
+              (groupIndex * 4 + imageIndex) % projectMarqueeImages.length
+            ]
+        )
+    );
+
   /* Alternate marquee position automatically */
   const marqueeOnLeft = projectIndex % 2 === 0;
 
@@ -769,49 +802,77 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         }`}
       >
 
-        {/* VERTICAL IMAGE MARQUEE */}
-
+        {/* EDITORIAL PROJECT IMAGE COLLAGE */}
+        
         <div className="project-vertical-marquee">
-
+        
           <div className="project-vertical-marquee__viewport">
-
+        
             <div className="project-vertical-marquee__track">
-
-              {[0, 1].map((group) => (
+        
+              {[0, 1].map((copyIndex) => (
+        
                 <div
                   className="project-vertical-marquee__group"
-                  key={group}
-                  aria-hidden={group === 1}
+                  key={copyIndex}
+                  aria-hidden={copyIndex === 1}
                 >
-
-                  {projectMarqueeImages.map((image, index) => (
-                    <figure
-                      className="project-vertical-marquee__image"
-                      key={`${group}-${index}`}
+        
+                  {projectMarqueeGroups.map((images, collageIndex) => (
+        
+                    <div
+                      className="project-collage"
+                      key={`${copyIndex}-${collageIndex}`}
                     >
-                      <img
-                        src={image}
-                        alt={
-                          group === 0
-                            ? `${project.title} interior ${index + 1}`
-                            : ""
-                        }
-                        loading={group === 0 && index < 3 ? "eager" : "lazy"}
-                        decoding="async"
-                        fetchPriority={group === 0 && index === 0 ? "high" : "auto"}
-                      />
-                    </figure>
+        
+                      {images.map((image, imageIndex) => (
+        
+                        <figure
+                          className={`project-collage__image project-collage__image--${imageIndex + 1}`}
+                          key={`${copyIndex}-${collageIndex}-${imageIndex}`}
+                        >
+        
+                          <img
+                            src={image}
+                            alt={
+                              copyIndex === 0
+                                ? `${project.title} interior ${collageIndex * 4 + imageIndex + 1}`
+                                : ""
+                            }
+                            loading={
+                              copyIndex === 0 &&
+                              collageIndex === 0 &&
+                              imageIndex === 0
+                                ? "eager"
+                                : "lazy"
+                            }
+                            decoding="async"
+                            fetchPriority={
+                              copyIndex === 0 &&
+                              collageIndex === 0 &&
+                              imageIndex === 0
+                                ? "high"
+                                : "auto"
+                            }
+                          />
+        
+                        </figure>
+        
+                      ))}
+        
+                    </div>
+        
                   ))}
-
+        
                 </div>
+        
               ))}
-
+        
             </div>
-
+        
           </div>
-
+        
         </div>
-
 
         {/* PROJECT INFORMATION */}
 
@@ -1027,6 +1088,11 @@ export function AboutPage() {
         </div>
       
       </section>
+
+      <div
+        className="section-gold-divider"
+        aria-hidden="true"
+      />
       
       {/* DESIGN PHILOSOPHY — MOVED FROM HOMEPAGE */}
       <section
@@ -1043,6 +1109,7 @@ export function AboutPage() {
               width={433}
               height={800}
               loading="lazy"
+              decoding="async"
             />
           </figure>
 
@@ -1054,22 +1121,54 @@ export function AboutPage() {
               <span />
             </div>
           
-            <h2>
-              Function first.
-              <br />
-              <em>
-                Design that naturally
-                <br />
-                follows.
-              </em>
-            </h2>
+           <h2>
+            Function first.
+            <br />
+            <em>
+            Design that
+            <br />
+            naturally follows.
+            </em>
+          </h2>
           
-            <ul className="philosophy-list">
-              <li>Creating functional and aesthetically balanced spaces.</li>
-              <li>Emphasis on timeless design.</li>
-              <li>Thoughtful detailing and material selection.</li>
-              <li>Developing personalised interiors that align with each client's lifestyle and requirements.</li>
-            </ul>
+            <div
+            className="philosophy-marquee"
+            aria-label="Our design principles"
+          >
+          
+            <div className="philosophy-marquee__track">
+          
+              {[0, 1].map((copyIndex) => (
+          
+                <ul
+                  className="philosophy-marquee__group"
+                  key={copyIndex}
+                  aria-hidden={copyIndex === 1}
+                >
+          
+                  <li>
+                    Creating functional and aesthetically balanced spaces.
+                  </li>
+          
+                  <li>
+                    Emphasis on timeless design.
+                  </li>
+          
+                  <li>
+                    Thoughtful detailing and material selection.
+                  </li>
+          
+                  <li>
+                    Developing personalised interiors that align with each client's lifestyle and requirements.
+                  </li>
+          
+                </ul>
+          
+              ))}
+          
+            </div>
+          
+          </div>
           
           </div>
         </div>
@@ -1099,7 +1198,18 @@ function ServiceImageGrid({ compact = false }: { compact?: boolean }) {
       image: "https://i.postimg.cc/FHdKgMsW/3Dimg1.jpg",
     },
   ];  
-  return <section className={`service-image-grid section-wrap${compact ? " service-image-grid--compact" : ""}`}>{services.map((service) => <article className="service-image-item" key={service.number}><figure><img src={service.image} alt={`a completed Warde Interiors project`} loading="lazy" /></figure><span className="service-gold-rule" /><p className="eyebrow">{service.number}</p><h2>{service.name}</h2><p>{service.copy}</p>{!compact && <button
+  return <section className={`service-image-grid section-wrap${compact ? " service-image-grid--compact" : ""}`}>{services.map((service) => <article className="service-image-item" key={service.number}>
+    <figure>
+      <img
+          src={service.image}
+          alt={`${service.name} by Warde Interiors`}
+          loading="lazy"
+          decoding="async"/>
+    </figure>
+    <span className="service-gold-rule" />
+    <p className="eyebrow">{service.number}</p>
+    <h2>{service.name}</h2>
+    <p>{service.copy}</p>{!compact && <button
   type="button"
   className="text-link"
   onClick={openProjectEnquiry}
