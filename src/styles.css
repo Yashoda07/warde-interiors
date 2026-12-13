@@ -9201,3 +9201,122 @@ main li {
 .intro-image img {
   backface-visibility: hidden;
 }
+
+
+/* =====================================================
+   DESIGN PHILOSOPHY — TWO VISIBLE POINTS
+   Align the complete text column with the image height
+===================================================== */
+
+/* Desktop: match the image and text-column heights */
+
+@media (min-width: 901px) {
+
+  .about-philosophy .philosophy-copy {
+    display: flex;
+    flex-direction: column;
+    height: clamp(420px, 34vw, 490px);
+    min-height: 0;
+  }
+
+  .about-philosophy .philosophy-eyebrow {
+    flex: 0 0 auto;
+  }
+
+  .about-philosophy .philosophy-copy h2 {
+    flex: 0 0 auto;
+    margin-bottom: 22px;
+  }
+
+  .about-philosophy .philosophy-marquee {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+
+}
+
+/* Tablet */
+
+@media (min-width: 681px) and (max-width: 900px) {
+
+  .about-philosophy .philosophy-copy {
+    display: flex;
+    flex-direction: column;
+    height: 450px;
+    min-height: 0;
+  }
+
+  .about-philosophy .philosophy-eyebrow {
+    flex: 0 0 auto;
+  }
+
+  .about-philosophy .philosophy-copy h2 {
+    flex: 0 0 auto;
+    margin-bottom: 20px;
+  }
+
+  .about-philosophy .philosophy-marquee {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+}
+
+/* Only two philosophy points visible */
+
+.about-philosophy .philosophy-list {
+  gap: 12px;
+}
+
+.about-philosophy .philosophy-list li {
+  display: flex;
+  align-items: center;
+  flex: 0 0 96px;
+  min-height: 96px;
+  height: 96px;
+  padding: 8px 0 8px 25px !important;
+  margin: 0;
+  border-bottom: 1px solid rgba(184, 151, 116, 0.28);
+  line-height: 1.6;
+}
+
+/* Keep the duplicated list seamless */
+
+.about-philosophy .philosophy-list {
+  padding-bottom: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 680px) {
+
+  .about-philosophy .philosophy-copy {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .about-philosophy .philosophy-marquee {
+    flex: none;
+    height: 108px;
+    min-height: 108px;
+  }
+
+  .about-philosophy .philosophy-list {
+    gap: 8px;
+  }
+
+  .about-philosophy .philosophy-list li {
+    flex-basis: 50px;
+    height: 50px;
+    min-height: 50px;
+    font-size: 13px;
+  }
+
+}
