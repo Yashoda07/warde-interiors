@@ -8615,3 +8615,589 @@ main:has(.about-founder) .founder-profile::before {
   border: none;
   background: #fff;
 }
+
+
+/* =========================================================
+   WARDE INTERIORS — FINAL REFINEMENT
+   Project collages, loading, about page and readability
+========================================================= */
+
+
+/* =========================================================
+   1. INDIVIDUAL PROJECT PAGES — EDITORIAL IMAGE COLLAGE
+========================================================= */
+
+.project-vertical-marquee {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.project-vertical-marquee__viewport {
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+}
+
+.project-vertical-marquee__track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: max-content;
+  gap: 0;
+  will-change: transform;
+  animation: project-vertical-loop 48s linear infinite;
+}
+
+/* One complete repeated image collection */
+
+.project-vertical-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 100%;
+  gap: 18px;
+  padding-bottom: 18px;
+}
+
+/* Four-image collage */
+
+.project-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 250px 250px 250px;
+  width: 100%;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+/* Individual image frames */
+
+.project-collage__image {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #F1EAE0;
+}
+
+/* First image — full width */
+
+.project-collage__image--1 {
+  grid-column: 1 / -1;
+}
+
+/* Second and third images — side by side */
+
+.project-collage__image--2 {
+  grid-column: 1;
+}
+
+.project-collage__image--3 {
+  grid-column: 2;
+}
+
+/* Fourth image — full width */
+
+.project-collage__image--4 {
+  grid-column: 1 / -1;
+}
+
+/* Preserve the complete photograph */
+
+.project-collage__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #F1EAE0;
+  transition: transform 0.5s ease;
+}
+
+.project-collage__image:hover img {
+  transform: scale(1.015);
+}
+
+/* Tablet */
+
+@media (min-width: 761px) and (max-width: 1024px) {
+
+  .project-vertical-marquee__viewport {
+    height: 650px;
+  }
+
+  .project-collage {
+    grid-template-rows: 220px 220px 220px;
+    gap: 10px;
+  }
+
+}
+
+/* Mobile — retain horizontal alternating marquee */
+
+@media (max-width: 760px) {
+
+  .project-vertical-marquee__viewport {
+    height: 165px;
+  }
+
+  .project-vertical-marquee__track {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    height: 100%;
+    animation-duration: 45s;
+  }
+
+  /* Flatten the desktop collage groups into one row */
+
+  .project-vertical-marquee__group,
+  .project-collage {
+    display: contents;
+  }
+
+  .project-collage__image {
+    display: block;
+    flex: 0 0 225px;
+    width: 225px;
+    height: 145px;
+    margin: 0 10px 0 0;
+    overflow: hidden;
+    border-radius: 5px;
+  }
+
+  .project-collage__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-vertical-marquee__track {
+    animation: none !important;
+  }
+
+}
+
+
+/* =========================================================
+   2. ABOUT — OUR APPROACH MARQUEE FLICKER FIX
+========================================================= */
+
+.approach-marquee {
+  isolation: isolate;
+  contain: paint;
+}
+
+.approach-marquee__track {
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  animation-timing-function: linear;
+}
+
+.approach-marquee__track span {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Smooth continuous movement without jumps */
+
+@keyframes approach-marquee-left {
+
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+}
+
+
+/* =========================================================
+   3. ABOUT — DIVIDER AFTER OUR APPROACH
+========================================================= */
+
+main:has(.about-founder) > .section-gold-divider {
+  width: min(1200px, calc(100% - 48px));
+  height: 1px;
+  margin: 0 auto;
+  background: #D6C3A0;
+  opacity: 0.75;
+}
+
+
+/* =========================================================
+   4. DESIGN PHILOSOPHY — THREE-LINE HEADING
+========================================================= */
+
+.about-philosophy .philosophy-copy h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(43px, 5vw, 66px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #393128;
+}
+
+.about-philosophy .philosophy-copy h2 em {
+  font-style: normal;
+  color: inherit;
+}
+
+/* Keep image to the right of heading and marquee */
+
+@media (min-width: 901px) {
+
+  .about-philosophy .philosophy-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "copy image";
+    align-items: center;
+    gap: clamp(40px, 6vw, 85px);
+  }
+
+}
+
+
+/* =========================================================
+   5. DESIGN PHILOSOPHY — CONTINUOUS VERTICAL MARQUEE
+========================================================= */
+
+.philosophy-marquee {
+  width: 100%;
+  height: 190px;
+  margin-top: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.philosophy-marquee__track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  animation: philosophy-marquee-up 24s linear infinite;
+  will-change: transform;
+}
+
+.philosophy-marquee__group {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 100%;
+  gap: 17px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.philosophy-marquee__group li {
+  position: relative;
+  padding-left: 22px;
+  color: #403A33;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.philosophy-marquee__group li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #B1814E;
+}
+
+@keyframes philosophy-marquee-up {
+
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+
+}
+
+.philosophy-marquee:hover .philosophy-marquee__track {
+  animation-play-state: paused;
+}
+
+
+/* =========================================================
+   6. DESIGN PHILOSOPHY — MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .about-philosophy .philosophy-main {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .about-philosophy .philosophy-copy {
+    width: 100%;
+  }
+
+  .about-philosophy .philosophy-image {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .about-philosophy .philosophy-copy h2 {
+    font-size: clamp(40px, 9vw, 54px);
+  }
+
+  .philosophy-marquee {
+    height: 185px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .philosophy-marquee__track {
+    animation: none !important;
+  }
+
+}
+
+
+/* =========================================================
+   7. GOOGLE FORM — MODAL LAYOUT FIX
+========================================================= */
+
+.project-form-dialog {
+  position: fixed;
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px;
+  width: min(94vw, 900px) !important;
+  max-width: 900px !important;
+  height: 88dvh;
+  max-height: 88dvh;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid #D6C3A0;
+  border-radius: 14px;
+  background: #FBFAF7;
+}
+
+/* Header */
+
+.project-form-dialog .project-form-header {
+  flex: 0 0 auto;
+  padding-right: 45px;
+}
+
+.project-form-dialog .project-form-header h2 {
+  color: #393128;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+/* Keep only the custom close button */
+
+.project-form-dialog > button:last-child {
+  display: none !important;
+}
+
+/* Custom close button */
+
+.project-form-close {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #DED3C5;
+  border-radius: 50%;
+  background: #FBFAF7;
+  color: #665548;
+  cursor: pointer;
+}
+
+.project-form-close:hover {
+  background: #665548;
+  color: #FBFAF7;
+}
+
+/* Iframe */
+
+.project-form-dialog .project-form-iframe {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  border: 0;
+  background: #FFFFFF;
+}
+
+/* External fallback */
+
+.project-form-fallback {
+  flex: 0 0 auto;
+  align-self: center;
+  color: #665548;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 680px) {
+
+  .project-form-dialog {
+    width: 96vw !important;
+    height: 90dvh;
+    max-height: 90dvh;
+    padding: 18px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .project-form-dialog .project-form-header h2 {
+    font-size: 23px;
+  }
+
+  .project-form-close {
+    top: 12px;
+    right: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   8. GLOBAL TEXT READABILITY
+========================================================= */
+
+main p:not(.eyebrow) {
+  color: #403A33;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.75;
+}
+
+main li {
+  color: #403A33;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Project descriptions */
+
+.project-vertical-description > p:not(.eyebrow) {
+  color: #403A33;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* About description */
+
+.about-page-premium .about-copy > p:not(.eyebrow) {
+  color: #403A33;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* Service descriptions */
+
+.service-image-item > p:not(.eyebrow) {
+  color: #403A33;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Process descriptions */
+
+.process-card p {
+  color: #403A33;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Approach description */
+
+.founder-profile__lead {
+  color: #403A33;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Project location and type */
+
+.project-vertical-fact p {
+  color: #403A33;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Mobile readability */
+
+@media (max-width: 680px) {
+
+  main p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .project-vertical-description > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-page-premium .about-copy > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .service-image-item > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   9. IMAGE DECODING AND RENDERING
+========================================================= */
+
+.project-collage__image,
+.service-image-item figure,
+.about-photo,
+.philosophy-image,
+.intro-image {
+  background: #F1EAE0;
+}
+
+.project-collage__image img,
+.service-image-item figure img,
+.about-photo img,
+.philosophy-image img,
+.intro-image img {
+  backface-visibility: hidden;
+}
