@@ -824,40 +824,58 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                       className="project-collage"
                       key={`${copyIndex}-${collageIndex}`}
                     >
-        
-                      {images.map((image, imageIndex) => (
-        
-                        <figure
-                          className={`project-collage__image project-collage__image--${imageIndex + 1}`}
-                          key={`${copyIndex}-${collageIndex}-${imageIndex}`}
-                        >
-        
-                          <img
-                            src={image}
-                            alt={
-                              copyIndex === 0
-                                ? `${project.title} interior ${collageIndex * 4 + imageIndex + 1}`
-                                : ""
-                            }
-                            loading={
-                              copyIndex === 0 &&
-                              collageIndex === 0 &&
-                              imageIndex === 0
-                                ? "eager"
-                                : "lazy"
-                            }
-                            decoding="async"
-                            fetchPriority={
-                              copyIndex === 0 &&
-                              collageIndex === 0 &&
-                              imageIndex === 0
-                                ? "high"
-                                : "auto"
-                            }
-                          />
-        
-                        </figure>
-        
+                      
+                    {images.map((image, imageIndex) => (
+                    
+                      <figure
+                        className="project-collage__image"
+                        key={`${copyIndex}-${collageIndex}-${imageIndex}`}
+                        data-orientation="landscape"
+                      >
+                    
+                        <img
+                          src={image}
+                          alt={
+                            copyIndex === 0
+                              ? `${project.title} interior ${collageIndex * 4 + imageIndex + 1}`
+                              : ""
+                          }
+                          loading={
+                            copyIndex === 0 &&
+                            collageIndex === 0 &&
+                            imageIndex === 0
+                              ? "eager"
+                              : "lazy"
+                          }
+                          decoding="async"
+                          fetchPriority={
+                            copyIndex === 0 &&
+                            collageIndex === 0 &&
+                            imageIndex === 0
+                              ? "high"
+                              : "auto"
+                          }
+                          onLoad={(event) => {
+                            const img = event.currentTarget;
+                    
+                            const ratio = img.naturalWidth / img.naturalHeight;
+                    
+                            const orientation =
+                              ratio > 1.15
+                                ? "landscape"
+                                : ratio < 0.9
+                                  ? "portrait"
+                                  : "square";
+                    
+                            img.closest("figure")?.setAttribute(
+                              "data-orientation",
+                              orientation
+                            );
+                          }}
+                        />
+                    
+                      </figure>
+                    
                       ))}
         
                     </div>
