@@ -1656,102 +1656,32 @@ figcaption { padding-top: 9px; color: var(--muted-foreground); font-size: 10px; 
 /* ---------------- HOMEPAGE HERO ---------------- */
 
 .home-hero {
-  
   min-height: max(700px, 100svh);
   display: flex;
   align-items: center;
-  
-  
-  
-  
 }
-
-
-
-/* Left-weighted warm fade: preserve the room photograph */
-/* HERO IMAGE OVERLAY — DESKTOP */
-
-
-
-
-/* Eyebrow — keep the line and copy on one row */
-
-
-
-
-/* Two-line editorial headline */
-
-
-
-
-/* Readable serif supporting copy */
-
-
-/* CTA row */
-
-
-
-
-
 
 .hero-primary-cta svg {
   width: 17px;
   height: 17px;
 }
 
-
-
-
-
 /* Tablet hero */
 @media (max-width: 900px) and (min-width: 681px) {
-  
 
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-  
 }
 
 
 /* Mobile hero */
 @media (max-width: 680px) {
-  
-
-  
-
-   
-
-  
-
-  
-
   .hero-eyebrow span {
     flex-basis: 34px;
     flex-shrink: 0;
   }
 
-  
-
-  
-
-  
-
-  
 }
 
-
 /* NAVBAR — WARM MILK GLASS AFTER HERO */
-
-
 
 /* Same colour, higher opacity after hero */
 .site-header__inner--scrolled {
@@ -9208,7 +9138,7 @@ main li {
    Align the complete text column with the image height
 ===================================================== */
 
-/* Desktop: match the image and text-column heights */
+/* DESIGN PHILOSOPHY — TWO VISIBLE POINTS, CONTINUOUS VERTICAL LOOP */
 
 @media (min-width: 901px) {
 
@@ -9234,8 +9164,46 @@ main li {
     min-height: 0;
     max-height: none;
     overflow: hidden;
+    position: relative;
   }
 
+  .about-philosophy .philosophy-marquee__track {
+    display: flex;
+    flex-direction: column;
+    animation: philosophy-marquee-up 18s linear infinite;
+    will-change: transform;
+  }
+
+  .about-philosophy .philosophy-marquee__group {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    width: 100%;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .about-philosophy .philosophy-marquee__group li {
+    flex: 0 0 58px;
+    height: 58px;
+    min-height: 58px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+}
+
+@keyframes philosophy-marquee-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 /* Tablet */
