@@ -799,7 +799,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           marqueeOnLeft
             ? "project-vertical-showcase--left"
             : "project-vertical-showcase--right"
-        }`}
+        } project-vertical-showcase--project-${projectIndex + 1}`}
       >
 
         {/* EDITORIAL PROJECT IMAGE COLLAGE */}
