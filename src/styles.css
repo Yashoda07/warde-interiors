@@ -10212,3 +10212,71 @@ main li {
     box-sizing: border-box;
   }
 }
+
+/* =====================================================
+   PROJECT MARQUEE — CONSISTENT SPEED
+   PROJECT 1 IS THE REFERENCE
+===================================================== */
+
+/* DESKTOP AND TABLET
+   Project 1 reference duration: 64 seconds */
+
+@media (min-width: 761px) {
+
+  .project-vertical-marquee__track {
+    animation-duration: 64s;
+  }
+
+  .project-vertical-showcase--project-2
+  .project-vertical-marquee__track {
+    animation-duration: 32s;
+  }
+
+  .project-vertical-showcase--project-3
+  .project-vertical-marquee__track {
+    animation-duration: 48s;
+  }
+
+  .project-vertical-showcase--project-4
+  .project-vertical-marquee__track {
+    animation-duration: 48s;
+  }
+
+  .project-vertical-showcase--project-5
+  .project-vertical-marquee__track {
+    animation-duration: 32s;
+  }
+
+}
+
+/* MOBILE
+   Project 1 reference duration: 45 seconds */
+
+@media (max-width: 760px) {
+
+  .project-vertical-showcase--project-1
+  .project-vertical-marquee__track {
+    animation-duration: 45s;
+  }
+
+  .project-vertical-showcase--project-2
+  .project-vertical-marquee__track {
+    animation-duration: 22.5s;
+  }
+
+  .project-vertical-showcase--project-3
+  .project-vertical-marquee__track {
+    animation-duration: 33.75s;
+  }
+
+  .project-vertical-showcase--project-4
+  .project-vertical-marquee__track {
+    animation-duration: 33.75s;
+  }
+
+  .project-vertical-showcase--project-5
+  .project-vertical-marquee__track {
+    animation-duration: 22.5s;
+  }
+
+}
