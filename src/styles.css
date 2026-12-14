@@ -9603,12 +9603,19 @@ main li {
 
   /* Vertical images */
 
-  .project-collage
-  .project-collage__image[data-orientation="portrait"] {
-    grid-column: span 1;
-    grid-row: span 2;
-  }
-
+   .project-collage
+   .project-collage__image[data-orientation="portrait"] {
+      grid-column: span 1;
+      grid-row: span 2;
+      height: 100%;
+    }
+  
+    /* Keep the two-column layout available for portrait pairs */
+    
+    .project-collage {
+      grid-auto-flow: dense;
+    }
+  
   /* Square images */
 
   .project-collage
