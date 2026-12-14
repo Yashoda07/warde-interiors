@@ -9985,3 +9985,70 @@ main li {
   }
 
 }
+
+/* DESIGN PHILOSOPHY — FOUR POINTS, CONTINUOUS VERTICAL LOOP */
+
+@media (min-width: 901px) {
+
+  .about-philosophy .philosophy-copy {
+    display: flex;
+    flex-direction: column;
+    height: clamp(420px, 34vw, 490px);
+    min-height: 0;
+  }
+
+  .about-philosophy .philosophy-eyebrow {
+    flex: 0 0 auto;
+  }
+
+  .about-philosophy .philosophy-copy h2 {
+    flex: 0 0 auto;
+    margin-bottom: 22px;
+  }
+
+  .about-philosophy .philosophy-marquee {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .about-philosophy .philosophy-marquee__track {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    animation: philosophy-marquee-up 24s linear infinite;
+    will-change: transform;
+  }
+
+  .about-philosophy .philosophy-marquee__group {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    width: 100%;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .about-philosophy .philosophy-marquee__group li {
+    flex: 0 0 auto;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+}
+
+@keyframes philosophy-marquee-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
