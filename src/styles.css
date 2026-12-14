@@ -9909,3 +9909,36 @@ main li {
   }
 
 }
+
+/* PROJECT MARQUEE — MATCH DESCRIPTION HEIGHT */
+
+@media (min-width: 761px) {
+
+  .project-vertical-showcase {
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .project-vertical-content {
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .project-vertical-marquee {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .project-vertical-marquee__viewport {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+}
