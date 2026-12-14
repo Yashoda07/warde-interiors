@@ -9871,3 +9871,41 @@ main li {
   }
 
 }
+
+/* DESIGN PHILOSOPHY — ALIGN COPY AND MARQUEE WITH IMAGE */
+
+@media (min-width: 901px) {
+
+  .about-philosophy .philosophy-main {
+    align-items: stretch;
+  }
+
+  .about-philosophy .philosophy-copy {
+    display: flex !important;
+    flex-direction: column;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .about-philosophy .philosophy-eyebrow {
+    margin-top: 0;
+  }
+
+  .about-philosophy .philosophy-copy h2 {
+    flex: 0 0 auto;
+  }
+
+  .about-philosophy .philosophy-marquee {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    margin-top: 0;
+    overflow: hidden;
+  }
+
+  .about-philosophy .philosophy-image {
+    align-self: stretch;
+  }
+
+}
