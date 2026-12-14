@@ -857,16 +857,15 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                           }
                           onLoad={(event) => {
                             const img = event.currentTarget;
-                    
                             const ratio = img.naturalWidth / img.naturalHeight;
-                    
+                          
                             const orientation =
                               ratio > 1.15
                                 ? "landscape"
                                 : ratio < 0.9
                                   ? "portrait"
                                   : "square";
-                    
+                          
                             img.closest("figure")?.setAttribute(
                               "data-orientation",
                               orientation
