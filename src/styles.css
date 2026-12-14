@@ -9267,28 +9267,27 @@ main li {
 
 }
 
-/* Only two philosophy points visible */
+/* Show exactly two Design Philosophy points */
 
-.about-philosophy .philosophy-list {
-  gap: 12px;
+.about-philosophy .philosophy-marquee {
+  height: 190px;
+  overflow: hidden;
 }
 
-.about-philosophy .philosophy-list li {
+.about-philosophy .philosophy-marquee__group {
+  gap: 12px;
+  padding: 0;
+  padding-bottom: 12px;
+}
+
+.about-philosophy .philosophy-marquee__group li {
+  flex: 0 0 83px;
+  height: 83px;
+  min-height: 83px;
+  margin: 0;
   display: flex;
   align-items: center;
-  flex: 0 0 96px;
-  min-height: 96px;
-  height: 96px;
-  padding: 8px 0 8px 25px !important;
-  margin: 0;
-  border-bottom: 1px solid rgba(184, 151, 116, 0.28);
-  line-height: 1.6;
-}
-
-/* Keep the duplicated list seamless */
-
-.about-philosophy .philosophy-list {
-  padding-bottom: 12px;
+  padding: 8px 0 8px 25px;
 }
 
 /* Mobile */
