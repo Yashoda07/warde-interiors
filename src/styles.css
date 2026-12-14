@@ -9651,3 +9651,39 @@ main li {
   }
 
 }
+
+/* DESIGN PHILOSOPHY — COMPACT, CONTINUOUS MARQUEE */
+
+.about-philosophy .philosophy-marquee {
+  height: 150px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.about-philosophy .philosophy-marquee__track {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.about-philosophy .philosophy-marquee__group {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.about-philosophy .philosophy-marquee__group li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 58px;
+  min-height: 58px;
+  height: 58px;
+  margin: 0;
+  padding: 6px 0 6px 22px;
+  line-height: 1.5;
+}
