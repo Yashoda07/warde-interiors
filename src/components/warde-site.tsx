@@ -707,6 +707,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     "https://i.postimg.cc/Gtdq7s5Z/prachi-beige-bedroom-left.png",
     "https://i.postimg.cc/yYnrGvBP/prachi-green-bedroom-right.png",
     "https://i.postimg.cc/L855XkJ4/prachi-green-bedroom-front.png",
+    "https://i.postimg.cc/gJQzNZw9/design-philosophy.png",
   ];
   
   const projectTwoImages = [
