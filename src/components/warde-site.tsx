@@ -748,9 +748,9 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   
   const projectFiveImages = [
     "https://i.postimg.cc/ZKncDZRZ/full-living-room.png",
+    "https://i.postimg.cc/y8Xkm3H7/kitchen-stove.png",
     "https://i.postimg.cc/SsZ9W2cN/livingroom-tc-unit.png",
     "https://i.postimg.cc/rmzCsXPg/kitchen-profle.png",
-    "https://i.postimg.cc/y8Xkm3H7/kitchen-stove.png",
     "https://i.postimg.cc/tgJVtdNs/kitchen-full.png",
     "https://i.postimg.cc/5NfySqxb/bedroom-right.png",
     "https://i.postimg.cc/SR2rTFLj/bedroom-left.png",
