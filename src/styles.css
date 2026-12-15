@@ -3711,6 +3711,59 @@ body:not(:has(.home-hero)) .site-header__inner {
   border-color: #D6C3A0;
 }
 
+/* =====================================================
+   SERVICES — PREMIUM IMAGE HOVER ANIMATION
+===================================================== */
+
+/* Image container */
+.services-peek .service-image-item figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+/* Image transition */
+.services-peek .service-image-item figure img {
+  display: block;
+  width: 100%;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+  will-change: transform;
+}
+
+/* Subtle image zoom */
+.services-peek .service-image-item:hover figure img {
+  transform: scale(1.055);
+  filter: brightness(1.035);
+}
+
+/* Subtle card movement */
+.services-peek .service-image-item {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-peek .service-image-item:hover {
+  transform: translateY(-5px);
+}
+
+/* Accessibility — respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .services-peek .service-image-item,
+  .services-peek .service-image-item figure img {
+    transition: none !important;
+  }
+
+  .services-peek .service-image-item:hover {
+    transform: none;
+  }
+
+  .services-peek .service-image-item:hover figure img {
+    transform: none;
+  }
+}
+
 /* Process cards */
 .process-card {
   transition: transform 0.35s ease;
@@ -10323,3 +10376,32 @@ main li {
 
 }
 
+/* =====================================================
+   ABOUT PAGE — REDUCE DESIGN PHILOSOPHY / FOOTER GAP
+===================================================== */
+
+@media (min-width: 681px) {
+
+  .about-page-premium .about-philosophy {
+    margin-bottom: 0 !important;
+    padding-bottom: 30px !important;
+  }
+
+  main:has(.about-philosophy) + .site-footer {
+    padding-top: 30px !important;
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .about-page-premium .about-philosophy {
+    margin-bottom: 0 !important;
+    padding-bottom: 22px !important;
+  }
+
+  main:has(.about-philosophy) + .site-footer {
+    padding-top: 24px !important;
+  }
+
+}
