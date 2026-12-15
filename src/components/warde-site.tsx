@@ -699,14 +699,14 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     "https://i.postimg.cc/sgDdtMB8/prachi-living-full2.png",
     "https://i.postimg.cc/3wqTj3w5/prachi-living-full1.png",
     "https://i.postimg.cc/wMJbmp1J/prachi-living-tv-front.png",
-    "https://i.postimg.cc/qBZFD1cz/prachi-living-full-sofa.png",
     "https://i.postimg.cc/6qQD2SdY/prachi-living-tv.png",
+    "https://i.postimg.cc/qBZFD1cz/prachi-living-full-sofa.png",
     "https://i.postimg.cc/prXtQyt7/prachi-living-sofa.png",
     "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png",
     "https://i.postimg.cc/6Q66XH4k/prachi-beige-bedroom-front.png",
-    "https://i.postimg.cc/yYnrGvBP/prachi-green-bedroom-right.png",
-    "https://i.postimg.cc/6Q66XH4k/prachi-beige-bedroom-front.png",
     "https://i.postimg.cc/Gtdq7s5Z/prachi-beige-bedroom-left.png",
+    "https://i.postimg.cc/yYnrGvBP/prachi-green-bedroom-right.png",
+    "https://i.postimg.cc/L855XkJ4/prachi-green-bedroom-front.png",
   ];
   
   const projectTwoImages = [
