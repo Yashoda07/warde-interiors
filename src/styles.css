@@ -8470,28 +8470,27 @@ main:has(.about-founder) .founder-profile::before {
 
 }
 
-/* Left-to-right movement */
+/* LEFT TO RIGHT */
 @keyframes project-horizontal-left {
   from {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 
   to {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Right-to-left movement */
+/* RIGHT TO LEFT */
 @keyframes project-horizontal-right {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
-
 
 /* =====================================================
    GOOGLE FORM — VISIBLE CLOSE BUTTON
@@ -9928,23 +9927,41 @@ main li {
     overflow: hidden;
   }
 
-  .project-vertical-marquee__track {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: max-content;
-    height: 100%;
-    gap: 14px;
-  }
+ /* MOBILE — SEAMLESS CONTINUOUS MARQUEE */
 
-  .project-vertical-marquee__group {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex: 0 0 auto;
-    height: 100%;
-    gap: 14px;
-  }
+.project-vertical-marquee__track {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+
+  width: max-content;
+  min-width: max-content;
+  height: 100%;
+
+  gap: 0 !important;
+  padding: 0;
+  margin: 0;
+
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.project-vertical-marquee__group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: max-content;
+  height: 100%;
+
+  gap: 14px;
+  padding: 0 14px 0 0;
+  margin: 0;
+
+  box-sizing: border-box;
+}
 
   .project-collage {
     display: grid;
@@ -10280,3 +10297,4 @@ main li {
   }
 
 }
+
