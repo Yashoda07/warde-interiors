@@ -692,6 +692,11 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
 
   
   const projectOneImages = [
+    "https://i.postimg.cc/6Q66XH4k/prachi-beige-bedroom-front.png",
+    "https://i.postimg.cc/Gtdq7s5Z/prachi-beige-bedroom-left.png",
+    "https://i.postimg.cc/yYnrGvBP/prachi-green-bedroom-right.png",
+    "https://i.postimg.cc/L855XkJ4/prachi-green-bedroom-front.png",
+    "https://i.postimg.cc/gJQzNZw9/design-philosophy.png",
     "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
     "https://i.postimg.cc/vH7VZZYc/prachi-living-sofa-full-wall.png",
     "https://i.postimg.cc/7YzffQmS/prachi-living-sofa-dining.png",
@@ -703,11 +708,6 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
     "https://i.postimg.cc/qBZFD1cz/prachi-living-full-sofa.png",
     "https://i.postimg.cc/prXtQyt7/prachi-living-sofa.png",
     "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png",
-    "https://i.postimg.cc/6Q66XH4k/prachi-beige-bedroom-front.png",
-    "https://i.postimg.cc/Gtdq7s5Z/prachi-beige-bedroom-left.png",
-    "https://i.postimg.cc/yYnrGvBP/prachi-green-bedroom-right.png",
-    "https://i.postimg.cc/L855XkJ4/prachi-green-bedroom-front.png",
-    "https://i.postimg.cc/gJQzNZw9/design-philosophy.png",
   ];
   
   const projectTwoImages = [
