@@ -9918,98 +9918,123 @@ main li {
 
 }
 
-/* MOBILE — ALIGNED PROJECT COLLAGE */
+
+/* =====================================================
+   MOBILE — RESPONSIVE ORIENTATION-AWARE PROJECT COLLAGE
+===================================================== */
 
 @media (max-width: 760px) {
 
+  /* Marquee viewport */
   .project-vertical-marquee__viewport {
-    height: 230px;
+    width: 100%;
+    height: 250px;
     overflow: hidden;
   }
 
- /* MOBILE — SEAMLESS CONTINUOUS MARQUEE */
-
-.project-vertical-marquee__track {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center;
-
-  width: max-content;
-  min-width: max-content;
-  height: 100%;
-
-  gap: 0 !important;
-  padding: 0;
-  margin: 0;
-
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.project-vertical-marquee__group {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center;
-
-  flex: 0 0 auto;
-  width: max-content;
-  min-width: max-content;
-  height: 100%;
-
-  gap: 14px;
-  padding: 0 14px 0 0;
-  margin: 0;
-
-  box-sizing: border-box;
-}
-
-  .project-collage {
-    display: grid;
-    grid-template-columns: 110px 210px;
-    grid-template-rows: repeat(2, 100px);
-    grid-auto-flow: row;
-    gap: 10px;
-    flex: 0 0 auto;
-    width: 330px;
-    height: 210px;
+  /* Moving track */
+  .project-vertical-marquee__track {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    height: 100%;
+    gap: 0;
+    will-change: transform;
   }
 
+  /* Duplicate image groups */
+  .project-vertical-marquee__group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    width: max-content;
+    height: 100%;
+    gap: 14px;
+    padding-right: 14px;
+    box-sizing: border-box;
+  }
+
+  /* Individual collage */
+  .project-collage {
+    display: grid;
+
+    /* Two equal columns */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* Two standard image rows */
+    grid-template-rows: repeat(2, 112px);
+    grid-auto-rows: 112px;
+
+    /* Automatically fill available spaces */
+    grid-auto-flow: row dense;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+    width: min(360px, calc(100vw - 40px));
+    height: 234px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* All images */
   .project-collage__image {
     display: block;
     position: relative;
-    min-width: 0;
-    min-height: 0;
+
+    grid-column: auto;
+    grid-row: auto;
+
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
+
     margin: 0;
     overflow: hidden;
     border-radius: 5px;
+    background: #F1EAE0;
   }
 
-  /* Portrait — full height on the left */
+  /* Vertical images occupy two rows.
+     Two vertical images can sit side by side. */
 
   .project-collage__image[data-orientation="portrait"] {
-    grid-column: 1;
-    grid-row: 1 / 3;
+    grid-column: auto;
+    grid-row: span 2;
+
+    width: 100%;
+    height: 100%;
   }
 
-  /* Landscape and square — stacked on the right */
+  /* Horizontal images occupy one grid cell.
+     Two horizontal images naturally stack beside
+     a vertical image when space is available. */
 
   .project-collage__image[data-orientation="landscape"],
   .project-collage__image[data-orientation="square"] {
-    grid-column: 2;
-    grid-row: auto;
+    grid-column: auto;
+    grid-row: span 1;
+
+    width: 100%;
+    height: 100%;
   }
 
+  /* Image rendering */
   .project-collage__image img {
     display: block;
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center;
   }
 
 }
+
 
 /* DESIGN PHILOSOPHY — FOUR POINTS, CONTINUOUS VERTICAL LOOP */
 
