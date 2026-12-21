@@ -77,35 +77,38 @@ export function SiteHeader() {
 
   // Google Form popup behaviour
   // Global image viewer
-    useEffect(() => {
-      const handleImageClick = (event: MouseEvent) => {
-        const target = event.target;
     
-        if (!(target instanceof HTMLImageElement)) return;
-    
-        // Ignore images inside navigation links and form dialogs
-        if (
-          target.closest(".site-header") ||
-          target.closest(".project-form-dialog")
-        ) {
-          return;
-        }
-    
-        event.preventDefault();
-    
-        setLightboxZoom(1);
-        setLightboxImage({
-          src: target.currentSrc || target.src,
-          alt: target.alt || "Warde Interiors project image",
-        });
-      };
-    
-      document.addEventListener("click", handleImageClick, true);
-    
-      return () => {
-        document.removeEventListener("click", handleImageClick, true);
-      };
-    }, []);
+  // Project images only — global lightbox listener
+  useEffect(() => {
+    const handleImageClick = (event: MouseEvent) => {
+      const target = event.target;
+  
+      if (!(target instanceof HTMLImageElement)) return;
+  
+      // Only allow images inside individual project marquees
+      const projectImage = target.closest(
+        ".project-detail-page .project-vertical-marquee__group:not([aria-hidden='true']) .project-collage__image"
+      );
+  
+      if (!projectImage) return;
+  
+      event.preventDefault();
+  
+      setLightboxZoom(1);
+  
+      setLightboxImage({
+        src: target.currentSrc || target.src,
+        alt: target.alt || "Warde Interiors project image",
+      });
+    };
+  
+    document.addEventListener("click", handleImageClick, true);
+  
+    return () => {
+      document.removeEventListener("click", handleImageClick, true);
+    };
+  }, []);
+
 
   // Keep your existing return statement below
 
