@@ -47,6 +47,11 @@ export function openProjectEnquiry() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFormOpen, setProjectFormOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+  const [lightboxZoom, setLightboxZoom] = useState(1);
   const [isPastHero, setIsPastHero] = useState(false);
 
   // Header scroll behaviour
@@ -71,17 +76,36 @@ export function SiteHeader() {
   }, []);
 
   // Google Form popup behaviour
-  useEffect(() => {
-    const handleOpenForm = () => {
-      setProjectFormOpen(true);
-    };
-
-    window.addEventListener("open-project-enquiry", handleOpenForm);
-
-    return () => {
-      window.removeEventListener("open-project-enquiry", handleOpenForm);
-    };
-  }, []);
+  // Global image viewer
+    useEffect(() => {
+      const handleImageClick = (event: MouseEvent) => {
+        const target = event.target;
+    
+        if (!(target instanceof HTMLImageElement)) return;
+    
+        // Ignore images inside navigation links and form dialogs
+        if (
+          target.closest(".site-header") ||
+          target.closest(".project-form-dialog")
+        ) {
+          return;
+        }
+    
+        event.preventDefault();
+    
+        setLightboxZoom(1);
+        setLightboxImage({
+          src: target.currentSrc || target.src,
+          alt: target.alt || "Warde Interiors project image",
+        });
+      };
+    
+      document.addEventListener("click", handleImageClick, true);
+    
+      return () => {
+        document.removeEventListener("click", handleImageClick, true);
+      };
+    }, []);
 
   // Keep your existing return statement below
 
@@ -244,6 +268,85 @@ export function SiteHeader() {
           Having trouble viewing the form? Open it here.
         </a>
     
+      </DialogContent>
+    </Dialog>
+      {/* GLOBAL FULL-SCREEN IMAGE VIEWER */}
+
+    <Dialog
+      open={!!lightboxImage}
+      onOpenChange={(open) => {
+        if (!open) {
+          setLightboxImage(null);
+          setLightboxZoom(1);
+        }
+      }}
+    >
+      <DialogContent
+        className="image-lightbox-dialog"
+        onWheel={(event) => {
+          event.preventDefault();
+    
+          setLightboxZoom((current) =>
+            Math.min(
+              4,
+              Math.max(
+                1,
+                current + (event.deltaY < 0 ? 0.15 : -0.15)
+              )
+            )
+          );
+        }}
+      >
+        <DialogClose
+          className="image-lightbox-close"
+          aria-label="Close image viewer"
+        >
+          <X size={22} strokeWidth={1.7} />
+        </DialogClose>
+    
+        {lightboxImage && (
+          <img
+            src={lightboxImage.src}
+            alt={lightboxImage.alt}
+            className="image-lightbox-image"
+            style={{
+              transform: `scale(${lightboxZoom})`,
+            }}
+            draggable={false}
+          />
+        )}
+    
+        <div className="image-lightbox-controls">
+          <button
+            type="button"
+            aria-label="Zoom out"
+            onClick={() =>
+              setLightboxZoom((zoom) => Math.max(1, zoom - 0.25))
+            }
+          >
+            −
+          </button>
+    
+          <span>{Math.round(lightboxZoom * 100)}%</span>
+    
+          <button
+            type="button"
+            aria-label="Zoom in"
+            onClick={() =>
+              setLightboxZoom((zoom) => Math.min(4, zoom + 0.25))
+            }
+          >
+            +
+          </button>
+    
+          <button
+            type="button"
+            aria-label="Reset zoom"
+            onClick={() => setLightboxZoom(1)}
+          >
+            Reset
+          </button>
+        </div>
       </DialogContent>
     </Dialog>
   </>
