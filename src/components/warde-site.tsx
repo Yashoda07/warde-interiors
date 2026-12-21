@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import wardeLogo from "@/assets/warde-transparent-logo.png.asset.json";
 import heroImage from "@/assets/warde-hero.jpg";
 import diningImage from "@/assets/interior-placeholder-01.jpg";
 import bedroomImage from "@/assets/interior-placeholder-02.jpg";
@@ -97,7 +96,7 @@ export function SiteHeader() {
           aria-label="Warde Interiors home"
           onClick={() => setMenuOpen(false)}
         >
-          <img src={wardeLogo.url} alt="Warde Interiors" width={120} height={80} />
+          <img src="/Transparent%20Background%20-%20Warde%20Interiors.png" alt="Warde Interiors" width={120} height={80} />
         </Link>
 
        
@@ -154,7 +153,7 @@ export function SiteHeader() {
                 className="mobile-menu-brand"
                 onClick={() => setMenuOpen(false)}
               >
-                <img src={wardeLogo.url} alt="Warde Interiors" />
+                <img src="/Transparent%20Background%20-%20Warde%20Interiors.png" alt="Warde Interiors" />
               </Link>
 
               <button
@@ -258,7 +257,7 @@ export function SiteFooter() {
       <div className="footer-top">
         <div className="footer-brand">
           <img
-            src={wardeLogo.url}
+            src="/Transparent%20Background%20-%20Warde%20Interiors.png"
             alt="Warde Interiors"
             width={120}
             height={80}
