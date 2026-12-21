@@ -711,9 +711,9 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   ];
   
   const projectTwoImages = [
-    "https://i.postimg.cc/Hxq4R8Py/olive-ember-living-horizontal.png",
-    "https://i.postimg.cc/BvtTvBrq/olive-ember-living-front.png",
-    "https://i.postimg.cc/0N3pKJvD/olive-ember-living-side.png",
+    "https://i.postimg.cc/28WFLhff/olive-ember-living-horizontal.png",
+    "https://i.postimg.cc/MZNmGtNG/olive-ember-living-front.png",
+    "https://i.postimg.cc/L8Mkt5Hg/olive-ember-living-side.png",
     "https://i.postimg.cc/GtztYZD7/olive-ember-dining-wallclock.png",
     "https://i.postimg.cc/288VmSRy/olive-ember-dining.png",
     "https://i.postimg.cc/1tsyHvyz/olive-ember-pink-bedroom.png",
