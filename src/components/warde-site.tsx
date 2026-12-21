@@ -412,7 +412,7 @@ export function HomePage() {
 
 <section id="hero" className="home-hero">
   <img
-    src="https://i.postimg.cc/3RXWDzvw/hero-bg-img.png"
+    src="src="https://i.postimg.cc/3RXWDzvw/hero-bg-img.png""
     alt="Contemporary residential interior designed by Warde Interiors"
     width={1920}
     height={1280}
