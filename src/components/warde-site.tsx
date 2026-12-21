@@ -896,8 +896,10 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   const marqueeOnLeft = projectIndex % 2 === 0;
 
   return (
-    <main className="project-detail-page project-vertical-page">
-
+    <main
+      key={slug}
+      className="project-detail-page project-vertical-page"
+    >
       {/* VERTICAL PROJECT SHOWCASE */}
 
       <section
@@ -947,7 +949,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                             loading={
                               copyIndex === 0 &&
                               collageIndex === 0 &&
-                              imageIndex === 0
+                              imageIndex < 4
                                 ? "eager"
                                 : "lazy"
                             }
