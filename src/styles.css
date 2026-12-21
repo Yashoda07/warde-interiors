@@ -10405,3 +10405,9 @@ main li {
   }
 
 }
+
+.home-hero h1 em {
+  color: #806244;
+  font-weight: 400;
+  font-style: normal;
+}
