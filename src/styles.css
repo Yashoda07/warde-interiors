@@ -8122,13 +8122,6 @@ main:has(.about-founder) .founder-profile::before {
   }
 }
 
-/* PAUSE ON HOVER */
-
-.project-vertical-marquee__viewport:hover
-.project-vertical-marquee__track {
-  animation-play-state: paused;
-}
-
 /* =====================================================
    PROJECT INFORMATION
 ===================================================== */
@@ -10432,4 +10425,111 @@ main li {
   cursor: pointer;
   opacity: 1;
   visibility: visible;
+}
+
+/* =========================================
+   PROJECT MARQUEE — STABLE CROSS-DEVICE LOOP
+========================================= */
+
+.project-detail-page .project-vertical-marquee {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+}
+
+.project-detail-page .project-vertical-marquee__viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.project-detail-page .project-vertical-marquee__track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation-play-state: running !important;
+}
+
+.project-detail-page .project-vertical-marquee__group {
+  flex-shrink: 0;
+  backface-visibility: hidden;
+}
+
+.project-detail-page .project-collage {
+  flex-shrink: 0;
+}
+
+.project-detail-page .project-collage__image {
+  overflow: hidden;
+}
+
+/* Never pause because of pointer hover */
+.project-detail-page .project-vertical-marquee__viewport:hover
+.project-vertical-marquee__track {
+  animation-play-state: running;
+}
+
+/* Reduce unnecessary animation rendering */
+@media (prefers-reduced-motion: reduce) {
+  .project-detail-page .project-vertical-marquee__track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* IMAGE VIEWER — HIDE AUTOMATIC CLOSE BUTTON */
+
+.image-lightbox-dialog > button:last-child {
+  display: none !important;
+}
+
+/* =========================================
+   GOOGLE FORM — MOBILE CLOSE BUTTON FIX
+========================================= */
+
+.project-form-dialog {
+  z-index: 1000 !important;
+  position: fixed !important;
+}
+
+.project-form-dialog .project-form-close {
+  position: absolute !important;
+  top: max(12px, env(safe-area-inset-top)) !important;
+  right: 12px !important;
+
+  z-index: 1002 !important;
+
+  display: grid !important;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  background: #FBFAF7;
+  border: 1px solid #DED3C5;
+  border-radius: 50%;
+
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .project-form-dialog {
+    width: 96vw !important;
+    max-height: 90dvh !important;
+    height: 90dvh !important;
+    padding-top: 60px !important;
+  }
+
+  .project-form-dialog .project-form-close {
+    top: max(12px, env(safe-area-inset-top)) !important;
+    right: 12px !important;
+  }
 }
