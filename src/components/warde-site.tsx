@@ -77,6 +77,25 @@ export function SiteHeader() {
 
   // Google Form popup behaviour
   // Global image viewer
+
+  // GLOBAL GOOGLE FORM EVENT LISTENER
+  useEffect(() => {
+    const handleOpenProjectEnquiry = () => {
+      setProjectFormOpen(true);
+    };
+  
+    window.addEventListener(
+      "open-project-enquiry",
+      handleOpenProjectEnquiry
+    );
+  
+    return () => {
+      window.removeEventListener(
+        "open-project-enquiry",
+        handleOpenProjectEnquiry
+      );
+    };
+  }, []);
     
   // Project images only — global lightbox listener
   useEffect(() => {
