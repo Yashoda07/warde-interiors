@@ -10533,3 +10533,56 @@ main li {
     right: 12px !important;
   }
 }
+
+/* =========================================
+   GLOBAL INTERIOR IMAGE HOVER ANIMATION
+========================================= */
+
+.project-image-link,
+.project-collage__image,
+.service-image-item figure,
+.philosophy-image,
+.intro-image,
+.about-photo {
+  overflow: hidden;
+}
+
+.project-image-link img,
+.project-collage__image img,
+.service-image-item figure img,
+.philosophy-image img,
+.intro-image img,
+.about-photo img {
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+
+  will-change: transform;
+}
+
+/* Same animation as service cards */
+
+.project-image-link:hover img,
+.project-collage__image:hover img,
+.service-image-item:hover figure img,
+.philosophy-image:hover img,
+.intro-image:hover img,
+.about-photo:hover img {
+  transform: scale(1.055);
+  filter: brightness(1.035);
+}
+
+/* Mobile and touch devices */
+
+@media (hover: none) {
+  .project-image-link img,
+  .project-collage__image img,
+  .service-image-item figure img,
+  .philosophy-image img,
+  .intro-image img,
+  .about-photo img {
+    transform: none;
+    filter: none;
+  }
+}
+
