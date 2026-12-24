@@ -10620,5 +10620,150 @@ main li {
     height: auto;
     min-height: 0;
   }
+}
+
+/* =========================================
+   IMAGE LIGHTBOX — FIX CLOSE BUTTON
+========================================= */
+
+.image-lightbox-dialog {
+  z-index: 2000 !important;
+  position: fixed !important;
+}
+
+.image-lightbox-dialog .image-lightbox-close {
+  position: fixed !important;
+
+  top: max(20px, env(safe-area-inset-top)) !important;
+  right: max(20px, env(safe-area-inset-right)) !important;
+
+  z-index: 2005 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 44px !important;
+  height: 44px !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+
+  background: #FBFAF7 !important;
+  color: #38352F !important;
+
+  border: 1px solid #D6C3A0 !important;
+  border-radius: 50% !important;
+}
+
+.image-lightbox-dialog .image-lightbox-close:hover {
+  background: #F1EAE0 !important;
+}
+
+/* =================================================
+   DESKTOP PROJECT COLLAGE — BALANCED TWO-COLUMN GRID
+================================================= */
+
+@media (min-width: 1025px) {
+
+  .project-detail-page .project-collage {
+    display: grid !important;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    grid-auto-rows: clamp(135px, 13vw, 175px) !important;
+
+    grid-auto-flow: row dense !important;
+
+    gap: 10px !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    align-items: stretch !important;
+  }
+
+  /* Portrait images: equal width, side by side */
+
+  .project-detail-page
+  .project-collage__image[data-orientation="portrait"] {
+    grid-column: span 1 !important;
+    grid-row: span 2 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* Landscape images: use the full row */
+
+  .project-detail-page
+  .project-collage__image[data-orientation="landscape"] {
+    grid-column: 1 / -1 !important;
+    grid-row: span 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Square images: one equal-sized column */
+
+  .project-detail-page
+  .project-collage__image[data-orientation="square"] {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .project-detail-page .project-collage__image {
+    position: relative !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+
+    overflow: hidden !important;
+    border-radius: 5px !important;
+  }
+
+}
+
+/* =========================================
+   PROJECT MARQUEE — PREVENT LANDSCAPE CROPPING
+   ALL DEVICES
+========================================= */
+
+.project-detail-page
+.project-collage__image[data-orientation="landscape"] {
+  background: #F1EAE0 !important;
+}
+
+.project-detail-page
+.project-collage__image[data-orientation="landscape"] img {
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center center !important;
+
+  transform: none !important;
+}
+
+/* Do not zoom landscape images on hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .project-detail-page
+  .project-collage__image[data-orientation="landscape"]:hover img {
+    transform: none !important;
+  }
 
 }
