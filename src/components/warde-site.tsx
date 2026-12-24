@@ -331,74 +331,69 @@ export function SiteHeader() {
         
         {lightboxImage && (
           <>
-            {/* IMAGE VIEWING AREA — ZOOM STAYS INSIDE CARD */}
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.alt}
+              className="image-lightbox-image"
+              style={{
+                transform: scale(${lightboxZoom}),
+                touchAction: "none",
+              }}
+              draggable={false}
+              onTouchStart={(event) => {
+                if (event.touches.length === 2) {
+                  const dx =
+                    event.touches[0].clientX -
+                    event.touches[1].clientX;
         
-            <div className="image-lightbox-stage">
-              <img
-                src={lightboxImage.src}
-                alt={lightboxImage.alt}
-                className="image-lightbox-image"
-                style={{
-                  transform: `scale(${lightboxZoom})`,
-                  transformOrigin: "center center",
-                  touchAction: "none",
-                }}
-                draggable={false}
-                onTouchStart={(event) => {
-                  if (event.touches.length === 2) {
-                    const dx =
-                      event.touches[0].clientX -
-                      event.touches[1].clientX;
+                  const dy =
+                    event.touches[0].clientY -
+                    event.touches[1].clientY;
         
-                    const dy =
-                      event.touches[0].clientY -
-                      event.touches[1].clientY;
+                  pinchStartDistance.current = Math.hypot(dx, dy);
+                  pinchStartZoom.current = lightboxZoom;
+                }
+              }}
+              onTouchMove={(event) => {
+                if (
+                  event.touches.length === 2 &&
+                  pinchStartDistance.current !== null
+                ) {
+                  event.preventDefault();
         
-                    pinchStartDistance.current = Math.hypot(dx, dy);
-                    pinchStartZoom.current = lightboxZoom;
-                  }
-                }}
-                onTouchMove={(event) => {
-                  if (
-                    event.touches.length === 2 &&
-                    pinchStartDistance.current !== null
-                  ) {
-                    event.preventDefault();
+                  const dx =
+                    event.touches[0].clientX -
+                    event.touches[1].clientX;
         
-                    const dx =
-                      event.touches[0].clientX -
-                      event.touches[1].clientX;
+                  const dy =
+                    event.touches[0].clientY -
+                    event.touches[1].clientY;
         
-                    const dy =
-                      event.touches[0].clientY -
-                      event.touches[1].clientY;
+                  const currentDistance = Math.hypot(dx, dy);
         
-                    const currentDistance = Math.hypot(dx, dy);
+                  const zoomRatio =
+                    currentDistance / pinchStartDistance.current;
         
-                    const zoomRatio =
-                      currentDistance / pinchStartDistance.current;
-        
-                    setLightboxZoom(
-                      Math.min(
-                        4,
-                        Math.max(
-                          1,
-                          pinchStartZoom.current * zoomRatio
-                        )
+                  setLightboxZoom(
+                    Math.min(
+                      4,
+                      Math.max(
+                        1,
+                        pinchStartZoom.current * zoomRatio
                       )
-                    );
-                  }
-                }}
-                onTouchEnd={(event) => {
-                  if (event.touches.length < 2) {
-                    pinchStartDistance.current = null;
-                  }
-                }}
-                onTouchCancel={() => {
+                    )
+                  );
+                }
+              }}
+              onTouchEnd={(event) => {
+                if (event.touches.length < 2) {
                   pinchStartDistance.current = null;
-                }}
-              />
-            </div>
+                }
+              }}
+              onTouchCancel={() => {
+                pinchStartDistance.current = null;
+              }}
+            />
         
             {/* DESKTOP ZOOM CONTROLS */}
         
@@ -436,19 +431,18 @@ export function SiteHeader() {
               </button>
             </div>
         
-            {/* MOBILE AND TABLET INSTRUCTION */}
+            {/* MOBILE AND TABLET ZOOM INSTRUCTION */}
         
             <div className="image-lightbox-hint">
               Pinch out to zoom
             </div>
           </>
         )}
-        </DialogContent>
-        </Dialog>
-        </>
-        );
-        }
-
+      </DialogContent>
+    </Dialog>
+  </>
+  );
+}
 
 export function SiteFooter() {
   return (
