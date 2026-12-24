@@ -74,54 +74,68 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-      meta: [
-          { charSet: "utf-8" },
-          {
-            name: "viewport",
-            content:
-              "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
-          },
-          { title: "Warde Interiors | Thoughtful residential interiors" },
-          {
-            name: "description",
-            content:
-              "A residential interior-design studio in Thane, Maharashtra, creating thoughtful spaces around the people who live in them.",
-          },
-          { name: "author", content: "Samiksha Sudesh Warde" },
-          {
-            property: "og:title",
-            content: "Warde Interiors | Thoughtful residential interiors",
-          },
-          {
-            property: "og:description",
-            content:
-              "Personalised residential interiors, shaped around everyday living in Thane, Maharashtra.",
-          },
-          { property: "og:type", content: "website" },
-          { name: "twitter:card", content: "summary" },
-          {
-            name: "twitter:title",
-            content: "Warde Interiors | Thoughtful residential interiors",
-          },
-          {
-            name: "twitter:description",
-            content:
-              "Personalised residential interiors, shaped around everyday living in Thane, Maharashtra.",
-          },
-        ],
-      }),
-    });
+    meta: [
+      { charSet: "utf-8" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1", maximum-scale=1, user-scalable=no",
+      },
+      {
+        title: "Warde Interiors | Thoughtful residential interiors",
+      },
+      {
+        name: "description",
+        content:
+          "A residential interior-design studio in Thane, Maharashtra, creating thoughtful spaces around the people who live in them.",
+      },
+      { name: "author", content: "Samiksha Sudesh Warde" },
+      {
+        property: "og:title",
+        content: "Warde Interiors | Thoughtful residential interiors",
+      },
+      {
+        property: "og:description",
+        content:
+          "Personalised residential interiors, shaped around everyday living in Thane, Maharashtra.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      {
+        name: "twitter:title",
+        content: "Warde Interiors | Thoughtful residential interiors",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Personalised residential interiors, shaped around everyday living in Thane, Maharashtra.",
+      },
+    ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" },
+      {
+        rel: "icon",
+        href: "/favicon.png",
+        type: "image/png",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
