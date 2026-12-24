@@ -1033,13 +1033,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                                 ? `${project.title} interior ${collageIndex * 4 + imageIndex + 1}`
                                 : ""
                             }
-                            loading={
-                              copyIndex === 0 &&
-                              collageIndex === 0 &&
-                              imageIndex < 4
-                                ? "eager"
-                                : "lazy"
-                            }
+                            loading="eager"
                             decoding="async"
                             fetchPriority={
                               copyIndex === 0 &&
