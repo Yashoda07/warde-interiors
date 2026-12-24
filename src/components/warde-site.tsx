@@ -17,7 +17,7 @@ import {
   HardHat,
   House
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import heroImage from "@/assets/warde-hero.jpg";
 import diningImage from "@/assets/interior-placeholder-01.jpg";
@@ -52,6 +52,8 @@ export function SiteHeader() {
     alt: string;
   } | null>(null);
   const [lightboxZoom, setLightboxZoom] = useState(1);
+  const pinchStartDistance = useRef<number | null>(null);
+  const pinchStartZoom = useRef(1);
   const [isPastHero, setIsPastHero] = useState(false);
 
   // Header scroll behaviour
@@ -327,48 +329,114 @@ export function SiteHeader() {
         </DialogClose>
     
         {lightboxImage && (
-          <img
-            src={lightboxImage.src}
-            alt={lightboxImage.alt}
-            className="image-lightbox-image"
-            style={{
-              transform: `scale(${lightboxZoom})`,
-            }}
-            draggable={false}
-          />
+          <>
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.alt}
+              className="image-lightbox-image"
+              style={{
+                transform: `scale(${lightboxZoom})`,
+                touchAction: "none",
+              }}
+              draggable={false}
+              onTouchStart={(event) => {
+                if (event.touches.length === 2) {
+                  const dx =
+                    event.touches[0].clientX -
+                    event.touches[1].clientX;
+        
+                  const dy =
+                    event.touches[0].clientY -
+                    event.touches[1].clientY;
+        
+                  pinchStartDistance.current = Math.hypot(dx, dy);
+                  pinchStartZoom.current = lightboxZoom;
+                }
+              }}
+              onTouchMove={(event) => {
+                if (
+                  event.touches.length === 2 &&
+                  pinchStartDistance.current !== null
+                ) {
+                  event.preventDefault();
+        
+                  const dx =
+                    event.touches[0].clientX -
+                    event.touches[1].clientX;
+        
+                  const dy =
+                    event.touches[0].clientY -
+                    event.touches[1].clientY;
+        
+                  const currentDistance = Math.hypot(dx, dy);
+        
+                  const zoomRatio =
+                    currentDistance / pinchStartDistance.current;
+        
+                  setLightboxZoom(
+                    Math.min(
+                      4,
+                      Math.max(
+                        1,
+                        pinchStartZoom.current * zoomRatio
+                      )
+                    )
+                  );
+                }
+              }}
+              onTouchEnd={(event) => {
+                if (event.touches.length < 2) {
+                  pinchStartDistance.current = null;
+                }
+              }}
+              onTouchCancel={() => {
+                pinchStartDistance.current = null;
+              }}
+            />
+        
+            {/* DESKTOP ZOOM CONTROLS */}
+        
+            <div className="image-lightbox-controls">
+              <button
+                type="button"
+                aria-label="Zoom out"
+                onClick={() =>
+                  setLightboxZoom((zoom) =>
+                    Math.max(1, zoom - 0.25)
+                  )
+                }
+              >
+                −
+              </button>
+        
+              <button
+                type="button"
+                aria-label="Reset zoom"
+                onClick={() => setLightboxZoom(1)}
+              >
+                Reset
+              </button>
+        
+              <button
+                type="button"
+                aria-label="Zoom in"
+                onClick={() =>
+                  setLightboxZoom((zoom) =>
+                    Math.min(4, zoom + 0.25)
+                  )
+                }
+              >
+                +
+              </button>
+            </div>
+        
+            {/* MOBILE AND TABLET ZOOM INSTRUCTION */}
+        
+            <div className="image-lightbox-hint">
+              Pinch out to zoom
+            </div>
+          </>
         )}
-    
-        <div className="image-lightbox-controls">
-          <button
-            type="button"
-            aria-label="Zoom out"
-            onClick={() =>
-              setLightboxZoom((zoom) => Math.max(1, zoom - 0.25))
-            }
-          >
-            −
-          </button>
-    
-          <span>{Math.round(lightboxZoom * 100)}%</span>
-    
-          <button
-            type="button"
-            aria-label="Zoom in"
-            onClick={() =>
-              setLightboxZoom((zoom) => Math.min(4, zoom + 0.25))
-            }
-          >
-            +
-          </button>
-    
-          <button
-            type="button"
-            aria-label="Reset zoom"
-            onClick={() => setLightboxZoom(1)}
-          >
-            Reset
-          </button>
-        </div>
       </DialogContent>
     </Dialog>
   </>
