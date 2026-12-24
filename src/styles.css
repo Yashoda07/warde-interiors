@@ -10733,37 +10733,3 @@ main li {
   }
 
 }
-
-/* =========================================
-   PROJECT MARQUEE — PREVENT LANDSCAPE CROPPING
-   ALL DEVICES
-========================================= */
-
-.project-detail-page
-.project-collage__image[data-orientation="landscape"] {
-  background: #F1EAE0 !important;
-}
-
-.project-detail-page
-.project-collage__image[data-orientation="landscape"] img {
-  display: block !important;
-
-  width: 100% !important;
-  height: 100% !important;
-
-  object-fit: contain !important;
-  object-position: center center !important;
-
-  transform: none !important;
-}
-
-/* Do not zoom landscape images on hover */
-
-@media (hover: hover) and (pointer: fine) {
-
-  .project-detail-page
-  .project-collage__image[data-orientation="landscape"]:hover img {
-    transform: none !important;
-  }
-
-}
