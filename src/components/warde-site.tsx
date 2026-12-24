@@ -336,7 +336,7 @@ export function SiteHeader() {
               alt={lightboxImage.alt}
               className="image-lightbox-image"
               style={{
-                transform: scale(${lightboxZoom}),
+                transform: `scale(${lightboxZoom})`,
                 touchAction: "none",
               }}
               draggable={false}
