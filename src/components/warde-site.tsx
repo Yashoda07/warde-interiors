@@ -828,10 +828,13 @@ export function HomePage() {
         <ServiceImageGrid compact />
       </section>
 
-    {/* TEMPORARILY HIDDEN — Restore when client testimonials are available.
-      <div data-scroll-reveal>
-        <TestimonialsMarquee />
-      </div>
+      {/* WHY WARDE INTERIORS — KEEP VISIBLE */}
+      <WhyWardeSection />
+    
+      {/* TEMPORARILY HIDDEN — Restore when client testimonials are available.
+        <div data-scroll-reveal>
+          <TestimonialsMarquee />
+        </div>
       */}
 
   </>;
